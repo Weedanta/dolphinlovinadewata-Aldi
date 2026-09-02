@@ -2,7 +2,6 @@ import { WhatsAppGlyph } from "@/components/atoms/BrandGlyph";
 import { ActionLink } from "@/components/atoms/ActionLink";
 import { Cluster } from "@/components/atoms/Cluster";
 import { Container } from "@/components/atoms/Container";
-import { Eyebrow } from "@/components/atoms/Eyebrow";
 import { Reveal } from "@/components/atoms/Reveal";
 import { Section } from "@/components/atoms/Section";
 import { Stack } from "@/components/atoms/Stack";
@@ -36,7 +35,6 @@ export function ClosingCta({
               className="lg:flex-nowrap"
             >
               <Stack gap="sm" className="max-w-lg">
-                <Eyebrow onDark>{dict.schedule.meeting}</Eyebrow>
                 <h2 className="font-display text-[clamp(1.9rem,3.4vw,2.75rem)] leading-[1.02] text-balance">
                   {dict.booking.title}
                 </h2>
