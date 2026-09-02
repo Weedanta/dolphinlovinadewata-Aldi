@@ -28,7 +28,7 @@ const line: Variants = {
 };
 
 const word: Variants = {
-  hidden: { y: "110%" },
+  hidden: { y: "135%" },
   shown: {
     y: "0%",
     transition: { type: "spring", stiffness: 150, damping: 22, mass: 0.9 },
@@ -292,7 +292,7 @@ function HeroCopy({
         initial="hidden"
         animate="shown"
         variants={line}
-        className="font-display text-[clamp(2.1rem,5.4vw,4.5rem)] leading-[0.98] text-balance"
+        className="font-display text-[clamp(2.1rem,5.4vw,4.5rem)] leading-[1.05] text-balance"
       >
         {words.map((text, position) => {
           /*
@@ -310,7 +310,10 @@ function HeroCopy({
           return (
             <span
               key={`${text}-${position}`}
-              className="inline-block overflow-hidden pb-[0.06em] align-bottom"
+              className={cn(
+                "inline-block pb-[0.25em] -mb-[0.25em] align-bottom",
+                settled ? "overflow-visible" : "overflow-hidden",
+              )}
             >
               {settled ? (
                 <span className="inline-block">{body}</span>
