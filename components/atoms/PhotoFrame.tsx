@@ -64,6 +64,7 @@ export function PhotoFrame({
           fill
           priority={priority}
           sizes={sizes}
+          draggable={false}
           className="absolute inset-0 object-cover object-center"
         />
         {scrim ? (

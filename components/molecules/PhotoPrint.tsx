@@ -60,6 +60,7 @@ export function PhotoPrint({
           height={photo.height}
           sizes={sizes}
           priority={priority}
+          draggable={false}
           className="h-auto w-full"
         />
       </span>

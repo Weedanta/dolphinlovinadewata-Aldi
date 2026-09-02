@@ -53,6 +53,7 @@ export function PolaroidTile({
           height={photo.height}
           priority={priority}
           sizes="(min-width: 1024px) 24vw, (min-width: 640px) 45vw, 88vw"
+          draggable={false}
           className="aspect-4/5 w-full object-cover"
         />
       </span>

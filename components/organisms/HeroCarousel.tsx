@@ -150,6 +150,7 @@ export function HeroCarousel({
                 fill
                 priority={position === 0}
                 sizes="100vw"
+                draggable={false}
                 className="object-cover object-center"
               />
             </span>

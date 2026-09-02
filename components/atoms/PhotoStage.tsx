@@ -52,6 +52,7 @@ export function PhotoStage({ children, src, alt, className }: PhotoStageProps) {
           fill
           priority
           sizes="100vw"
+          draggable={false}
           className="object-cover object-center"
         />
       </span>
