@@ -138,8 +138,8 @@ export function SiteFooter({
 
           <Divider className="border-foam/40" />
 
-          <Cluster justify="between" gap="sm">
-            <p className="text-xs text-foam/55">
+          <Cluster justify="center" gap="sm">
+            <p className="text-center text-xs text-foam/55">
               {year} {site.name}. {dict.footer.rights}
             </p>
           </Cluster>
