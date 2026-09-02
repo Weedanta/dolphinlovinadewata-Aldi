@@ -303,6 +303,7 @@ export const en: Dictionary = {
     stepLabel: "Step",
     optional: "Optional",
     notChosen: "Not chosen yet",
+    chosenCount: "chosen",
     stepPickupHint: "This is what your pickup time and transfer charge are worked out from.",
     stepPackageHint: "An open trip is the cheapest, and fine to book on your own. A private boat sets its own hour and length.",
     stepPaxHint: "The price per person drops as the group grows.",

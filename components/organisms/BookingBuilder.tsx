@@ -165,11 +165,16 @@ export function BookingBuilder({
       ? `${adults} + ${active.freeChildren} ${dict.common.people}`
       : `${adults} ${dict.common.people}`;
 
+  /*
+    A count, not a list. This is the one step that can hold several answers at
+    once, and spelling all of them out turned its chip into a four line balloon
+    the moment a guest ticked more than one. The names are already on the rows
+    directly underneath it, ticked, and each is priced out by name in the
+    receipt alongside, so the chip only has to carry how many.
+  */
   const addOnAnswer =
     active.addOnIds.length > 0
-      ? active.addOnIds
-          .map((id) => dict.addOns.names[id as keyof typeof dict.addOns.names])
-          .join(", ")
+      ? `${active.addOnIds.length} ${dict.booking.chosenCount}`
       : undefined;
 
   return (

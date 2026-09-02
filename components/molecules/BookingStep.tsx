@@ -63,13 +63,19 @@ export function BookingStep({
 
           {/*
             The chip carries the state as well as the wording. Filled once the
-            step is answered, and a quiet sand pill while it is still open, so
-            a column of steps reads as a progress bar without one being drawn.
+            step is answered, and a quiet sand tag while it is still open, so a
+            column of steps reads as a progress bar without one being drawn.
+
+            Its corner is the soft radius rather than a full round. At one line
+            the two are indistinguishable, but a full round on an answer that
+            wraps swells into a speech balloon, which is what the longest
+            package names and the add-on step used to produce. Two lines is the
+            ceiling, and the shape holds at both.
           */}
           {answer ? (
             <p
               className={cn(
-                "max-w-[16rem] rounded-full px-4 py-2 text-right text-[13px] font-semibold leading-tight",
+                "line-clamp-2 max-w-[16rem] rounded-[var(--radius-soft)] px-4 py-2 text-right text-[13px] font-semibold leading-tight",
                 done ? "bg-tide text-white" : "bg-foam-warm text-ink-soft",
               )}
             >

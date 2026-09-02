@@ -324,6 +324,13 @@ export const id = {
     stepLabel: "Langkah",
     optional: "Opsional",
     notChosen: "Belum dipilih",
+    /*
+      Balasan untuk langkah yang jawabannya bisa lebih dari satu. Menyebut
+      semuanya membuat chip itu jadi balon empat baris, padahal namanya sudah
+      tercentang di baris bawahnya dan dirinci harganya di ringkasan, jadi
+      chip cukup menyebut berapa banyak. Ditulis untuk didahului angka.
+    */
+    chosenCount: "dipilih",
     stepPickupHint: "Kami hitung jam jemput dan biaya antarnya dari sini.",
     stepPackageHint: "Open trip paling murah dan boleh dipesan sendirian. Private trip bebas jam dan durasinya.",
     stepPaxHint: "Harga per orang turun mengikuti jumlah rombongan.",
