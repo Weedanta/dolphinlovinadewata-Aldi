@@ -46,7 +46,7 @@ export const addOns: AddOn[] = [
   },
   {
     id: "breakfast",
-    pricing: { kind: "perPerson", priceIdr: 50_000 },
+    pricing: { kind: "perPerson", priceIdr: 25_000 },
     estimated: true,
     boats: ["sharing", "private"],
   },
