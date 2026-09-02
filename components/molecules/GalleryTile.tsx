@@ -31,6 +31,7 @@ export function GalleryTile({
       height={photo.height}
       priority={priority}
       sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+      draggable={false}
       className={cn(
         // The sand ground shows through until the file lands, so a slow
         // connection fills the grid in rather than punching holes in it.

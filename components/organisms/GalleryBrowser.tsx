@@ -175,6 +175,7 @@ export function GalleryBrowser({ dict }: { dict: Dictionary }) {
               alt=""
               fill
               sizes="90vw"
+              draggable={false}
               className={cn(
                 "scale-125 object-cover blur-3xl saturate-150",
                 "transition-opacity duration-700",
@@ -256,6 +257,7 @@ export function GalleryBrowser({ dict }: { dict: Dictionary }) {
                 width={active.width}
                 height={active.height}
                 sizes="90vw"
+                draggable={false}
                 onLoad={() => setLoadedSrc(active.src)}
                 /*
                   Held off the viewport rather than off the mount. The chrome

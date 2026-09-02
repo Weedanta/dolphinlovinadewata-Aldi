@@ -123,6 +123,22 @@ describe("quote", () => {
     expect(q.hasEstimates).toBe(true);
   });
 
+  it("calculates breakfast add-on per person at 25,000 IDR", () => {
+    const q = quote({
+      packageId: "sharing-sunrise",
+      pax: 3,
+      freeChildren: 0,
+      addOnIds: ["breakfast"],
+      pickupId: null,
+      pickupMode: "pickup",
+    });
+    const breakfast = q.lines.find((l) => l.id === "addon:breakfast");
+    expect(breakfast?.units).toBe(3);
+    expect(breakfast?.unitPriceIdr).toBe(25_000);
+    expect(breakfast?.totalIdr).toBe(75_000);
+  });
+
+
   it("adds the pickup surcharge once per booking", () => {
     const q = quote({ packageId: "sharing-sunrise", pax: 4, freeChildren: 0, addOnIds: [], pickupId: "ubud", pickupMode: "pickup" });
     expect(q.totalIdr).toBe(300_000 + 600_000);

@@ -15,6 +15,7 @@ export function BrandMark({
       alt=""
       width={229}
       height={283}
+      draggable={false}
       className={cn("w-auto", size === "lg" ? "h-16" : "h-10", className)}
     />
   );

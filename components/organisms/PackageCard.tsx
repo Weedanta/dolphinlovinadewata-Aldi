@@ -51,11 +51,6 @@ export function PackageCard({
     >
       <Stack gap="lg" className="h-full">
         <Stack gap="sm">
-          <Eyebrow>
-            {pkg.boat === "sharing"
-              ? dict.packages.sharingTab
-              : dict.packages.privateTab}
-          </Eyebrow>
           <h3 className="font-display text-[1.7rem] leading-[1.08] text-balance">
             {name}
           </h3>

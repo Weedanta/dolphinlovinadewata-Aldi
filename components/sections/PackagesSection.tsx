@@ -12,14 +12,12 @@ export function PackagesSection({
   dict,
   currency,
   tone = "shallow",
-  eyebrow,
   showHeading = true,
 }: {
   locale: Locale;
   dict: Dictionary;
   currency: Currency;
   tone?: Tone;
-  eyebrow?: string;
   /** Off on the packages page, where the page header already says this. */
   showHeading?: boolean;
 }) {
@@ -30,7 +28,6 @@ export function PackagesSection({
           {showHeading ? (
             <Reveal>
               <SectionHeading
-                eyebrow={eyebrow}
                 title={dict.packages.title}
                 lede={dict.packages.lede}
               />

@@ -1,5 +1,4 @@
 import { Container } from "@/components/atoms/Container";
-import { Eyebrow } from "@/components/atoms/Eyebrow";
 import { Reveal } from "@/components/atoms/Reveal";
 import { Section } from "@/components/atoms/Section";
 import { Stack } from "@/components/atoms/Stack";
@@ -17,7 +16,6 @@ import { Stack } from "@/components/atoms/Stack";
  * past rather than a screen they have to scroll through.
  */
 export function PageIntro({
-  eyebrow,
   title,
   lede,
 }: {
@@ -30,7 +28,6 @@ export function PageIntro({
       <Container width="wide">
         <Reveal>
           <Stack gap="sm" className="max-w-3xl">
-            {eyebrow ? <Eyebrow onDark>{eyebrow}</Eyebrow> : null}
             <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.96] text-balance">
               {title}
             </h1>

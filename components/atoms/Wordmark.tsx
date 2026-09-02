@@ -30,6 +30,7 @@ export function Wordmark({
         alt=""
         width={229}
         height={283}
+        draggable={false}
         className="h-8 w-auto shrink-0 transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:-translate-y-px group-hover:scale-105"
         priority
       />

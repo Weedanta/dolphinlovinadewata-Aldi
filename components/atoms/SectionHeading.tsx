@@ -1,5 +1,4 @@
 import { cn } from "@/lib/cn";
-import { Eyebrow } from "./Eyebrow";
 import { Stack } from "./Stack";
 
 type SectionHeadingProps = {
@@ -18,7 +17,6 @@ const levels = {
 };
 
 export function SectionHeading({
-  eyebrow,
   title,
   lede,
   level = 2,
@@ -28,7 +26,6 @@ export function SectionHeading({
   const Tag = (["h1", "h2", "h3"] as const)[level - 1];
   return (
     <Stack gap="sm" className={cn("max-w-2xl", className)}>
-      {eyebrow ? <Eyebrow onDark={onDark}>{eyebrow}</Eyebrow> : null}
       <Tag className={cn("font-display text-balance", levels[level])}>
         {title}
       </Tag>
