@@ -1,0 +1,80 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ActionLink } from "@/components/atoms/ActionLink";
+import { Cluster } from "@/components/atoms/Cluster";
+import { Container } from "@/components/atoms/Container";
+import { Glyph } from "@/components/atoms/Glyph";
+import { Section } from "@/components/atoms/Section";
+import { Prose } from "@/components/atoms/Prose";
+import { SectionHeading } from "@/components/atoms/SectionHeading";
+import { Stack } from "@/components/atoms/Stack";
+import { Surface } from "@/components/atoms/Surface";
+import { BookingBuilder } from "@/components/organisms/BookingBuilder";
+import { PageIntro } from "@/components/sections/PageIntro";
+import { PolicyStrip } from "@/components/sections/PolicyStrip";
+import { packageById } from "@/content/packages";
+import { site } from "@/content/site";
+import { getDictionary, isLocale } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/booking">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return pageMetadata(locale, "booking");
+}
+
+export default async function BookingPage({
+  params,
+  searchParams,
+}: PageProps<"/[locale]/booking">) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const dict = getDictionary(locale);
+
+  /*
+    A package chosen on the trips page arrives here as ?package=. It is checked
+    against the price list rather than trusted: an unknown id leaves the builder
+    on its own default instead of pricing a trip that does not exist.
+  */
+  const requested = (await searchParams).package;
+  const initialPackageId =
+    typeof requested === "string" && packageById(requested) ? requested : undefined;
+
+  return (
+    <>
+      <PageIntro title={dict.booking.title} lede={dict.booking.lede} />
+
+      <Section tone="foam">
+        <Container width="wide">
+          <BookingBuilder dict={dict} initialPackageId={initialPackageId} />
+        </Container>
+      </Section>
+
+      <Section tone="shallow" size="tight">
+        <Container width="wide">
+          <Surface tone="paper" padding="lg" bezel>
+            <Stack gap="sm">
+              <SectionHeading title={dict.booking.meetingTitle} level={3} />
+              <Prose>{dict.booking.meetingBody}</Prose>
+              <Prose size="sm">{site.meetingPoint}</Prose>
+              <Cluster>
+                <ActionLink
+                  href={site.meetingPointMapsUrl}
+                  variant="outline"
+                  external
+                  mark={<Glyph name="MapPin" size={16} />}
+                >
+                  {dict.booking.openMaps}
+                </ActionLink>
+              </Cluster>
+            </Stack>
+          </Surface>
+        </Container>
+      </Section>
+
+      <PolicyStrip dict={dict} />
+    </>
+  );
+}
