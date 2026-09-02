@@ -1,0 +1,334 @@
+@import "tailwindcss";
+
+/*
+  Dolphin Lovina Dewata design tokens.
+
+  The palette is still the client's ocean, but pushed hard rather than washed
+  out. The earlier version sat in pastels, which read as timid on a screen; the
+  colours below keep the same family and crank the contrast:
+
+    #04182E  midnight   the deep sections and the footer, almost black
+    #0B6BD4  current    the only filled colour, so filling something means "act"
+    #12B5C9  aqua       ticks, marks and the accents that have to pop
+    #F5F2EA  paper      the page itself
+
+  Nothing here uses a white or translucent hairline. Surfaces separate from
+  each other with solid colour, weight and shadow, never with a glassy edge.
+*/
+
+@theme {
+  /* Deep water, dark to bright */
+  --color-abyss: #04182e;
+  --color-abyss-soft: #0a2e52;
+  --color-tide: #0b6bd4;
+  --color-tide-deep: #0850a3;
+  --color-shallow: #12b5c9;
+  --color-shallow-soft: #9ed7de;
+
+  /* Paper and ink */
+  --color-foam: #f5f2ea;
+  --color-foam-warm: #e8e1d1;
+  --color-ink: #0b2038;
+  --color-ink-soft: #46617a;
+
+  /*
+    Solid rules. Every edge on the site is one of these two, an actual colour
+    rather than white at some fraction of an alpha, so a card never reads as a
+    sheet of glass laid over the page.
+  */
+  --color-line: #dcd4c1;
+  --color-line-dark: #17395f;
+
+  /* One family for everything, plus a mono kept for clock times only. */
+  --font-sans: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /*
+    Concentric radii. A shell at 2rem holding a core at 1.625rem keeps the two
+    curves parallel once the 0.375rem of padding between them is accounted for.
+  */
+  --radius-core: 1.625rem;
+  --radius-shell: 2rem;
+  --radius-soft: 1.25rem;
+
+  /* One spring curve for anything CSS animates on its own. */
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-foam);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.65;
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /*
+    Headings are the same face as the body, set heavy and pulled tight. Jakarta
+    Sans carries a display line on its own at its bold weights, so the page
+    needs one family rather than two competing ones.
+  */
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.042em;
+  }
+
+  ::selection {
+    background-color: var(--color-tide);
+    color: var(--color-foam);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-tide);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Respect the user's motion preference across every animated element. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/*
+  Ambient light rather than a drop shadow. Three stacked layers in the ink
+  colour: a contact edge, a near field and a wide bloom. Nothing here is
+  neutral black, so cards sit in the water instead of on it.
+
+  These three are declared with `@utility` rather than inside `@layer
+  utilities`, because one of them only ever appears behind a variant. Tailwind
+  v4 builds a variant on demand from a registered utility, and a rule written
+  by hand into the utilities layer is not one: `hover:shadow-raise` compiled to
+  nothing at all, which is why every card that asked for the raised shadow
+  under the pointer had been lifting without it.
+*/
+@utility shadow-float {
+  box-shadow:
+    0 1px 2px rgba(11, 32, 56, 0.05),
+    0 10px 26px -12px rgba(11, 32, 56, 0.18),
+    0 30px 60px -30px rgba(11, 32, 56, 0.26);
+}
+
+@utility shadow-lift {
+  box-shadow:
+    0 2px 4px rgba(11, 32, 56, 0.07),
+    0 18px 40px -14px rgba(11, 32, 56, 0.24),
+    0 46px 90px -36px rgba(11, 32, 56, 0.34);
+}
+
+/* The shadow a card takes while the pointer is on it. */
+@utility shadow-raise {
+  box-shadow:
+    0 2px 4px rgba(11, 32, 56, 0.08),
+    0 26px 54px -18px rgba(11, 32, 56, 0.3),
+    0 60px 110px -44px rgba(11, 32, 56, 0.4);
+}
+
+@layer utilities {
+  /* The light page ground, with a wash of sand pooling high and to the right. */
+  .bg-lagoon {
+    background-color: var(--color-foam);
+    background-image:
+      linear-gradient(0deg, var(--color-foam) 0%, rgba(245, 242, 234, 0) 16%),
+      radial-gradient(120% 78% at 84% 4%, rgba(232, 225, 209, 0.95) 0%, rgba(232, 225, 209, 0) 62%),
+      radial-gradient(130% 82% at 36% 116%, rgba(18, 181, 201, 0.14) 0%, rgba(18, 181, 201, 0) 66%);
+  }
+
+  /* Its night counterpart: deep water lit from the upper right. */
+  .bg-lagoon-deep {
+    background-color: var(--color-abyss);
+    background-image:
+      radial-gradient(100% 70% at 84% 0%, rgba(11, 107, 212, 0.5) 0%, rgba(11, 107, 212, 0) 62%),
+      radial-gradient(80% 60% at 6% 100%, rgba(18, 181, 201, 0.22) 0%, rgba(18, 181, 201, 0) 62%);
+  }
+
+  /*
+    The hero scrim. A photograph is the ground behind the headline, so this has
+    to carry text at the lower left and let the picture open up toward the top
+    right. Two passes: a directional wash and a foot that anchors the copy.
+  */
+  .bg-scrim-hero {
+    background-image:
+      linear-gradient(
+        76deg,
+        rgba(4, 24, 46, 0.92) 0%,
+        rgba(4, 24, 46, 0.76) 30%,
+        rgba(4, 24, 46, 0.4) 58%,
+        rgba(4, 24, 46, 0.2) 100%
+      ),
+      linear-gradient(0deg, rgba(4, 24, 46, 0.85) 0%, rgba(4, 24, 46, 0) 46%);
+  }
+
+  /* A flat scrim for a picture used as a band rather than as a stage. */
+  .bg-scrim-flat {
+    background-image: linear-gradient(
+      180deg,
+      rgba(4, 24, 46, 0.5) 0%,
+      rgba(4, 24, 46, 0.28) 45%,
+      rgba(4, 24, 46, 0.72) 100%
+    );
+  }
+
+  /*
+    The link hub scrim. The whole window is one photograph of a dolphin under
+    open water, so this has to do two jobs at once: hold the brand block at the
+    top and the cards down the middle, and still let the animal read through.
+
+    It is heaviest at the two ends and thins to a little over a third across
+    the middle band, where the dolphin actually sits. The radial pass is a
+    vignette that pulls the corners down so the column reads as the centre of
+    the frame rather than as a panel dropped onto it.
+  */
+  .bg-scrim-hub {
+    background-image:
+      radial-gradient(74% 46% at 50% 22%, rgba(4, 24, 46, 0.62) 0%, rgba(4, 24, 46, 0) 100%),
+      radial-gradient(120% 90% at 50% 44%, rgba(4, 24, 46, 0) 0%, rgba(4, 24, 46, 0.5) 100%),
+      linear-gradient(
+        180deg,
+        rgba(4, 24, 46, 0.66) 0%,
+        rgba(4, 24, 46, 0.4) 30%,
+        rgba(4, 24, 46, 0.36) 64%,
+        rgba(4, 24, 46, 0.82) 100%
+      );
+  }
+
+  /* A wash over the foot of a framed photograph, so it settles into the page. */
+  .bg-scrim-frame {
+    background-image: linear-gradient(
+      190deg,
+      rgba(4, 24, 46, 0) 46%,
+      rgba(4, 24, 46, 0.16) 76%,
+      rgba(4, 24, 46, 0.38) 100%
+    );
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /*
+    Film grain. Fixed, inert and above the page so it never repaints while the
+    document scrolls. The turbulence is inlined so nothing is fetched for it.
+  */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* The horizon rule that separates a light section from the one after it. */
+  .rule-horizon {
+    background-image: linear-gradient(
+      90deg,
+      rgba(11, 32, 56, 0) 0%,
+      var(--color-line) 22%,
+      var(--color-line) 78%,
+      rgba(11, 32, 56, 0) 100%
+    );
+  }
+
+  /*
+    A block standing in for something that has not arrived yet.
+
+    Two tones, because the site has two grounds: `.skeleton` is for a panel on
+    paper and `.skeleton-deep` for one on deep water. Both are a flat block with
+    a highlight travelling across it, and both are built from the palette rather
+    than a neutral grey, so a page mid-load still looks like this site.
+
+    The highlight is a transform on a pseudo element, so nothing is laid out
+    again while it plays. Under `prefers-reduced-motion` the base rule up in
+    @layer base stops it after one pass and the flat block is what remains,
+    which is exactly the right behaviour: the placeholder still reads.
+  */
+  @keyframes skeleton-sweep {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  .skeleton,
+  .skeleton-deep {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skeleton {
+    background-color: var(--color-foam-warm);
+  }
+
+  .skeleton-deep {
+    background-color: #0a2e52;
+  }
+
+  .skeleton::after,
+  .skeleton-deep::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    animation: skeleton-sweep 1.7s var(--ease-spring) infinite;
+  }
+
+  .skeleton::after {
+    background-image: linear-gradient(
+      90deg,
+      rgba(220, 212, 193, 0) 0%,
+      rgba(255, 255, 255, 0.62) 50%,
+      rgba(220, 212, 193, 0) 100%
+    );
+  }
+
+  .skeleton-deep::after {
+    background-image: linear-gradient(
+      90deg,
+      rgba(18, 181, 201, 0) 0%,
+      rgba(18, 181, 201, 0.24) 50%,
+      rgba(18, 181, 201, 0) 100%
+    );
+  }
+
+  /*
+    The slow drift a hero photograph makes while its slide is on screen. It is
+    a transform on the image alone, so nothing around it is laid out again, and
+    the scale never returns to 1, which would show the frame edge.
+  */
+  @keyframes hero-drift {
+    from {
+      transform: scale(1.08) translate3d(0, 0, 0);
+    }
+    to {
+      transform: scale(1.17) translate3d(-1.4%, -1.6%, 0);
+    }
+  }
+
+  .animate-hero-drift {
+    animation: hero-drift 13s linear forwards;
+  }
+}
