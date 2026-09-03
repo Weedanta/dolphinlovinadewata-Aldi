@@ -179,7 +179,7 @@ export function BookingBuilder({
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start lg:gap-14">
-      <ol className="flex flex-col gap-5">
+      <ol className="flex min-w-0 flex-col gap-5">
         <BookingStep
           step={1}
           stepLabel={dict.booking.stepLabel}
@@ -302,7 +302,7 @@ export function BookingBuilder({
         screen the steps need. The bar at the foot of the window carries the
         same total and the same action instead.
       */}
-      <div className="hidden lg:block">
+      <div className="hidden min-w-0 lg:block">
         <QuoteSummary
           view={view}
           message={message}
