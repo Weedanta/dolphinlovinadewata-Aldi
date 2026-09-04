@@ -86,10 +86,17 @@ export function PackageCard({
             {flat ? null : (
               <span className="text-sm opacity-65">{dict.packages.from}</span>
             )}
+            {/*
+              The one figure the card exists to deliver, so it is the one thing
+              on it wearing the accent. Everything around it -- the name, the
+              blurb, the clock plates -- stays ink and sand, which is what lets
+              a single blue number be found without hunting.
+            */}
             <Price
               amountIdr={lowestRate(pkg.tiers)}
               currency={currency}
               size="md"
+              className="text-tide"
             />
             <span className="text-sm opacity-65">{dict.packages.perPerson}</span>
           </Cluster>
@@ -131,10 +138,15 @@ export function PackageCard({
           The id rides along, so pressing this lands on the booking page with
           this trip already chosen. Without it the reader arrived at whatever
           the builder happened to default to and had to pick again.
+
+          Filled rather than outlined. Tide is the site's only filled colour and
+          filling something is how the site says "act", which is exactly what
+          this control is: the act the whole card is built to reach. As an
+          outline it sat at the foot of the card looking like a disabled field.
         */}
         <ActionLink
           href={bookingHref(locale, pkg.id)}
-          variant="outline"
+          variant="primary"
           icon="ArrowRight"
           className="mt-auto w-full"
         >

@@ -40,7 +40,19 @@ export function PriceTierRow({
       >
         {tierLabel(tier, dict)}
       </span>
-      <Price amountIdr={tier.pricePerPersonIdr} currency={currency} size="sm" />
+      {/*
+        The figure carries the colour, the band label does not. A tier table is
+        read down its right hand edge -- the reader is looking for the row their
+        party size lands in and then the number beside it -- so the numbers are
+        the column that has to be scannable. Set in ink like the labels, the
+        whole table read as one grey block and the client called it dead.
+      */}
+      <Price
+        amountIdr={tier.pricePerPersonIdr}
+        currency={currency}
+        size="sm"
+        className="text-tide"
+      />
     </li>
   );
 }

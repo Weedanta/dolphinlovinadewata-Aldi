@@ -4,7 +4,9 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion, type Variants } from "motion/react";
 import { ActionLink } from "@/components/atoms/ActionLink";
+import { Glyph } from "@/components/atoms/Glyph";
 import { Price } from "@/components/atoms/Price";
+import { heroHighlights } from "@/content/facilities";
 import { heroSlides } from "@/content/gallery";
 import { packages } from "@/content/packages";
 import type { Locale } from "@/content/types";
@@ -160,7 +162,7 @@ export function HeroCarousel({
 
       <span aria-hidden className="absolute inset-0 -z-10 bg-scrim-hero" />
 
-      <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-32 sm:px-8 sm:pb-24 sm:pt-40">
+      <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-24 sm:px-8 sm:pb-24 sm:pt-40">
         {/*
           Keyed on the index, so React throws the copy away and builds it again
           when the slide turns over, and the entrance replays from the start.
@@ -175,7 +177,7 @@ export function HeroCarousel({
           locale={locale}
         />
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
           <ActionLink
             href={href(locale, "booking")}
             size="lg"
@@ -192,6 +194,52 @@ export function HeroCarousel({
             {dict.hero.secondaryCta}
           </ActionLink>
         </div>
+
+        {/*
+          The four facilities, under the buttons, and deliberately outside the
+          keyed copy block: they do not belong to any one chapter of the
+          morning, so they stay put while the headline and the photograph turn
+          over. That gives the eye one thing on this screen that is holding
+          still, and it means nothing here replays an entrance every ten
+          seconds.
+
+          There is no entrance on them at all, for the same reason the buttons
+          above have none. A hidden starting state on a row this far down the
+          stage buys very little and costs the background-tab risk the rest of
+          this file is written around.
+
+          Icon and label, no pill. A badge here would read as a template, and
+          the labels carry their own conditions anyway: pickup is free "around
+          Lovina" because it is charged from Seririt outward, and the shower is
+          "at basecamp" because it is a fact about the place rather than a line
+          in the 75k open trip. That is what lets them sit directly beneath the
+          starting price without qualifying it away.
+        */}
+        <ul
+          className="mt-5 grid max-w-2xl grid-cols-2 gap-x-5 gap-y-2.5
+            sm:mt-7 sm:flex sm:max-w-none sm:flex-wrap sm:gap-x-8 sm:gap-y-3"
+        >
+          {heroHighlights.map((item) => (
+            <li
+              key={item.id}
+              className="flex items-start gap-2 text-[13px] leading-[1.3]
+                text-foam/85 sm:items-center sm:gap-2.5 sm:text-[15px]"
+            >
+              <Glyph
+                name={item.icon}
+                size={18}
+                className="mt-[0.15em] text-shallow sm:mt-0"
+              />
+              <span>
+                {
+                  dict.hero.highlights[
+                    item.id as keyof typeof dict.hero.highlights
+                  ]
+                }
+              </span>
+            </li>
+          ))}
+        </ul>
 
         {/*
           Which of the three is playing, and a way to pick one. It sits centred
@@ -270,9 +318,9 @@ function HeroCopy({
 
   // Held in one place so the entering and the settled branch cannot drift.
   const ledeClass =
-    "js-anim mt-5 max-w-xl text-pretty text-[16px] leading-[1.6] text-foam/80 sm:text-[18px]";
+    "js-anim mt-4 max-w-xl text-pretty text-[16px] leading-[1.6] text-foam/80 sm:mt-5 sm:text-[18px]";
   const priceClass =
-    "js-anim mt-5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[16px] text-foam/70 sm:text-[18px]";
+    "js-anim mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[16px] text-foam/70 sm:mt-5 sm:text-[18px]";
 
   const priceLine = (
     <>

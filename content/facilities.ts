@@ -22,3 +22,23 @@ export const safety: FacilityEntry[] = [
   { id: "weatherCall", icon: "CloudSun" },
   { id: "distanceRule", icon: "Waves" },
 ];
+
+/**
+ * The four the hero leads with, and the reason it can lead with them.
+ *
+ * Three of these four are true of every guest on the water, including the one
+ * paying the 75k open trip rate, which is what lets them sit beside that
+ * figure without qualifying it away in a footnote. The fourth, the shower, is
+ * a fact about the basecamp rather than a line in any package, and its copy
+ * says so.
+ *
+ * Pickup is the one that needs its condition carried in the label itself:
+ * it is free around Lovina and charged from Seririt outward (see
+ * `pickups.ts`), so the label reads "around Lovina" and never just "pickup".
+ */
+export const heroHighlights: FacilityEntry[] = [
+  { id: "pickup", icon: "Car" },
+  { id: "shower", icon: "ShowerHead" },
+  { id: "lifeJacket", icon: "LifeBuoy" },
+  { id: "coffeeBreak", icon: "Coffee" },
+];

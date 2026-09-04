@@ -76,6 +76,12 @@ export const en: Dictionary = {
     surchargeFree: "No transfer charge",
     slideLabel: "Slide",
     factFrom: "From",
+    highlights: {
+      pickup: "Free pickup around Lovina",
+      shower: "Shower and fresh water at basecamp",
+      lifeJacket: "Life jackets for everyone",
+      coffeeBreak: "Coffee and tea before and after",
+    },
     primaryCta: "Build your price",
     secondaryCta: "See the packages",
   },
