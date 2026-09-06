@@ -6,7 +6,7 @@
 export const site = {
   name: "Dolphin Lovina Dewata",
   shortName: "Lovina Dewata",
-  whatsappNumber: "6285338613759",
+  whatsappNumber: "6282320203178",
   instagramUrl: "https://www.instagram.com/dolphinlovinadewata/",
   tiktokUrl: "https://www.tiktok.com/@dolphinlovinadewata",
   meetingPoint: "Pantai Kalibukbuk, Lovina, Buleleng, Bali",
