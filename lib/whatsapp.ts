@@ -87,7 +87,7 @@ const areaNames: Record<string, string> = {
 };
 
 export function pickupAreaName(pickupId: string, locale: Locale): string {
-  if (pickupId === "canggu") return locale === "id" ? "Canggu dan Seminyak" : areaNames.canggu;
-  if (pickupId === "kuta") return locale === "id" ? "Kuta dan bandara" : areaNames.kuta;
+  if (pickupId === "canggu") return locale === "id" ? "Canggu & Seminyak" : areaNames.canggu;
+  if (pickupId === "kuta") return locale === "id" ? "Kuta & Bandara" : areaNames.kuta;
   return areaNames[pickupId] ?? pickupId;
 }

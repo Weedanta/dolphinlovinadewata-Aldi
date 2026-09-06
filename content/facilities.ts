@@ -14,6 +14,13 @@ export const facilities: FacilityEntry[] = [
   { id: "snorkelGear", icon: "Glasses" },
   { id: "hammock", icon: "TreePalm" },
   { id: "coffeeBreak", icon: "Coffee" },
+  /*
+    The two ashore, which close the morning and so close the row. They were
+    always part of the trip but only ever appeared inside a package's list of
+    inclusions, so a reader who stopped at this band never learned about them.
+  */
+  { id: "shower", icon: "ShowerHead" },
+  { id: "meal", icon: "UtensilsCrossed" },
 ];
 
 export const safety: FacilityEntry[] = [

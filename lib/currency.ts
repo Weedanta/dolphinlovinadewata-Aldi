@@ -7,6 +7,13 @@ import type { Currency } from "@/content/types";
  * Dollars are rounded to whole units: the rate is indicative, and cents would
  * imply a precision we do not have.
  *
+ * The dollar figure always rounds *up*, never to nearest. Rounding to nearest
+ * quietly undercuts the rupiah price a guest will actually be asked for: the
+ * Rp25.000 breakfast divided by a 17.700 rate is $1.41, which read as "$1" and
+ * made the dollar column look like a cheaper menu than the rupiah one. Rounding
+ * up means the dollar figure is never less than what is charged, so the worst
+ * case is a guest who paid a few thousand rupiah less than they expected.
+ *
  * The rate is passed in rather than read from a constant so the live figure
  * fetched in lib/rates.ts can reach every price on the page. The fallback keeps
  * the pure functions usable from a test without a network.
@@ -16,7 +23,7 @@ export function toDisplayUnits(
   currency: Currency,
   rate: number = site.usdRate,
 ): number {
-  return currency === "USD" ? Math.round(amountIdr / rate) : amountIdr;
+  return currency === "USD" ? Math.ceil(amountIdr / rate) : amountIdr;
 }
 
 /** Formats a value that is already in display units. */
@@ -49,5 +56,5 @@ export function formatClock(minutes: number): string {
 export function formatDuration(minutes: number, locale: "id" | "en"): string {
   const hours = minutes / 60;
   const value = Number.isInteger(hours) ? String(hours) : hours.toFixed(1);
-  return locale === "id" ? `${value} jam` : `${value} hours`;
+  return locale === "id" ? `±${value} jam` : `±${value} hours`;
 }
