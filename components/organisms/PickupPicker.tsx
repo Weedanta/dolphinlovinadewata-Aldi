@@ -176,11 +176,22 @@ export function PickupPicker({
                     <span className="text-sm opacity-70">
                       {dict.hero.surcharge}
                     </span>
-                    <Price
-                      amountIdr={area.surchargeIdr}
-                      currency={currency}
-                      size="sm"
-                    />
+                    {/*
+                      The charge is per vehicle, not per head, and a group of
+                      four reading it as four fares is the one misreading that
+                      loses a booking. The unit sits flush against the figure,
+                      so it reads as one price rather than a price and a note.
+                    */}
+                    <span className="inline-flex items-baseline">
+                      <Price
+                        amountIdr={area.surchargeIdr}
+                        currency={currency}
+                        size="sm"
+                      />
+                      <span className="text-sm opacity-70">
+                        {dict.hero.surchargeUnit}
+                      </span>
+                    </span>
                   </>
                 ) : (
                   <span className="text-sm opacity-70">

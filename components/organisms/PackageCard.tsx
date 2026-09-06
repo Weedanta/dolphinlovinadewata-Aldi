@@ -51,10 +51,10 @@ export function PackageCard({
     >
       <Stack gap="lg" className="h-full">
         <Stack gap="sm">
-          <h3 className="font-display text-[1.7rem] leading-[1.08] text-balance">
+          <h3 className="font-display text-[1.7rem] font-bold leading-[1.08] text-balance">
             {name}
           </h3>
-          <p className="text-[14.5px] leading-relaxed text-ink-soft">{blurb}</p>
+          <p className="text-[14.5px] font-normal leading-relaxed text-ink-soft">{blurb}</p>
         </Stack>
 
         <Stack gap="xs">
@@ -74,7 +74,7 @@ export function PackageCard({
           />
           <Cluster gap="xs" align="center">
             <Glyph name="Clock" size={14} className="opacity-55" />
-            <span className="text-xs opacity-70">
+            <span className="text-xs font-normal opacity-70">
               {dict.packages.duration}:{" "}
               {formatDuration(pkg.durationMinutes, locale)}
             </span>
@@ -84,17 +84,24 @@ export function PackageCard({
         <Stack gap="xs">
           <Cluster gap="xs" align="baseline">
             {flat ? null : (
-              <span className="text-sm opacity-65">{dict.packages.from}</span>
+              <span className="text-sm font-normal opacity-65">{dict.packages.from}</span>
             )}
+            {/*
+              The one figure the card exists to deliver, so it is the one thing
+              on it wearing the accent. Everything around it -- the name, the
+              blurb, the clock plates -- stays ink and sand, which is what lets
+              a single blue number be found without hunting.
+            */}
             <Price
               amountIdr={lowestRate(pkg.tiers)}
               currency={currency}
               size="md"
+              className="text-tide font-bold"
             />
-            <span className="text-sm opacity-65">{dict.packages.perPerson}</span>
+            <span className="text-sm font-normal opacity-65">{dict.packages.perPerson}</span>
           </Cluster>
           {flat ? (
-            <span className="text-xs text-ink-soft">
+            <span className="text-xs font-normal text-ink-soft">
               {dict.packages.flatRate}
             </span>
           ) : null}
@@ -102,7 +109,7 @@ export function PackageCard({
 
         {flat ? null : (
           <Stack gap="xs">
-            <Eyebrow>{dict.packages.tierHeadPrice}</Eyebrow>
+            <Eyebrow className="font-bold">{dict.packages.tierHeadPrice}</Eyebrow>
             <Stack gap="none" as="ul">
               {pkg.tiers.map((tier) => (
                 <PriceTierRow
@@ -117,26 +124,44 @@ export function PackageCard({
         )}
 
         <Stack gap="xs">
-          <Eyebrow>{dict.packages.includesTitle}</Eyebrow>
+          <Eyebrow className="font-bold">{dict.packages.includesTitle}</Eyebrow>
           <Stack gap="xs" as="ul">
             {pkg.includes.map((key) => (
-              <IncludeItem key={key}>
+              <IncludeItem key={key} variant="include">
                 {dict.includes[key as keyof typeof dict.includes]}
               </IncludeItem>
             ))}
           </Stack>
         </Stack>
 
+        {pkg.excludes && pkg.excludes.length > 0 ? (
+          <Stack gap="xs">
+            <Eyebrow className="font-bold">{dict.packages.excludesTitle}</Eyebrow>
+            <Stack gap="xs" as="ul">
+              {pkg.excludes.map((key) => (
+                <IncludeItem key={key} variant="exclude">
+                  {dict.includes[key as keyof typeof dict.includes]}
+                </IncludeItem>
+              ))}
+            </Stack>
+          </Stack>
+        ) : null}
+
         {/*
           The id rides along, so pressing this lands on the booking page with
           this trip already chosen. Without it the reader arrived at whatever
           the builder happened to default to and had to pick again.
+
+          Filled rather than outlined. Tide is the site's only filled colour and
+          filling something is how the site says "act", which is exactly what
+          this control is: the act the whole card is built to reach. As an
+          outline it sat at the foot of the card looking like a disabled field.
         */}
         <ActionLink
           href={bookingHref(locale, pkg.id)}
-          variant="outline"
+          variant="primary"
           icon="ArrowRight"
-          className="mt-auto w-full"
+          className="mt-auto w-full font-medium"
         >
           {dict.packages.select}
         </ActionLink>

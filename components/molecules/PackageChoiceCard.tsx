@@ -79,7 +79,7 @@ export function PackageChoiceCard({
             >
               {boatLabel}
             </span>
-            <span className="font-display text-[1.25rem] leading-snug">
+            <span className="font-display text-[1.25rem] font-bold leading-snug">
               {name}
             </span>
           </span>
@@ -101,7 +101,7 @@ export function PackageChoiceCard({
 
         <span
           className={cn(
-            "text-[14.5px] leading-relaxed",
+            "text-[14.5px] font-normal leading-relaxed",
             selected ? "text-foam/75" : "text-ink-soft",
           )}
         >
@@ -117,7 +117,7 @@ export function PackageChoiceCard({
             />
             <span
               className={cn(
-                "text-[13px]",
+                "text-[13px] font-normal",
                 selected ? "text-foam/75" : "text-ink-soft",
               )}
             >
@@ -128,7 +128,7 @@ export function PackageChoiceCard({
             {flat ? null : (
               <span
                 className={cn(
-                  "text-[13px]",
+                  "text-[13px] font-normal",
                   selected ? "text-foam/75" : "text-ink-soft",
                 )}
               >
@@ -139,6 +139,7 @@ export function PackageChoiceCard({
               amountIdr={lowestRate(pkg.tiers)}
               currency={currency}
               size="sm"
+              className="font-bold"
             />
             <span
               className={cn(

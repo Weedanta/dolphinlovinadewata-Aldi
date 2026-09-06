@@ -36,10 +36,10 @@ export function ClosingCta({
             >
               <Stack gap="sm" className="max-w-lg">
                 <h2 className="font-display text-[clamp(1.9rem,3.4vw,2.75rem)] leading-[1.02] text-balance">
-                  {dict.booking.title}
+                  {dict.closingCta.title}
                 </h2>
                 <p className="text-[15px] leading-relaxed text-foam/70">
-                  {dict.booking.lede}
+                  {dict.closingCta.lede}
                 </p>
               </Stack>
 
@@ -49,7 +49,7 @@ export function ClosingCta({
                   size="lg"
                   icon="ArrowRight"
                 >
-                  {dict.hero.primaryCta}
+                  {dict.closingCta.primaryCta}
                 </ActionLink>
                 <ActionLink
                   href={whatsAppLink()}

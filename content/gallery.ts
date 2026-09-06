@@ -1,3 +1,5 @@
+import type { RouteKey } from "@/lib/routes";
+
 export type GalleryCategory = "watching" | "swimming" | "snorkeling";
 
 export type Photo = {
@@ -28,21 +30,6 @@ export const photos: Photo[] = [
   { src: "/photos/snorkeling/sn1.jpg", width: 669, height: 446, category: "snorkeling", altKey: "shallows" },
 ];
 
-/**
- * The hero photograph: the leaping spinner at sunrise, with a jukung and the
- * North Bali ridge behind it. It carries the whole proposition in one frame.
- *
- * It is the smallest file we show large, but it survives the frame because it
- * is almost all water, haze and sky. There is very little fine detail in it to
- * lose, and the warm pastel it is lit in is the same light the page is built
- * from, so the picture sits in the ground rather than on top of it.
- */
-export const heroPhoto = {
-  src: "/photos/watching/w1.jpg",
-  width: 720,
-  height: 443,
-} as const;
-
 /** The close portrait, used where a single quiet image is wanted. */
 export const portraitPhoto = {
   src: "/photos/background.jpg",
@@ -64,19 +51,83 @@ export const storyPhoto = {
 
 export const galleryCategories: GalleryCategory[] = ["watching", "swimming", "snorkeling"];
 
+/** Where one of a hero chapter's two buttons goes. `hash` scrolls the home page. */
+export type HeroDestination = { route: RouteKey; hash?: string };
+
+export type HeroSlide = {
+  src: string;
+  width: number;
+  height: number;
+  altKey: string;
+  /** Whether the starting rate is set under the paragraph on this chapter. */
+  price: boolean;
+  primary: HeroDestination;
+  secondary: HeroDestination;
+};
+
 /**
- * The three photographs the home hero cycles through, one every ten seconds.
+ * The three chapters the home hero cycles through, one every ten seconds.
  *
- * They are the largest files we hold, which matters here because each one is
- * stretched across the whole viewport rather than seated in a column. They are
- * also ordered as a narrative, and the copy in the dictionary is written to
- * match that order: leaving in the dark, the pod surfacing, then the water.
+ * The client asked for the hero to argue three separate things rather than
+ * narrate one morning three times over: what the trip is (the experience), how
+ * the morning runs (the journey), and what this operator does that the other
+ * boats on the same beach do not (waiting instead of chasing). So a chapter is
+ * a photograph, two destinations, and the question of whether the price belongs
+ * on it. The words for each are in the dictionary, in this order.
+ *
+ * Photograph and destination travel together on purpose. A chapter that argues
+ * the itinerary and then sends the reader to the gallery is the same failure as
+ * a headline about a sunrise sitting over a photograph of a reef.
+ *
+ * The price is carried by the first chapter alone. That is the one making the
+ * offer; on the other two, a starting rate under a sentence about a 05.45
+ * meeting point or about keeping our distance reads as a price tag stapled to
+ * an argument.
  *
  * Only the first is fetched eagerly. The other two are ordinary lazy images
  * and have ten seconds to arrive before anyone sees them.
  */
 export const heroSlides = [
-  { src: "/photos/background.jpg", width: 2048, height: 2048, altKey: "portrait" },
-  { src: "/photos/watching/w2.jpg", width: 1170, height: 1560, altKey: "pod" },
-  { src: "/photos/swimming/s2.jpg", width: 1170, height: 1560, altKey: "towed" },
-] as const;
+  {
+    /*
+      Slide 1 - Pengalaman: Perahu jukung tradisional dengan wisatawan di perairan
+      Lovina saat matahari terbit, lumba-lumba melompat lincah di perairan tenang
+      dengan latar perbukitan Bali Utara.
+    */
+    src: "/photos/hero/slide-1-experience.webp",
+    width: 1920,
+    height: 1080,
+    altKey: "leap",
+    price: true,
+    primary: { route: "booking" },
+    secondary: { route: "packages" },
+  },
+  {
+    /*
+      Slide 2 - Perjalanan: POV atmosferik dari haluan perahu jukung di laut
+      Lovina yang tenang pada pukul 06.00 pagi, dengan latar siluet pegunungan
+      dan fajar keemasan yang jernih tanpa blur.
+    */
+    src: "/photos/hero/slide-2-journey.webp",
+    width: 1920,
+    height: 1080,
+    altKey: "morningBoat",
+    price: false,
+    primary: { route: "packages" },
+    secondary: { route: "home", hash: "itinerary" },
+  },
+  {
+    /*
+      Slide 3 - Keunikan: Kawanan lumba-lumba liar berenang damai dan naik ke
+      permukaan laut di pagi hari, dengan kapal menunggu di kejauhan dengan mesin
+      mati ("kami tidak mengejar, kami menunggu").
+    */
+    src: "/photos/hero/slide-3-unique.webp",
+    width: 1920,
+    height: 1080,
+    altKey: "pod",
+    price: false,
+    primary: { route: "about" },
+    secondary: { route: "booking" },
+  },
+] as const satisfies readonly HeroSlide[];

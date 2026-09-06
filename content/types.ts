@@ -20,6 +20,8 @@ export type TourPackage = {
   tiers: PriceTier[];
   /** Keys into the include list, resolved per locale by the dictionary. */
   includes: string[];
+  /** Keys into the exclude list, resolved per locale by the dictionary. */
+  excludes?: string[];
   activities: string[];
 };
 

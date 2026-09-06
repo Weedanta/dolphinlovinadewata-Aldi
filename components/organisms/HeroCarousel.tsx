@@ -4,8 +4,10 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion, type Variants } from "motion/react";
 import { ActionLink } from "@/components/atoms/ActionLink";
+import { Glyph } from "@/components/atoms/Glyph";
 import { Price } from "@/components/atoms/Price";
-import { heroSlides } from "@/content/gallery";
+import { heroHighlights } from "@/content/facilities";
+import { heroSlides, type HeroDestination } from "@/content/gallery";
 import { packages } from "@/content/packages";
 import type { Locale } from "@/content/types";
 import { photoAlt } from "@/lib/altText";
@@ -68,9 +70,15 @@ const fadePrice = fadeAt(0.32);
  * sitting in its lower left corner, and both of them changing together every
  * ten seconds.
  *
- * The three slides are three chapters of the same morning, so the picture and
- * the words always agree with each other. Swapping only the image would leave
- * a headline about a sunrise sitting over a photograph of a reef.
+ * The three slides are three chapters, and each one argues a different thing:
+ * what the trip is, how the morning runs, and why this boat waits where the
+ * others chase. Photograph, words, price and both buttons turn over together,
+ * so a chapter never argues one thing and points at another. Swapping only the
+ * image would leave a headline about a sunrise over a photograph of a reef.
+ *
+ * The chapter table -- picture, destinations, and which one carries the price
+ * -- is `heroSlides` in `content/gallery.ts`; the words are the matching entry
+ * in `dict.hero.slides`. The two are ordered the same and read by index.
  *
  * The height is fixed rather than a minimum. Under `min-h` the section grew to
  * fit whichever headline was playing, so a two line slide and a three line
@@ -108,7 +116,19 @@ export function HeroCarousel({
   }, [index, count]);
 
   const slide = slides[index];
+  const chapter = heroSlides[index];
   const cheapest = Math.min(...packages.map((pkg) => lowestRate(pkg.tiers)));
+
+  /*
+    Where a chapter's button goes. The itinerary is a section of this same page
+    rather than a route of its own, so the second button on the journey chapter
+    has to resolve to `/id#itinerary` and let the smooth scroll set on <html>
+    carry it there.
+  */
+  const destination = (target: HeroDestination) =>
+    target.hash
+      ? `${href(locale, target.route)}#${target.hash}`
+      : href(locale, target.route);
 
   return (
     <section
@@ -160,7 +180,9 @@ export function HeroCarousel({
 
       <span aria-hidden className="absolute inset-0 -z-10 bg-scrim-hero" />
 
-      <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-32 sm:px-8 sm:pb-24 sm:pt-40">
+      <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-24 sm:px-8 sm:pb-24 sm:pt-40
+          [@media(max-height:740px)_and_(max-width:639px)]:pb-12 [@media(max-height:740px)_and_(max-width:639px)]:pt-14
+          sm:[@media(max-height:780px)]:pt-24 sm:[@media(max-height:780px)]:pb-16">
         {/*
           Keyed on the index, so React throws the copy away and builds it again
           when the slide turns over, and the entrance replays from the start.
@@ -169,27 +191,110 @@ export function HeroCarousel({
           key={index}
           heading={slide.heading}
           lede={slide.lede}
+          showPrice={chapter.price}
           fromLabel={dict.hero.factFrom}
           perPersonLabel={dict.packages.perPerson}
           cheapest={cheapest}
           locale={locale}
         />
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        {/*
+          The four facilities, and the reason they sit here rather than under
+          the buttons.
+
+          This is what the operator is actually selling against the other boats
+          on the same beach, so it is read before the reader is offered a way to
+          leave the screen. Directly under the starting price, it also makes the
+          pairing the copy is really making -- this is the rate, and this is what
+          the rate comes with -- instead of leaving the price to stand alone and
+          the facilities to trail after the call to action as a footnote. Set
+          under the buttons at 13px they read as small print, which is precisely
+          the complaint.
+
+          Outside the keyed copy block on purpose: they belong to no single
+          chapter of the morning, so they hold still while the headline and the
+          photograph turn over every ten seconds.
+
+          No entrance on them, for the same reason the buttons have none. A
+          hidden starting state this far down the stage buys little and costs
+          the background-tab risk the rest of this file is written around.
+
+          Icon and label, no pill and no rule above or below. A badge would read
+          as a template, and a hairline over a photograph has to be translucent,
+          which is the glassy edge the palette was rebuilt to remove. The block
+          separates by size and air instead.
+
+          The labels carry their own conditions: pickup is free "around Lovina"
+          because it is charged from Seririt outward, and the shower is "at
+          basecamp" because it is a fact about the place rather than a line in
+          the 75k open trip. That is what lets them sit against the starting
+          price without qualifying it away.
+        */}
+        <ul
+          className="mt-6 grid max-w-2xl grid-cols-2 gap-x-5 gap-y-3
+            sm:mt-7 sm:flex sm:max-w-none sm:flex-wrap sm:gap-x-9 sm:gap-y-3
+            [@media(max-height:740px)_and_(max-width:639px)]:mt-4 [@media(max-height:740px)_and_(max-width:639px)]:gap-y-2"
+        >
+          {heroHighlights.map((item) => (
+            <li
+              key={item.id}
+              className="flex items-start gap-2.5 text-[15px] font-medium leading-[1.35]
+                text-foam sm:items-center sm:text-[17px]
+                [@media(max-height:740px)_and_(max-width:639px)]:text-[13.5px]"
+            >
+              {/* Aqua, which is the site's mark colour for anything carried on deep water. */}
+              <Glyph
+                name={item.icon}
+                size={20}
+                className="mt-[0.1em] text-shallow sm:mt-0"
+              />
+              <span>
+                {
+                  dict.hero.highlights[
+                    item.id as keyof typeof dict.hero.highlights
+                  ]
+                }
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        {/*
+          The two buttons belong to the chapter, not to the stage.
+
+          Each chapter ends on a different question, so it has to offer the
+          answer to that question: the experience chapter ends on a price and
+          offers to build one, the journey chapter ends on a 05.45 meeting point
+          and offers the itinerary, and the ethics chapter offers the page where
+          that is explained at length. A fixed pair of buttons under all three
+          left two of the chapters arguing something and then pointing somewhere
+          else.
+
+          Deliberately outside the keyed copy block even though the labels turn
+          over with it. Inside, they would remount every ten seconds and need a
+          hidden starting state to enter from, which is the background-tab risk
+          the rest of this file is written around -- and a call to action that
+          might not paint is worse than one that simply changes. React swaps the
+          text and the href in place; nothing here animates.
+        */}
+        <div
+          className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8
+            [@media(max-height:740px)_and_(max-width:639px)]:mt-4"
+        >
           <ActionLink
-            href={href(locale, "booking")}
+            href={destination(chapter.primary)}
             size="lg"
             icon="ArrowRight"
             variant="onPhoto"
           >
-            {dict.hero.primaryCta}
+            {slide.primaryCta}
           </ActionLink>
           <ActionLink
-            href={href(locale, "packages")}
+            href={destination(chapter.secondary)}
             variant="onDark"
             size="lg"
           >
-            {dict.hero.secondaryCta}
+            {slide.secondaryCta}
           </ActionLink>
         </div>
 
@@ -202,7 +307,10 @@ export function HeroCarousel({
           The button is a 24 by 44 hit area around a small dot, so the target
           clears the minimum without the dot having to be large.
         */}
-        <ul className="absolute inset-x-0 bottom-5 flex items-center justify-center sm:bottom-7">
+        <ul
+          className="absolute inset-x-0 bottom-5 flex items-center justify-center sm:bottom-7
+            [@media(max-height:740px)_and_(max-width:639px)]:bottom-1"
+        >
           {slides.slice(0, count).map((entry, position) => (
             <li key={entry.heading}>
               <button
@@ -247,6 +355,7 @@ export function HeroCarousel({
 function HeroCopy({
   heading,
   lede,
+  showPrice,
   fromLabel,
   perPersonLabel,
   cheapest,
@@ -254,6 +363,7 @@ function HeroCopy({
 }: {
   heading: string;
   lede: string;
+  showPrice: boolean;
   fromLabel: string;
   perPersonLabel: string;
   cheapest: number;
@@ -270,9 +380,11 @@ function HeroCopy({
 
   // Held in one place so the entering and the settled branch cannot drift.
   const ledeClass =
-    "js-anim mt-5 max-w-xl text-pretty text-[16px] leading-[1.6] text-foam/80 sm:text-[18px]";
+    "js-anim mt-4 max-w-xl text-pretty text-[16px] leading-[1.6] text-foam/80 sm:mt-5 sm:text-[18px] " +
+    "[@media(max-height:740px)_and_(max-width:639px)]:mt-3 [@media(max-height:740px)_and_(max-width:639px)]:text-[14px] [@media(max-height:740px)_and_(max-width:639px)]:leading-[1.45]";
   const priceClass =
-    "js-anim mt-5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[16px] text-foam/70 sm:text-[18px]";
+    "js-anim mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[16px] text-foam/70 sm:mt-5 sm:text-[18px] " +
+    "[@media(max-height:740px)_and_(max-width:639px)]:mt-3";
 
   const priceLine = (
     <>
@@ -293,7 +405,8 @@ function HeroCopy({
         initial="hidden"
         animate="shown"
         variants={line}
-        className="font-display text-[clamp(2.1rem,5.4vw,4.5rem)] leading-[1.05] text-balance"
+        className="font-display text-[clamp(2.1rem,5.4vw,4.5rem)] leading-[1.05] text-balance
+          [@media(max-height:740px)_and_(max-width:639px)]:text-[1.7rem]"
       >
         {words.map((text, position) => {
           /*
@@ -346,19 +459,26 @@ function HeroCopy({
         of statistics. It reads at the size of the sentence above it, with only
         the number stepping up into the display face, so the hero ends on a
         price the eye can land on instead of a data label.
+
+        Only the chapter that is actually making the offer carries it. On the
+        other two the line is not rendered at all rather than hidden, so it
+        cannot be read out by a screen reader on a chapter that is arguing the
+        schedule or the ethics of the trip.
       */}
-      {settled ? (
-        <p className={priceClass}>{priceLine}</p>
-      ) : (
-        <motion.p
-          initial="hidden"
-          animate="shown"
-          variants={fadePrice}
-          className={priceClass}
-        >
-          {priceLine}
-        </motion.p>
-      )}
+      {showPrice ? (
+        settled ? (
+          <p className={priceClass}>{priceLine}</p>
+        ) : (
+          <motion.p
+            initial="hidden"
+            animate="shown"
+            variants={fadePrice}
+            className={priceClass}
+          >
+            {priceLine}
+          </motion.p>
+        )
+      ) : null}
     </div>
   );
 }

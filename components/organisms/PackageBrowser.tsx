@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { Cluster } from "@/components/atoms/Cluster";
 import { Grid } from "@/components/atoms/Grid";
 import { Reveal } from "@/components/atoms/Reveal";
@@ -49,23 +50,34 @@ export function PackageBrowser({
         />
       </Cluster>
 
-      <Grid
-        cols={cols}
-        gap="md"
-        as="div"
-        className={shown.length === 1 ? "mx-auto w-full max-w-xl" : undefined}
-      >
-        {shown.map((pkg, index) => (
-          <Reveal key={pkg.id} order={index}>
-            <PackageCard
-              pkg={pkg}
-              dict={dict}
-              locale={locale}
-              currency={currency}
-            />
-          </Reveal>
-        ))}
-      </Grid>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={boat}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+          className="w-full"
+        >
+          <Grid
+            cols={cols}
+            gap="md"
+            as="div"
+            className={shown.length === 1 ? "mx-auto w-full max-w-xl" : undefined}
+          >
+            {shown.map((pkg, index) => (
+              <Reveal key={pkg.id} order={index}>
+                <PackageCard
+                  pkg={pkg}
+                  dict={dict}
+                  locale={locale}
+                  currency={currency}
+                />
+              </Reveal>
+            ))}
+          </Grid>
+        </motion.div>
+      </AnimatePresence>
     </Stack>
   );
 }
