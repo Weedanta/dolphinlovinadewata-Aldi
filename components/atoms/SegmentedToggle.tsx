@@ -1,5 +1,7 @@
 "use client";
 
+import { useId } from "react";
+import { motion } from "motion/react";
 import { Glyph, type GlyphName } from "@/components/atoms/Glyph";
 import { cn } from "@/lib/cn";
 
@@ -10,16 +12,10 @@ export type SegmentedOption<T extends string> = {
 };
 
 /**
- * Two or three mutually exclusive answers, shown as a row of pills in a tray.
+ * Two or three mutually exclusive answers, shown as an animated toggle tray.
  *
- * It is the same statement the selected package card makes, at the size of a
- * control: the chosen segment inverts to deep water, the others are simply the
- * tray showing through. There is no white pill and no ring, because a filled
- * shape against a solid ground is the only way this site says "this one".
- *
- * It is a radiogroup rather than a set of buttons so that a keyboard reaches it
- * once and then moves between the options with the arrow keys, which is what a
- * screen reader announces it as anyway.
+ * An animated active pill glides smoothly behind the active choice using
+ * motion's layoutId spring physics.
  */
 export function SegmentedToggle<T extends string>({
   options,
@@ -35,12 +31,15 @@ export function SegmentedToggle<T extends string>({
   label: string;
   className?: string;
 }) {
+  const toggleId = useId();
+
   return (
     <div
       role="radiogroup"
       aria-label={label}
       className={cn(
-        "inline-flex w-full max-w-md items-stretch gap-1 rounded-full bg-foam-warm p-1 sm:w-auto",
+        "inline-flex w-full max-w-md items-center gap-1 rounded-full p-1 sm:w-auto select-none",
+        "bg-ink/[0.055] ring-1 ring-ink/[0.06]",
         className,
       )}
     >
@@ -65,18 +64,34 @@ export function SegmentedToggle<T extends string>({
               onChange(next.value);
             }}
             className={cn(
-              `flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 text-center
-              whitespace-normal sm:whitespace-nowrap
-              rounded-full px-5 py-2.5 text-[14px] font-semibold
-              transition-[background-color,color] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]
-              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tide`,
-              selected
-                ? "bg-abyss text-foam"
-                : "bg-transparent text-ink-soft hover:bg-line hover:text-ink",
+              "relative flex min-w-0 flex-1 cursor-pointer items-center justify-center text-center",
+              "whitespace-normal sm:whitespace-nowrap",
+              "rounded-full px-5 py-2.5 text-[14px] font-semibold",
+              "transition-colors duration-300",
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tide",
+              selected ? "text-foam" : "text-ink-soft hover:text-ink",
             )}
           >
-            {option.icon ? <Glyph name={option.icon} size={16} /> : null}
-            {option.label}
+            {selected ? (
+              <motion.span
+                layoutId={`segmented-active-${toggleId}`}
+                className="absolute inset-0 rounded-full bg-abyss"
+                transition={{
+                  type: "spring",
+                  stiffness: 420,
+                  damping: 34,
+                }}
+              />
+            ) : null}
+
+            <span className="relative z-10 flex items-center justify-center gap-2">
+              {option.icon ? (
+                <span className="inline-flex shrink-0 items-center justify-center">
+                  <Glyph name={option.icon} size={16} />
+                </span>
+              ) : null}
+              <span>{option.label}</span>
+            </span>
           </button>
         );
       })}
