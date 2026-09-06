@@ -12,8 +12,10 @@ import type { Dictionary } from "@/lib/i18n";
  * the operator commits to, not a marketing number, so each one gets its own
  * plate and enough air around it to be read as a statement.
  *
- * The numbers count up as they arrive, which is the one place on the site
- * where drawing the eye to a figure is the point.
+ * The label leads and the figure answers it, so a card can be read straight
+ * down without holding a bare number in mind first. The numbers still count
+ * up as they arrive, which is the one place on the site where drawing the eye
+ * to a figure is the point.
  */
 export function TrustStrip({ dict }: { dict: Dictionary }) {
   return (
@@ -23,14 +25,14 @@ export function TrustStrip({ dict }: { dict: Dictionary }) {
           {dict.trust.items.map((item, index) => (
             <Reveal key={item.label} as="li" order={index}>
               <Surface tone="paper" padding="lg" className="h-full">
-                <Stack gap="xs">
+                <Stack gap="sm">
+                  <span className="text-[15.5px] font-semibold leading-snug text-ink">
+                    {item.label}
+                  </span>
                   <CountUp
                     value={item.value}
                     className="font-display text-[clamp(2.5rem,4.4vw,3.5rem)] leading-none tabular-nums"
                   />
-                  <span className="text-[14.5px] text-ink-soft">
-                    {item.label}
-                  </span>
                 </Stack>
               </Surface>
             </Reveal>
