@@ -112,16 +112,16 @@ export const id = {
       Empat fasilitas yang dibaca paling awal, tepat di bawah tombol.
 
       Syaratnya dibawa di dalam kalimatnya sendiri, bukan di catatan kaki.
-      "area Lovina, gratis" karena penjemputan dari Seririt ke atas dikenakan
+      "Tersedia ... area Lovina" karena penjemputan dari Seririt ke atas dikenakan
       biaya, dan "di basecamp" karena kamar mandi adalah fasilitas tempat,
       bukan baris di paket 75 ribu. Harga di atasnya jadi tidak perlu dianulir
       oleh siapa pun di titik kumpul.
     */
     highlights: {
-      pickup: "Antar jemput area Lovina, gratis",
-      shower: "Kamar mandi dan air bersih di basecamp",
+      pickup: "Tersedia antar jemput area Lovina",
+      shower: "Kamar mandi & air bersih di basecamp",
       lifeJacket: "Pelampung untuk semua",
-      coffeeBreak: "Kopi dan teh hangat sebelum dan sesudah trip",
+      coffeeBreak: "Coffee break sebelum & sesudah trip",
     },
   },
   schedule: {
@@ -134,9 +134,9 @@ export const id = {
   trust: {
     heading: "Yang sudah pasti",
     items: [
-      { value: "05.45", label: "Waktu tiba di titik kumpul" },
-      { value: "10 orang", label: "Kapasitas maksimal per kapal" },
-      { value: "0–5 tahun", label: "Gratis untuk anak" },
+      { value: "05.45", label: "Waktu Tiba di Titik Kumpul" },
+      { value: "10 orang", label: "Kapasitas Maksimal per Kapal" },
+      { value: "0–5 tahun", label: "Gratis untuk Anak" },
     ],
   },
   packages: {
@@ -205,11 +205,11 @@ export const id = {
     estimated: "Harga perkiraan, kami konfirmasi lewat WhatsApp",
     unavailable: "Tidak tersedia di open trip",
     names: {
-      swimWithDolphin: "Berenang bersama lumba-lumba",
-      snorkeling: "Snorkeling di karang",
-      underwaterCamera: "Sewa kamera underwater atau GoPro",
-      privateCar: "Mobil jemputan pribadi",
-      breakfast: "Paket sarapan",
+      swimWithDolphin: "Berenang Bersama Lumba-Lumba",
+      snorkeling: "Snorkeling di Karang",
+      underwaterCamera: "Sewa Kamera Underwater atau GoPro",
+      privateCar: "Mobil Jemputan Pribadi",
+      breakfast: "Paket Sarapan",
     },
     blurbs: {
       swimWithDolphin: "Kapten mendekat perlahan, lalu kamu bisa turun ke air saat kawanan sudah tenang.",
@@ -250,29 +250,29 @@ export const id = {
       paket, jadi tamu yang berhenti membaca di band ini tidak pernah tahu.
     */
     items: {
-      privateBoat: { title: "Kapal besar", body: "Kapasitas hingga 10 orang, dilengkapi hammock untuk bersantai." },
-      captain: { title: "Kapten lokal", body: "Kapten lokal berpengalaman yang mengenal perairan Lovina." },
+      privateBoat: { title: "Kapal Besar", body: "Kapasitas hingga 10 orang, dilengkapi hammock untuk bersantai." },
+      captain: { title: "Kapten Lokal", body: "Kapten lokal berpengalaman yang mengenal perairan Lovina." },
       lifeJacket: { title: "Pelampung", body: "Tersedia untuk setiap penumpang dan diperiksa sebelum keberangkatan." },
-      snorkelGear: { title: "Alat snorkeling", body: "Masker, snorkel, dan fin untuk pengalaman snorkeling yang nyaman." },
+      snorkelGear: { title: "Alat Snorkeling", body: "Masker, snorkel, dan fin untuk pengalaman snorkeling yang nyaman." },
       hammock: { title: "Hammock", body: "Tempat bersantai sambil menikmati suasana laut Lovina." },
-      coffeeBreak: { title: "Kopi dan teh", body: "Disediakan sebelum dan setelah trip." },
-      shower: { title: "Kamar mandi & shower", body: "Tersedia untuk membersihkan diri dan berganti pakaian." },
-      meal: { title: "Sarapan atau makan siang", body: "Nikmati hidangan sebelum/setelah perjalanan di restoran." },
+      coffeeBreak: { title: "Kopi dan Teh", body: "Disediakan sebelum dan setelah trip." },
+      shower: { title: "Kamar Mandi & Shower", body: "Tersedia untuk membersihkan diri dan berganti pakaian." },
+      meal: { title: "Sarapan atau Makan Siang", body: "Nikmati hidangan sebelum/setelah perjalanan di restoran." },
     },
     safetyItems: {
-      jacketEveryone: { title: "Pelampung untuk semua", body: "Pelampung tersedia untuk setiap penumpang selama perjalanan." },
-      capacityLimit: { title: "Kapasitas dibatasi", body: "Kapasitas kapal dibatasi hingga 10 orang untuk perjalanan yang lebih nyaman." },
-      weatherCall: { title: "Cuaca yang menentukan", body: "Jika kondisi laut tidak memungkinkan, jadwal trip dapat disesuaikan demi keamananmu." },
-      distanceRule: { title: "Kami menjaga jarak", body: "Kami menjaga jarak dan tidak mengejar lumba-lumba agar kamu dapat menikmati momen dengan lebih nyaman." },
+      jacketEveryone: { title: "Pelampung untuk Semua", body: "Pelampung tersedia untuk setiap penumpang selama perjalanan." },
+      capacityLimit: { title: "Kapasitas Dibatasi", body: "Kapasitas kapal dibatasi hingga 10 orang untuk perjalanan yang lebih nyaman." },
+      weatherCall: { title: "Cuaca yang Menentukan", body: "Jika kondisi laut tidak memungkinkan, jadwal trip dapat disesuaikan demi keamananmu." },
+      distanceRule: { title: "Kami Menjaga Jarak", body: "Kami menjaga jarak dan tidak mengejar lumba-lumba agar kamu dapat menikmati momen dengan lebih nyaman." },
     },
   },
   policies: {
     title: "Yang Perlu Diketahui Sebelum Memesan",
     items: [
-      { title: "Pembayaran di hari keberangkatan", body: "Pembayaran dilakukan pada hari keberangkatan melalui metode yang tersedia." },
-      { title: "Anak usia 0 sampai 5 tahun gratis", body: "Anak usia 0–5 tahun gratis. Mulai usia 6 tahun dikenakan harga normal." },
-      { title: "Titik kumpul kami kirim lewat WhatsApp", body: "Lokasi titik kumpul akan dikirim melalui WhatsApp sehari sebelum keberangkatan." },
-      { title: "Cuaca bisa menggeser jadwal", body: "Jika kondisi cuaca atau laut tidak memungkinkan, jadwal dapat disesuaikan demi keamanan." },
+      { title: "Pembayaran di Hari Keberangkatan", body: "Pembayaran dilakukan pada hari keberangkatan melalui metode yang tersedia." },
+      { title: "Anak Usia 0 sampai 5 Tahun Gratis", body: "Anak usia 0–5 tahun gratis. Mulai usia 6 tahun dikenakan harga normal." },
+      { title: "Titik Kumpul Kami Kirim lewat WhatsApp", body: "Lokasi titik kumpul akan dikirim melalui WhatsApp sehari sebelum keberangkatan." },
+      { title: "Cuaca Bisa Menggeser Jadwal", body: "Jika kondisi cuaca atau laut tidak memungkinkan, jadwal dapat disesuaikan demi keamanan." },
     ],
   },
   gallery: {
@@ -320,19 +320,19 @@ export const id = {
     lede: "Satu halaman berisi semua cara menghubungi dan memesan. Simpan halaman ini kalau kamu ingin membukanya lagi nanti.",
     whatsapp: "Chat WhatsApp",
     whatsappSub: "Balasan paling cepat, biasanya kurang dari satu jam",
-    booking: "Hitung harga trip",
+    booking: "Hitung Harga Trip",
     bookingSub: "Susun rinciannya, lalu kirim ke WhatsApp",
-    packages: "Daftar harga lengkap",
+    packages: "Daftar Harga Lengkap",
     packagesSub: "Open trip dan private trip",
-    gallery: "Foto trip",
+    gallery: "Foto Trip",
     gallerySub: "Foto asli dari trip kami sendiri",
-    maps: "Titik kumpul di Google Maps",
+    maps: "Titik Kumpul di Google Maps",
     mapsSub: "Pantai Kalibukbuk, Lovina",
     instagram: "Instagram",
     instagramSub: "Foto-foto terbaru dari laut",
     tiktok: "TikTok",
     tiktokSub: "Video pendek dari trip pagi kami",
-    reviewUs: "Tulis ulasan di Google",
+    reviewUs: "Tulis Ulasan di Google",
     reviewUsSub: "Kalau pagimu menyenangkan, ulasanmu sangat membantu kami",
   },
   about: {
@@ -359,9 +359,9 @@ export const id = {
     pickupModeSelf: "Datang sendiri",
     pickupSelfNote: "Kamu datang sendiri ke Pantai Kalibukbuk, Lovina, paling lambat pukul 05.45. Tidak ada biaya penjemputan.",
     pickupSelfAnswer: "Datang sendiri ke titik kumpul",
-    stepPickup: "Daerah penjemputan",
-    stepPackage: "Pilih paket",
-    stepPax: "Jumlah orang",
+    stepPickup: "Daerah Penjemputan",
+    stepPackage: "Pilih Paket",
+    stepPax: "Jumlah Orang",
     stepAddOns: "Tambahan",
     /*
       Empat langkah, bernomor. Setiap langkah punya satu kalimat penjelas dan
@@ -393,7 +393,7 @@ export const id = {
     childrenFree: "gratis",
     whatsappCta: "Kirim rincian ini ke WhatsApp",
     whatsappHint: "WhatsApp akan terbuka dengan pesan yang sudah tersusun. Kamu masih bisa menyesuaikannya sebelum mengirim.",
-    meetingTitle: "Titik kumpul",
+    meetingTitle: "Titik Kumpul",
     meetingBody: "Jika kamu datang sendiri (naik taksi atau bersama sopir pribadi), lokasi persisnya kami kirim lewat WhatsApp. Harap tiba paling lambat pukul 05.45.",
     openMaps: "Buka di Google Maps",
     pickupTimeNote: "Sopir menjemput pukul",
