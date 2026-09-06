@@ -84,10 +84,10 @@ export const en: Dictionary = {
     slideLabel: "Slide",
     factFrom: "From",
     highlights: {
-      pickup: "Free pickup around Lovina",
-      shower: "Shower and fresh water at basecamp",
+      pickup: "Pickup available around Lovina",
+      shower: "Shower & fresh water at basecamp",
       lifeJacket: "Life jackets for everyone",
-      coffeeBreak: "Coffee and tea before and after",
+      coffeeBreak: "Coffee break before & after",
     },
   },
   schedule: {

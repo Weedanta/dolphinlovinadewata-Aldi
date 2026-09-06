@@ -9,8 +9,11 @@ export const site = {
   whatsappNumber: "6282320203178",
   instagramUrl: "https://www.instagram.com/dolphinlovinadewata/",
   tiktokUrl: "https://www.tiktok.com/@dolphinlovinadewata",
-  meetingPoint: "Pantai Kalibukbuk, Lovina, Buleleng, Bali",
-  meetingPointMapsUrl: "https://maps.google.com/?q=Lovina+Beach+Bali",
+  meetingPoint: "Dolphin Lovina Dewata, Lovina, Buleleng, Bali",
+  /* Points at the operator's own pin, not at Lovina beach in general, so the
+     tap lands on the place a driver can be sent to. */
+  meetingPointMapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Dolphin+Lovina+Dewata",
   googleReviewsUrl: "https://maps.google.com/?q=Dolphin+Lovina+Dewata",
   reviewCount: 21,
   reviewRating: 5,

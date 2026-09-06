@@ -224,10 +224,10 @@ export function HeroCarousel({
           which is the glassy edge the palette was rebuilt to remove. The block
           separates by size and air instead.
 
-          The labels carry their own conditions: pickup is free "around Lovina"
-          because it is charged from Seririt outward, and the shower is "at
-          basecamp" because it is a fact about the place rather than a line in
-          the 75k open trip. That is what lets them sit against the starting
+          The labels carry their own conditions: pickup is "available around
+          Lovina" because it is charged from Seririt outward, and the shower is
+          "at basecamp" because it is a fact about the place rather than a line
+          in the 75k open trip. That is what lets them sit against the starting
           price without qualifying it away.
         */}
         <ul
