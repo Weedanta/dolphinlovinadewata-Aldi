@@ -36,7 +36,7 @@ export function PriceTierRow({
       )}
     >
       <span
-        className={cn("text-sm", highlighted ? "opacity-100" : "opacity-70")}
+        className={cn("text-sm font-normal", highlighted ? "opacity-100 font-medium" : "opacity-70")}
       >
         {tierLabel(tier, dict)}
       </span>
@@ -51,7 +51,7 @@ export function PriceTierRow({
         amountIdr={tier.pricePerPersonIdr}
         currency={currency}
         size="sm"
-        className="text-tide"
+        className="text-tide font-bold"
       />
     </li>
   );

@@ -28,7 +28,12 @@ export function FacilitiesSafety({ dict }: { dict: Dictionary }) {
                 lede={dict.facilities.lede}
               />
             </Reveal>
-            <Grid cols={3} gap="md" as="ul">
+            {/*
+              Four across, because there are eight of these. At three they
+              would land as three, three and a stranded pair, and the last row
+              would read as an afterthought rather than the end of the list.
+            */}
+            <Grid cols={4} gap="md" as="ul">
               {facilities.map((item, index) => {
                 const copy =
                   dict.facilities.items[
@@ -38,7 +43,7 @@ export function FacilitiesSafety({ dict }: { dict: Dictionary }) {
                   <Reveal
                     key={item.id}
                     as="li"
-                    order={index % 3}
+                    order={index % 4}
                     className="h-full"
                   >
                     <FacilityCard

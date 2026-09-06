@@ -44,6 +44,9 @@ export function ReviewsStrip({
                       className="fill-tide text-tide"
                     />
                   ))}
+                  <span aria-hidden className="text-sm opacity-40">
+                    ·
+                  </span>
                   <span className="text-sm opacity-65">
                     {dict.reviews.basedOn}
                   </span>

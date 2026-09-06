@@ -40,7 +40,7 @@ export function GalleryTeaser({
                 variant="outline"
                 icon="ArrowRight"
               >
-                {dict.nav.documentation}
+                {dict.gallery.cta}
               </ActionLink>
             </Cluster>
           </Reveal>

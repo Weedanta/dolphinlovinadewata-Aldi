@@ -26,7 +26,7 @@ export function SectionHeading({
   const Tag = (["h1", "h2", "h3"] as const)[level - 1];
   return (
     <Stack gap="sm" className={cn("max-w-2xl", className)}>
-      <Tag className={cn("font-display text-balance", levels[level])}>
+      <Tag className={cn("font-display font-bold text-balance", levels[level])}>
         {title}
       </Tag>
       {lede ? (

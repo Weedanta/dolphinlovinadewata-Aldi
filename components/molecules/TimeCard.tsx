@@ -29,10 +29,10 @@ export function TimeCard({
         emphasis ? "bg-tide text-foam" : "bg-foam-warm text-ink",
       )}
     >
-      <TimeStamp minutes={atMinutes} size="lg" className="font-semibold" />
+      <TimeStamp minutes={atMinutes} size="lg" className="font-bold" />
       <span
         className={cn(
-          "text-[11px] leading-[1.25] text-balance",
+          "text-[11px] font-normal leading-[1.25] text-balance",
           emphasis ? "text-foam/80" : "text-ink-soft",
         )}
       >
