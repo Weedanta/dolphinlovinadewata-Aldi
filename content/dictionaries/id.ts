@@ -111,17 +111,17 @@ export const id = {
     /*
       Empat fasilitas yang dibaca paling awal, tepat di bawah tombol.
 
-      Syaratnya dibawa di dalam kalimatnya sendiri, bukan di catatan kaki.
-      "Tersedia ... area Lovina" karena penjemputan dari Seririt ke atas dikenakan
-      biaya, dan "di basecamp" karena kamar mandi adalah fasilitas tempat,
-      bukan baris di paket 75 ribu. Harga di atasnya jadi tidak perlu dianulir
-      oleh siapa pun di titik kumpul.
+      Daftar dan urutannya ditentukan klien: antar-jemput, coffee break,
+      breakfast/lunch, lalu kamar mandi. Ditulis Title Case supaya sebaris
+      dengan judul item di section lain, dan tanpa syarat di dalam label —
+      rincian area penjemputan dan biaya tambahan tetap dibaca di
+      `pickups.ts` serta di halaman harga.
     */
     highlights: {
-      pickup: "Tersedia antar jemput area Lovina",
-      shower: "Kamar mandi & air bersih di basecamp",
-      lifeJacket: "Pelampung untuk semua",
-      coffeeBreak: "Coffee break sebelum & sesudah trip",
+      pickup: "Layanan Antar-Jemput Tersedia",
+      coffeeBreak: "Coffee Break Sebelum & Sesudah Trip",
+      meal: "Breakfast / Lunch Tersedia",
+      shower: "Kamar Mandi & Shower",
     },
   },
   schedule: {
@@ -136,7 +136,7 @@ export const id = {
     items: [
       { value: "05.45", label: "Waktu Tiba di Titik Kumpul" },
       { value: "10 orang", label: "Kapasitas Maksimal per Kapal" },
-      { value: "0–5 tahun", label: "Gratis untuk Anak" },
+      { value: "Gratis", label: "Untuk Anak 0–5 Tahun" },
     ],
   },
   packages: {

@@ -31,21 +31,22 @@ export const safety: FacilityEntry[] = [
 ];
 
 /**
- * The four the hero leads with, and the reason it can lead with them.
+ * The four the hero leads with, in the order the client asked for them:
+ * pickup, coffee break, the meal, then the bathroom ashore.
  *
- * Three of these four are true of every guest on the water, including the one
- * paying the 75k open trip rate, which is what lets them sit beside that
- * figure without qualifying it away in a footnote. The fourth, the shower, is
- * a fact about the basecamp rather than a line in any package, and its copy
- * says so.
+ * This list is the client's own, so it is a content decision rather than a
+ * design one — do not reorder it or swap an entry for a different facility
+ * without them. The life jacket moved out of the hero with this revision; it
+ * still reads on the safety band (`safety`) and in every package's inclusions.
  *
- * Pickup is the one that needs its condition carried in the label itself:
- * it is free around Lovina and charged from Seririt outward (see
- * `pickups.ts`), so the label reads "around Lovina" and never just "pickup".
+ * The labels are deliberately unqualified. Pickup is free around Lovina and
+ * charged from Seririt outward, and the meal is an add-on rather than a line
+ * in the 75k open trip — both conditions are read in full on the pricing page
+ * and in `pickups.ts`, not squeezed into a hero label.
  */
 export const heroHighlights: FacilityEntry[] = [
   { id: "pickup", icon: "Car" },
-  { id: "shower", icon: "ShowerHead" },
-  { id: "lifeJacket", icon: "LifeBuoy" },
   { id: "coffeeBreak", icon: "Coffee" },
+  { id: "meal", icon: "UtensilsCrossed" },
+  { id: "shower", icon: "ShowerHead" },
 ];
