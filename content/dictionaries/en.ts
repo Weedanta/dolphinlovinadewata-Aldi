@@ -84,10 +84,10 @@ export const en: Dictionary = {
     slideLabel: "Slide",
     factFrom: "From",
     highlights: {
-      pickup: "Pickup available around Lovina",
-      shower: "Shower & fresh water at basecamp",
-      lifeJacket: "Life jackets for everyone",
-      coffeeBreak: "Coffee break before & after",
+      pickup: "Pickup Service Available",
+      coffeeBreak: "Coffee Break Before & After the Trip",
+      meal: "Breakfast / Lunch Available",
+      shower: "Bathroom & Shower",
     },
   },
   schedule: {
@@ -100,9 +100,9 @@ export const en: Dictionary = {
   trust: {
     heading: "What is fixed",
     items: [
-      { value: "05.45", label: "Arrival time at the meeting point" },
-      { value: "10 people", label: "Maximum capacity per boat" },
-      { value: "0–5 years", label: "Travel free" },
+      { value: "05.45", label: "Arrival Time at the Meeting Point" },
+      { value: "10 people", label: "Maximum Capacity per Boat" },
+      { value: "Free", label: "For Children 0–5 Years" },
     ],
   },
   packages: {

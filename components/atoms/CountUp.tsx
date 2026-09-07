@@ -25,8 +25,9 @@ export function CountUp({
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduced = useReducedMotion();
 
-  const countable = /^\d+$/.test(value.trim()) && Number(value) > 0;
-  const target = Number(value);
+  const str = typeof value === "string" ? value : String(value ?? "");
+  const countable = /^\d+$/.test(str.trim()) && Number(str) > 0;
+  const target = Number(str);
 
   // null means "print the value as given", which is the server state too.
   const [shown, setShown] = useState<number | null>(null);

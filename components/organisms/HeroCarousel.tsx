@@ -224,11 +224,10 @@ export function HeroCarousel({
           which is the glassy edge the palette was rebuilt to remove. The block
           separates by size and air instead.
 
-          The labels carry their own conditions: pickup is "available around
-          Lovina" because it is charged from Seririt outward, and the shower is
-          "at basecamp" because it is a fact about the place rather than a line
-          in the 75k open trip. That is what lets them sit against the starting
-          price without qualifying it away.
+          The four entries and their order are the client's, set in
+          `heroHighlights`. The labels are short and unqualified on purpose —
+          the conditions on pickup and on the meal are read in full on the
+          pricing page, not squeezed in beside a starting price.
         */}
         <ul
           className="mt-6 grid max-w-2xl grid-cols-2 gap-x-5 gap-y-3
