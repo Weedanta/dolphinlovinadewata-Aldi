@@ -345,7 +345,7 @@ export const en: Dictionary = {
     whatsappCta: "Send These Details to WhatsApp",
     whatsappHint: "Opens WhatsApp with the message already written. You can still edit it before sending.",
     meetingTitle: "Meeting Point",
-    meetingBody: "If you are coming by taxi or with your own driver, we send the exact location on WhatsApp. You need to arrive by 05.45 at the latest.",
+    meetingBody: "You need to arrive by 05.45 at the latest.",
     openMaps: "Open in Google Maps",
     pickupTimeNote: "Your driver arrives at",
     errorTitle: "One step is still empty",

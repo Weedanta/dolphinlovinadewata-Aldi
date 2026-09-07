@@ -400,7 +400,7 @@ export const id = {
     whatsappCta: "Kirim Rincian Ini ke WhatsApp",
     whatsappHint: "WhatsApp akan terbuka dengan pesan yang sudah tersusun. Kamu masih bisa menyesuaikannya sebelum mengirim.",
     meetingTitle: "Titik Kumpul",
-    meetingBody: "Jika kamu datang sendiri (naik taksi atau bersama sopir pribadi), lokasi persisnya kami kirim lewat WhatsApp. Harap tiba paling lambat pukul 05.45.",
+    meetingBody: "Harap tiba paling lambat pukul 05.45.",
     openMaps: "Buka di Google Maps",
     pickupTimeNote: "Sopir menjemput pukul",
     /*
