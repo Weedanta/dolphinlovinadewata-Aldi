@@ -9,7 +9,6 @@ import { BrandMark } from "@/components/atoms/BrandMark";
 import { Cluster } from "@/components/atoms/Cluster";
 import { Container } from "@/components/atoms/Container";
 import { Divider } from "@/components/atoms/Divider";
-import { Eyebrow } from "@/components/atoms/Eyebrow";
 import { Glyph } from "@/components/atoms/Glyph";
 import { Grid } from "@/components/atoms/Grid";
 import { Stack } from "@/components/atoms/Stack";
@@ -57,7 +56,6 @@ export function SiteFooter({
             </Stack>
 
             <Stack gap="sm">
-              <Eyebrow>{dict.footer.exploreTitle}</Eyebrow>
               <Stack gap="xs" as="ul">
                 {[...navKeys, "links" as const].map((key) => (
                   <li key={key}>
@@ -73,7 +71,6 @@ export function SiteFooter({
             </Stack>
 
             <Stack gap="sm">
-              <Eyebrow>{dict.footer.contactTitle}</Eyebrow>
               <Stack gap="xs" as="ul">
                 <li>
                   <a
@@ -122,7 +119,6 @@ export function SiteFooter({
               </Stack>
 
               <Stack gap="xs" className="pt-2">
-                <Eyebrow>{dict.footer.meetingPointTitle}</Eyebrow>
                 <a
                   href={site.meetingPointMapsUrl}
                   target="_blank"

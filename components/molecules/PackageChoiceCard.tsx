@@ -36,9 +36,6 @@ export function PackageChoiceCard({
   const name = dict.packageNames[pkg.id as keyof typeof dict.packageNames];
   const blurb = dict.packageBlurbs[pkg.id as keyof typeof dict.packageBlurbs];
   const sharing = pkg.boat === "sharing";
-  const boatLabel = sharing
-    ? dict.packages.sharingTab
-    : dict.packages.privateTab;
 
   // What the boat actually is only matters once you have picked it, so the
   // note rides the selected card. Printing it on all three turns the list
@@ -70,18 +67,14 @@ export function PackageChoiceCard({
         />
 
         <span className="flex items-start justify-between gap-4">
-          <span className="flex flex-col gap-1">
-            <span
-              className={cn(
-                "font-mono text-[10.5px] uppercase tracking-[0.2em]",
-                selected ? "text-shallow" : "text-ink-soft/80",
-              )}
-            >
-              {boatLabel}
-            </span>
-            <span className="font-display text-[1.25rem] font-bold leading-snug">
-              {name}
-            </span>
+          {/*
+            No kicker over the name. The toggle directly above this list has
+            just been used to choose the boat, so a small caps line repeating
+            it on every card was labelling the answer to the question the
+            reader had already answered.
+          */}
+          <span className="font-display text-[1.25rem] font-bold leading-snug">
+            {name}
           </span>
 
           {/*

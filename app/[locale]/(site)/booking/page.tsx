@@ -46,8 +46,14 @@ export default async function BookingPage({
     <>
       <PageIntro title={dict.booking.title} lede={dict.booking.lede} />
 
+      {/*
+        One narrow column, centred. The flow used to run beside a sticky
+        receipt, which meant the questions were pinned to the left of a wide
+        page and the phone, where this is actually read, got a layout designed
+        for the desktop it was cut down from.
+      */}
       <Section tone="foam">
-        <Container width="wide">
+        <Container width="narrow">
           <BookingBuilder dict={dict} initialPackageId={initialPackageId} />
         </Container>
       </Section>

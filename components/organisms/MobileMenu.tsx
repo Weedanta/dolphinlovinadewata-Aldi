@@ -5,7 +5,6 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ActionLink } from "@/components/atoms/ActionLink";
-import { Eyebrow } from "@/components/atoms/Eyebrow";
 import type { Locale } from "@/content/types";
 import { cn } from "@/lib/cn";
 import type { Dictionary } from "@/lib/i18n";
@@ -244,7 +243,6 @@ export function MobileMenu({
                         : "translate-y-3 opacity-0",
                     )}
                   >
-                    <Eyebrow>{dict.footer.contactTitle}</Eyebrow>
                     <ActionLink
                       href={href(locale, "booking")}
                       size="lg"

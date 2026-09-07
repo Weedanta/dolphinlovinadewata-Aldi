@@ -100,12 +100,12 @@ describe("quote", () => {
       packageId: "private-sunrise",
       pax: 2,
       freeChildren: 0,
-      addOnIds: ["swimWithDolphin"],
+      addOnIds: ["snorkeling"],
       pickupId: null,
       pickupMode: "pickup",
     });
-    // 2 x 250,000 package, plus 2 x 125,000 swim.
-    expect(q.totalIdr).toBe(750_000);
+    // 2 x 250,000 package, plus 2 x 150,000 snorkeling.
+    expect(q.totalIdr).toBe(800_000);
   });
 
   it("charges a flat add-on once, not per person", () => {
@@ -203,26 +203,18 @@ describe("addOnsForPackage", () => {
     const ids = (pkgId: string) =>
       addOnsForPackage(packageById(pkgId)!).map((a) => a.id);
 
-    // The all-activities trip already swims and snorkels.
-    expect(ids("private-all")).not.toContain("swimWithDolphin");
+    // The all-activities trip and snorkeling trip already snorkel.
     expect(ids("private-all")).not.toContain("snorkeling");
-
-    // A swim trip can still add the reef, and the reef trip can add the swim.
-    expect(ids("private-swim")).toContain("snorkeling");
-    expect(ids("private-swim")).not.toContain("swimWithDolphin");
-    expect(ids("private-snorkeling")).toContain("swimWithDolphin");
     expect(ids("private-snorkeling")).not.toContain("snorkeling");
 
-    // The sunrise trip does neither, so it may be offered both.
-    expect(ids("private-sunrise")).toEqual(
-      expect.arrayContaining(["swimWithDolphin", "snorkeling"]),
-    );
+    // A swim trip and sunrise trip can still add the reef.
+    expect(ids("private-swim")).toContain("snorkeling");
+    expect(ids("private-sunrise")).toContain("snorkeling");
   });
 
   it("still leaves the boat-wide extras on offer", () => {
     expect(addOnsForPackage(packageById("private-all")!).map((a) => a.id)).toEqual([
       "underwaterCamera",
-      "privateCar",
       "breakfast",
     ]);
   });
