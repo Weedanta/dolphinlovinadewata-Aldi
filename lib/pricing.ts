@@ -4,6 +4,8 @@ import { pickupById } from "@/content/pickups";
 import type { PriceTier } from "@/content/types";
 
 export type Selection = {
+  /** Tour date in ISO format YYYY-MM-DD. */
+  date?: string | null;
   packageId: string;
   pax: number;
   /** Children aged 0 to 5 travel free and are excluded from every tier. */
@@ -20,7 +22,12 @@ export type Selection = {
 
 export type PickupMode = "pickup" | "self";
 
-/** True once step one is answered: an area chosen, or the guest coming alone. */
+/** True once a tour date is selected. */
+export function hasDateAnswer(selection: Selection): boolean {
+  return Boolean(selection.date);
+}
+
+/** True once pickup step is answered: an area chosen, or the guest coming alone. */
 export function hasPickupAnswer(selection: Selection): boolean {
   return selection.pickupMode === "self" || Boolean(selection.pickupId);
 }

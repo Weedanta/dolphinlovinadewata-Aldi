@@ -1,6 +1,5 @@
 import { ActionLink } from "@/components/atoms/ActionLink";
 import { Cluster } from "@/components/atoms/Cluster";
-import { Eyebrow } from "@/components/atoms/Eyebrow";
 import { Glyph } from "@/components/atoms/Glyph";
 import { Price } from "@/components/atoms/Price";
 import { Stack } from "@/components/atoms/Stack";
@@ -109,7 +108,6 @@ export function PackageCard({
 
         {flat ? null : (
           <Stack gap="xs">
-            <Eyebrow className="font-bold">{dict.packages.tierHeadPrice}</Eyebrow>
             <Stack gap="none" as="ul">
               {pkg.tiers.map((tier) => (
                 <PriceTierRow
@@ -124,7 +122,6 @@ export function PackageCard({
         )}
 
         <Stack gap="xs">
-          <Eyebrow className="font-bold">{dict.packages.includesTitle}</Eyebrow>
           <Stack gap="xs" as="ul">
             {pkg.includes.map((key) => (
               <IncludeItem key={key} variant="include">
@@ -136,7 +133,6 @@ export function PackageCard({
 
         {pkg.excludes && pkg.excludes.length > 0 ? (
           <Stack gap="xs">
-            <Eyebrow className="font-bold">{dict.packages.excludesTitle}</Eyebrow>
             <Stack gap="xs" as="ul">
               {pkg.excludes.map((key) => (
                 <IncludeItem key={key} variant="exclude">

@@ -42,7 +42,7 @@ describe("viewQuote", () => {
       packageId: "private-all",
       pax: 3,
       freeChildren: 1,
-      addOnIds: ["swimWithDolphin", "underwaterCamera"],
+      addOnIds: ["snorkeling", "underwaterCamera"],
       pickupId: "ubud",
       pickupMode: "pickup",
     });

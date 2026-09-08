@@ -4,13 +4,16 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
 } from "react";
+import { getTomorrowString } from "@/lib/date";
 import type { PickupMode, Selection } from "@/lib/pricing";
 
 type QuoteValue = {
   selection: Selection;
+  setDate: (date: string | null) => void;
   setPackage: (packageId: string) => void;
   setPickup: (pickupId: string | null) => void;
   setPickupMode: (mode: PickupMode) => void;
@@ -23,8 +26,9 @@ type QuoteValue = {
 };
 
 const emptySelection: Selection = {
+  date: null,
   packageId: "private-all",
-  pax: 2,
+  pax: 1,
   freeChildren: 0,
   addOnIds: [],
   pickupId: null,
@@ -36,6 +40,33 @@ const QuoteContext = createContext<QuoteValue | null>(null);
 /** Holds what the traveller has picked so far, shared by the hero and the booking page. */
 export function QuoteProvider({ children }: { children: React.ReactNode }) {
   const [selection, setSelection] = useState<Selection>(emptySelection);
+
+  /*
+    The trip leaves at sunrise, so tomorrow is the answer almost everybody
+    wants and the flow opens on it rather than on an empty field.
+
+    It is filled in on mount, not while rendering. Tomorrow can only be worked
+    out from the visitor's own clock, so a `typeof window` branch in the state
+    initialiser -- which is what this was -- hands the server one date and the
+    client another, and React tears the whole tree down when the two disagree.
+    That is not a cosmetic warning: the booking flow renders a tick on the date
+    step once it is answered and a number before, so the mismatch swapped an
+    element for a text node, hydration gave up, and every button on the page
+    stopped responding. A mount effect is a frame later and always agrees.
+  */
+  useEffect(() => {
+    // Seeding state from the client clock is the whole point of this effect,
+    // and it runs once. The rule is guarding against render loops, which the
+    // empty dependency list and the identity return above both rule out.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSelection((prev) =>
+      prev.date ? prev : { ...prev, date: getTomorrowString() },
+    );
+  }, []);
+
+  const setDate = useCallback((date: string | null) => {
+    setSelection((prev) => ({ ...prev, date }));
+  }, []);
 
   const setPackage = useCallback((packageId: string) => {
     // Add-ons are boat specific, so switching boat clears anything that no
@@ -106,6 +137,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo(
     () => ({
       selection,
+      setDate,
       setPackage,
       setPickup,
       setPickupMode,
@@ -117,6 +149,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
     }),
     [
       selection,
+      setDate,
       setPackage,
       setPickup,
       setPickupMode,

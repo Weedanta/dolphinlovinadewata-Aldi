@@ -4,6 +4,7 @@ import { MEETING_MINUTES, pickupById, pickupMinutes } from "@/content/pickups";
 import { site } from "@/content/site";
 import type { Currency, Locale } from "@/content/types";
 import { formatClock, formatUnits } from "./currency";
+import { formatDisplayDate } from "./date";
 import type { Dictionary } from "./i18n";
 import type { Selection } from "./pricing";
 import type { QuoteView } from "./quoteView";
@@ -21,6 +22,10 @@ export function buildWhatsAppMessage(
   currency: Currency,
 ): string {
   const lines: string[] = [dict.whatsapp.greeting, ""];
+
+  if (selection.date) {
+    lines.push(`${dict.whatsapp.dateLine}: ${formatDisplayDate(selection.date, locale)}`);
+  }
 
   const pkg = packageById(selection.packageId);
   if (pkg) {

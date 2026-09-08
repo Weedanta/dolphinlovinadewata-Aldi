@@ -96,7 +96,7 @@ export function PickupPicker({
     <Stack gap="md">
       {withMode ? (
         <Stack gap="sm">
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] opacity-70">
+          <span className="text-[14.5px] font-semibold">
             {dict.booking.pickupModeQuestion}
           </span>
           <SegmentedToggle<PickupMode>
@@ -118,10 +118,12 @@ export function PickupPicker({
       ) : (
         <>
           <Stack gap="sm">
-            <label
-              htmlFor={selectId}
-              className="font-mono text-[11px] uppercase tracking-[0.16em] opacity-70"
-            >
+            {/*
+              A real label, not a kicker: it names the control underneath it
+              and the select is addressed by it, so it stays. Only the small
+              caps treatment goes.
+            */}
+            <label htmlFor={selectId} className="text-[14.5px] font-semibold">
               {dict.hero.pickupLabel}
             </label>
 

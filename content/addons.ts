@@ -7,19 +7,6 @@ import type { AddOn, TourPackage } from "./types";
  */
 export const addOns: AddOn[] = [
   {
-    id: "swimWithDolphin",
-    pricing: {
-      kind: "tiered",
-      tiers: [
-        { minPax: 1, maxPax: 2, pricePerPersonIdr: 125_000 },
-        { minPax: 3, maxPax: null, pricePerPersonIdr: 100_000 },
-      ],
-    },
-    estimated: false,
-    boats: ["private"],
-    coversActivity: "swim",
-  },
-  {
     id: "snorkeling",
     pricing: {
       kind: "tiered",
@@ -35,12 +22,6 @@ export const addOns: AddOn[] = [
   {
     id: "underwaterCamera",
     pricing: { kind: "flat", priceIdr: 150_000 },
-    estimated: true,
-    boats: ["sharing", "private"],
-  },
-  {
-    id: "privateCar",
-    pricing: { kind: "flat", priceIdr: 250_000 },
     estimated: true,
     boats: ["sharing", "private"],
   },

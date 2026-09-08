@@ -2,11 +2,13 @@
 
 import { WhatsAppGlyph } from "@/components/atoms/BrandGlyph";
 import { ActionLink } from "@/components/atoms/ActionLink";
+import { Glyph } from "@/components/atoms/Glyph";
 import { addOnById } from "@/content/addons";
 import { packageById } from "@/content/packages";
 import { pickupById } from "@/content/pickups";
 import type { Currency, Locale } from "@/content/types";
 import { formatUnits } from "@/lib/currency";
+import { formatShortDate } from "@/lib/date";
 import type { QuoteView } from "@/lib/quoteView";
 import type { Dictionary } from "@/lib/i18n";
 import { pickupAreaName, whatsAppLink } from "@/lib/whatsapp";
@@ -15,13 +17,14 @@ import { pickupAreaName, whatsAppLink } from "@/lib/whatsapp";
  * The receipt.
  *
  * It is the one panel on the page drawn on deep water, because it is the one
- * panel that is not a question: everything beside it is something you choose,
+ * panel that is not a question: everything above it is something you choose,
  * and this is what those choices come to. Sitting it on the dark also puts the
  * only white button on the page at the end of the flow, which is where the
  * single action belongs.
  *
- * The arithmetic is done by the builder above and handed down, so the sticky
- * panel and the bar pinned to the bottom of a phone can never disagree.
+ * It appears on the last step and nowhere before it, so the send button cannot
+ * be reached until every question that shapes the message has been answered.
+ * The arithmetic is done by the builder above and handed down.
  */
 export function QuoteSummary({
   view,
@@ -29,6 +32,7 @@ export function QuoteSummary({
   dict,
   locale,
   currency,
+  date,
   onSend,
 }: {
   view: QuoteView;
@@ -36,6 +40,7 @@ export function QuoteSummary({
   dict: Dictionary;
   locale: Locale;
   currency: Currency;
+  date?: string | null;
   /**
    * Runs before the hand-off. The builder uses it to stop a quote leaving for
    * WhatsApp while a step is still unanswered, and to put the reader back on
@@ -44,11 +49,19 @@ export function QuoteSummary({
   onSend?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
   return (
-    <div className="rounded-[var(--radius-shell)] bg-abyss p-1.5 shadow-lift lg:sticky lg:top-28">
+    <div className="rounded-[var(--radius-shell)] bg-abyss p-1.5 shadow-lift">
       <div className="flex flex-col gap-5 rounded-[var(--radius-core)] bg-abyss-soft p-7 text-foam">
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-shallow">
-          {dict.booking.summaryTitle}
-        </p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="font-display text-[1.15rem] leading-tight">
+            {dict.booking.summaryTitle}
+          </p>
+          {date ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-abyss px-2.5 py-1 text-[11px] font-mono text-shallow">
+              <Glyph name="Calendar" size={13} />
+              <span>{formatShortDate(date, locale)}</span>
+            </span>
+          ) : null}
+        </div>
 
         {view.lines.length === 0 ? (
           <p className="text-sm text-foam/65">{dict.booking.summaryEmpty}</p>
