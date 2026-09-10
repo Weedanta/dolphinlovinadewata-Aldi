@@ -236,8 +236,8 @@ export const id = {
     footnote: "Jamnya bisa bergeser mengikuti cuaca dan ramainya kapal di laut. Kapten yang memutuskan.",
   },
   facilities: {
-    title: "Fasilitas Tripmu",
-    lede: "Nikmati perjalanan dengan fasilitas yang telah kami siapkan untuk kenyamananmu.",
+    title: "Fasilitas Trip Anda",
+    lede: "Nikmati perjalanan dengan fasilitas yang telah kami siapkan untuk kenyamanan Anda.",
     safetyTitle: "Keamanan & Kenyamanan",
     safetyLede: "Kami mengutamakan keamanan dan kenyamananmu selama menikmati perjalanan di laut Lovina.",
     /*
@@ -253,7 +253,7 @@ export const id = {
       hammock: { title: "Hammock", body: "Tempat bersantai sambil menikmati suasana laut Lovina." },
       coffeeBreak: { title: "Kopi dan Teh", body: "Disediakan sebelum dan setelah trip." },
       shower: { title: "Kamar Mandi & Shower", body: "Tersedia untuk membersihkan diri dan berganti pakaian." },
-      meal: { title: "Sarapan atau Makan Siang", body: "Nikmati hidangan sebelum/setelah perjalanan di restoran." },
+      meal: { title: "Sarapan / Makan Siang", body: "Nikmati hidangan sebelum/setelah perjalanan di restoran." },
     },
     safetyItems: {
       jacketEveryone: { title: "Pelampung untuk Semua", body: "Pelampung tersedia untuk setiap penumpang selama perjalanan." },
