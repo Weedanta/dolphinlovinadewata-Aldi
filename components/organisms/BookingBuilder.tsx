@@ -270,7 +270,7 @@ export function BookingBuilder({
       id: "package",
       title: dict.booking.stepPackage,
       answer: `${packageAnswer} · ${partyAnswer}`,
-      done: Boolean(chosen),
+      done: Boolean(chosen) && reachable > stepIndex("package"),
     },
     {
       id: "pickup",

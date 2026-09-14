@@ -39,6 +39,7 @@ export function StepTracker({
       {steps.map((step, index) => {
         const isCurrent = index === current;
         const open = index <= reachable;
+        const isDone = step.done && open && !isCurrent;
 
         return (
           <li
@@ -60,7 +61,7 @@ export function StepTracker({
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tide",
                   isCurrent
                     ? "bg-abyss text-foam"
-                    : step.done
+                    : isDone
                       ? "bg-tide text-white"
                       : "bg-foam-warm text-ink-soft",
                   open
@@ -68,7 +69,7 @@ export function StepTracker({
                     : "cursor-not-allowed",
                 )}
               >
-                {step.done && !isCurrent ? (
+                {isDone ? (
                   <Glyph name="Check" size={18} />
                 ) : (
                   index + 1
