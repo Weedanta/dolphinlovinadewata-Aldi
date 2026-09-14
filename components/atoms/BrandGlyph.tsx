@@ -1,20 +1,33 @@
 /**
  * lucide dropped brand marks in version 1, so WhatsApp, Instagram and TikTok
  * are drawn here rather than pulled from an icon set.
+ *
+ * Each mark takes the colour of the text around it by default, which is what
+ * the footer and the buttons want. `brand` paints it in the app's own colours
+ * instead, for the link hub, where each row stands for a different app and the
+ * reader finds theirs by colour before reading the label. Those colours belong
+ * to the apps, not to the site, so they are the one place a hex is written into
+ * a component, and they stay inside this file.
  */
-export function WhatsAppGlyph({
-  size = 20,
-  className,
-}: {
+const WHATSAPP_GREEN = "#25D366";
+const TIKTOK_CYAN = "#25F4EE";
+const TIKTOK_RED = "#FE2C55";
+const INSTAGRAM_GRADIENT_ID = "brand-glyph-instagram";
+
+type BrandGlyphProps = {
   size?: number;
   className?: string;
-}) {
+  /** Paint the mark in the app's own colours instead of the surrounding text. */
+  brand?: boolean;
+};
+
+export function WhatsAppGlyph({ size = 20, className, brand }: BrandGlyphProps) {
   return (
     <svg
       viewBox="0 0 24 24"
       width={size}
       height={size}
-      fill="currentColor"
+      fill={brand ? WHATSAPP_GREEN : "currentColor"}
       aria-hidden
       className={className}
     >
@@ -23,39 +36,56 @@ export function WhatsAppGlyph({
   );
 }
 
-export function InstagramGlyph({
-  size = 20,
-  className,
-}: {
-  size?: number;
-  className?: string;
-}) {
+export function InstagramGlyph({ size = 20, className, brand }: BrandGlyphProps) {
+  /*
+    The gradient is laid out in the icon's own 24-unit space rather than each
+    shape's bounding box, so the frame, the lens and the dot read as one sweep
+    of colour instead of three. The id is fixed: every copy on a page defines
+    the same gradient, so whichever one the browser resolves paints the same.
+  */
+  const paint = brand ? `url(#${INSTAGRAM_GRADIENT_ID})` : "currentColor";
+
   return (
     <svg
       viewBox="0 0 24 24"
       width={size}
       height={size}
       fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
+      stroke={paint}
+      strokeWidth={brand ? 2 : 1.6}
       strokeLinecap="round"
       aria-hidden
       className={className}
     >
+      {brand ? (
+        <defs>
+          <linearGradient
+            id={INSTAGRAM_GRADIENT_ID}
+            gradientUnits="userSpaceOnUse"
+            x1="3"
+            y1="21"
+            x2="21"
+            y2="3"
+          >
+            <stop offset="0" stopColor="#FEDA75" />
+            <stop offset="0.3" stopColor="#FA7E1E" />
+            <stop offset="0.55" stopColor="#D62976" />
+            <stop offset="0.8" stopColor="#962FBF" />
+            <stop offset="1" stopColor="#4F5BD5" />
+          </linearGradient>
+        </defs>
+      ) : null}
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4" />
-      <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="17.2" cy="6.8" r="1.1" fill={paint} stroke="none" />
     </svg>
   );
 }
 
-export function TikTokGlyph({
-  size = 20,
-  className,
-}: {
-  size?: number;
-  className?: string;
-}) {
+const TIKTOK_NOTE =
+  "M16.5 2h-3.2v13.3a2.4 2.4 0 1 1-2-2.37V9.68a5.6 5.6 0 1 0 5.2 5.58V8.6a6.8 6.8 0 0 0 4 1.28V6.66A3.66 3.66 0 0 1 16.5 3.1V2Z";
+
+export function TikTokGlyph({ size = 20, className, brand }: BrandGlyphProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -65,7 +95,19 @@ export function TikTokGlyph({
       aria-hidden
       className={className}
     >
-      <path d="M16.5 2h-3.2v13.3a2.4 2.4 0 1 1-2-2.37V9.68a5.6 5.6 0 1 0 5.2 5.58V8.6a6.8 6.8 0 0 0 4 1.28V6.66A3.66 3.66 0 0 1 16.5 3.1V2Z" />
+      {/*
+        The app's mark is the note printed three times: cyan pushed up and
+        left, red pushed down and right, and the note itself on top. The top
+        copy keeps the text colour rather than a fixed black, so the mark stays
+        legible when its row turns to deep water on hover.
+      */}
+      {brand ? (
+        <>
+          <path d={TIKTOK_NOTE} fill={TIKTOK_CYAN} transform="translate(-0.7 -0.7)" />
+          <path d={TIKTOK_NOTE} fill={TIKTOK_RED} transform="translate(0.7 0.7)" />
+        </>
+      ) : null}
+      <path d={TIKTOK_NOTE} />
     </svg>
   );
 }

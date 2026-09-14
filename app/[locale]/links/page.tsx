@@ -60,7 +60,7 @@ export default async function LinksPage({ params }: PageProps<"/[locale]/links">
               href={whatsAppLink()}
               title={dict.links.whatsapp}
               subtitle={dict.links.whatsappSub}
-              mark={<WhatsAppGlyph size={19} />}
+              mark={<WhatsAppGlyph size={19} brand />}
               external
             />
             <LinkRow
@@ -92,14 +92,14 @@ export default async function LinksPage({ params }: PageProps<"/[locale]/links">
               href={site.instagramUrl}
               title={dict.links.instagram}
               subtitle={dict.links.instagramSub}
-              mark={<InstagramGlyph size={19} />}
+              mark={<InstagramGlyph size={19} brand />}
               external
             />
             <LinkRow
               href={site.tiktokUrl}
               title={dict.links.tiktok}
               subtitle={dict.links.tiktokSub}
-              mark={<TikTokGlyph size={19} />}
+              mark={<TikTokGlyph size={19} brand />}
               external
             />
             <LinkRow

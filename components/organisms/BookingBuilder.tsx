@@ -40,9 +40,8 @@ import { buildWhatsAppMessage, pickupAreaName } from "@/lib/whatsapp";
  * a quote, sees the arithmetic, and hands it to WhatsApp, which is how this
  * business actually takes bookings.
  *
- * It asks one thing at a time, in the order the answers depend on each other:
- * which trip and how many of you, then which morning, then where you are
- * staying, then anything to add. The five open panels it replaced put every
+ * It asks one thing at a time: which morning, then which trip and how many of
+ * you, then where you are staying, then anything to add. The five open panels it replaced put every
  * question on screen at once, which read as a form to fill in rather than a
  * decision to make, and buried the send button under a page of scrolling.
  *
@@ -57,9 +56,15 @@ import { buildWhatsAppMessage, pickupAreaName } from "@/lib/whatsapp";
 */
 const PICKUP_FIELD_ID = "booking-pickup";
 
-const STEP_IDS = ["package", "date", "pickup", "addons"] as const;
+/*
+  The morning comes first. Whether a boat is going out on the day the traveller
+  has free is the question they arrive with, and a trip chosen before it is a
+  trip they may have to unpick. The client asked for this order.
+*/
+const STEP_IDS = ["date", "package", "pickup", "addons"] as const;
 type StepId = (typeof STEP_IDS)[number];
 const LAST_STEP = STEP_IDS.length - 1;
+const stepIndex = (id: StepId) => STEP_IDS.indexOf(id);
 
 export function BookingBuilder({
   dict,
@@ -176,7 +181,11 @@ export function BookingBuilder({
     is missing its answer rather than refusing in place.
   */
   const guardSend = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    const missing = dateMissing ? 1 : pickupMissing ? 2 : null;
+    const missing = dateMissing
+      ? stepIndex("date")
+      : pickupMissing
+        ? stepIndex("pickup")
+        : null;
     if (missing === null) return;
 
     event.preventDefault();
@@ -252,16 +261,16 @@ export function BookingBuilder({
 
   const trackerSteps: TrackerStep[] = [
     {
-      id: "package",
-      title: dict.booking.stepPackage,
-      answer: `${packageAnswer} · ${partyAnswer}`,
-      done: Boolean(chosen),
-    },
-    {
       id: "date",
       title: dict.booking.stepDate,
       answer: dateAnswer,
       done: Boolean(active.date),
+    },
+    {
+      id: "package",
+      title: dict.booking.stepPackage,
+      answer: `${packageAnswer} · ${partyAnswer}`,
+      done: Boolean(chosen),
     },
     {
       id: "pickup",
