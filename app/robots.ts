@@ -2,16 +2,21 @@ import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 
 /**
- * Everything is public and everything may be indexed. The only paths worth
- * keeping a crawler out of are Next's own build output and the image
- * optimizer, which serve nothing a search result should ever land on.
+ * Everything is public and everything may be crawled.
+ *
+ * /_next/ used to be disallowed here as build output no search should land on.
+ * It is also where every script, stylesheet and optimised photograph on the
+ * site is served from, and Google renders a page with those before it judges
+ * it: a blocked stylesheet reads as a broken, unstyled page, and a blocked
+ * /_next/image keeps every photograph out of Google Images. Only the API
+ * surface, which serves no page, stays closed.
  */
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/_next/", "/api/"],
+      disallow: ["/api/"],
     },
     sitemap: `${site.url}/sitemap.xml`,
     host: site.url,

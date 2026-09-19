@@ -1,42 +1,195 @@
+import { photos, sharePhotos } from "@/content/gallery";
 import { packages } from "@/content/packages";
 import { site } from "@/content/site";
-import type { Locale } from "@/content/types";
-import type { Dictionary } from "./i18n";
-import { lowestRate } from "./pricing";
+import type { Locale, TourPackage } from "@/content/types";
+import { photoAlt } from "./altText";
+import { formatMoney } from "./currency";
+import { getDictionary, type Dictionary } from "./i18n";
+import { bookingHref, navLabel, type RouteKey } from "./routes";
+import { pageDescription, pageTitle, pageUrl } from "./seo";
 
-/** A TouristTrip description built from the same data the pages render. */
-export function tourStructuredData(locale: Locale, dict: Dictionary) {
+type Node = Record<string, unknown>;
+
+/*
+  The ids that tie a page's graph together. The business and the website are
+  the same thing on every page and in both languages, so theirs hang off the
+  origin; a page's own nodes hang off its canonical URL.
+*/
+const businessId = `${site.url}/#business`;
+const websiteId = `${site.url}/#website`;
+
+const absolute = (src: string) => `${site.url}${src}`;
+const ref = (id: string) => ({ "@id": id });
+
+/** The spread of every per-person rate on the price list. */
+function priceRange(): string {
+  const rates = packages.flatMap((pkg) => pkg.tiers.map((tier) => tier.pricePerPersonIdr));
+  return `${formatMoney(Math.min(...rates), "IDR")}–${formatMoney(Math.max(...rates), "IDR")}`;
+}
+
+/*
+  The operator. schema.org has no tour operator type, and TravelAgency is the
+  LocalBusiness subtype that sells trips.
+
+  There is deliberately no aggregateRating. The reviews on this site are copied
+  from Google Maps, and Google's review snippet rules forbid marking up ratings
+  collected on another site, which risks a manual action against the whole
+  domain. A business rating itself is never shown with stars anyway; the
+  Google Business Profile is where those stars already count.
+*/
+function business(locale: Locale, dict: Dictionary): Node {
   return {
-    "@context": "https://schema.org",
-    "@type": "TouristTrip",
+    "@type": "TravelAgency",
+    "@id": businessId,
     name: site.name,
-    description: dict.hero.lede,
-    url: `${site.url}/${locale}`,
-    touristType: dict.packages.title,
-    provider: {
-      "@type": "LocalBusiness",
-      name: site.name,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Lovina, Buleleng",
-        addressRegion: "Bali",
-        addressCountry: "ID",
-      },
-      telephone: `+${site.whatsappNumber}`,
-      sameAs: [site.instagramUrl, site.tiktokUrl, site.googleReviewsUrl],
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: site.reviewRating,
-        reviewCount: site.reviewCount,
-      },
+    alternateName: site.shortName,
+    description: dict.footer.tagline,
+    url: pageUrl(locale, "home"),
+    logo: {
+      "@type": "ImageObject",
+      url: absolute("/brand/logo-mark.png"),
+      width: 360,
+      height: 360,
     },
-    offers: packages.map((pkg) => ({
-      "@type": "Offer",
-      name: dict.packageNames[pkg.id as keyof typeof dict.packageNames],
-      price: lowestRate(pkg.tiers),
-      priceCurrency: "IDR",
-      availability: "https://schema.org/InStock",
-      url: `${site.url}/${locale}/package`,
-    })),
+    image: [sharePhotos.home.src, sharePhotos.about.src, sharePhotos.packages.src].map(absolute),
+    telephone: `+${site.whatsappNumber}`,
+    priceRange: priceRange(),
+    currenciesAccepted: "IDR",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Lovina",
+      addressRegion: "Bali",
+      addressCountry: "ID",
+    },
+    hasMap: site.meetingPointMapsUrl,
+    areaServed: { "@type": "Place", name: "Lovina, Buleleng, Bali" },
+    knowsLanguage: ["id", "en"],
+    sameAs: [site.instagramUrl, site.tiktokUrl],
   };
+}
+
+function website(): Node {
+  return {
+    "@type": "WebSite",
+    "@id": websiteId,
+    url: `${site.url}/`,
+    name: site.name,
+    alternateName: site.shortName,
+    inLanguage: ["id", "en"],
+    publisher: ref(businessId),
+  };
+}
+
+/* What each route is, in schema.org's words. */
+const pageTypes: Record<RouteKey, string> = {
+  home: "WebPage",
+  about: "AboutPage",
+  packages: "WebPage",
+  documentation: "ImageGallery",
+  booking: "WebPage",
+  links: "WebPage",
+};
+
+function webPage(locale: Locale, dict: Dictionary, key: RouteKey): Node {
+  const url = pageUrl(locale, key);
+  const node: Node = {
+    "@type": pageTypes[key],
+    "@id": `${url}#webpage`,
+    url,
+    name: pageTitle(locale, key),
+    description: pageDescription(locale, key),
+    inLanguage: locale,
+    isPartOf: ref(websiteId),
+    about: ref(businessId),
+  };
+
+  if (key !== "home") node.breadcrumb = ref(`${url}#breadcrumb`);
+
+  // The photos page is the gallery, so it names every photograph it shows.
+  if (key === "documentation") {
+    node.associatedMedia = photos.map((photo) => ({
+      "@type": "ImageObject",
+      contentUrl: absolute(photo.src),
+      width: photo.width,
+      height: photo.height,
+      caption: photoAlt(dict, photo.altKey),
+      copyrightHolder: ref(businessId),
+    }));
+  }
+
+  return node;
+}
+
+/* Google draws this as the trail above a result, in place of the bare URL. */
+function breadcrumb(locale: Locale, dict: Dictionary, key: RouteKey): Node {
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${pageUrl(locale, key)}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: navLabel(dict, "home"), item: pageUrl(locale, "home") },
+      { "@type": "ListItem", position: 2, name: navLabel(dict, key), item: pageUrl(locale, key) },
+    ],
+  };
+}
+
+/*
+  A package, priced per person in rupiah. One rate gets a plain Offer. A banded
+  package gets an AggregateOffer from its cheapest band to its dearest, which is
+  the honest summary of a table where the row you land in depends on how many
+  of you come.
+
+  Two packages share the name "Dolphin Watching & Sunrise", so the boat is part
+  of every name.
+*/
+function trip(locale: Locale, dict: Dictionary, pkg: TourPackage): Node {
+  const rates = pkg.tiers.map((tier) => tier.pricePerPersonIdr);
+  const low = Math.min(...rates);
+  const high = Math.max(...rates);
+  const terms = {
+    priceCurrency: "IDR",
+    availability: "https://schema.org/InStock",
+    url: `${site.url}${bookingHref(locale, pkg.id)}`,
+  };
+  const boat = pkg.boat === "sharing" ? dict.packages.sharingTab : dict.packages.privateTab;
+
+  return {
+    "@type": "TouristTrip",
+    "@id": `${site.url}/#trip-${pkg.id}`,
+    name: `${dict.packageNames[pkg.id as keyof Dictionary["packageNames"]]} (${boat})`,
+    description: dict.packageBlurbs[pkg.id as keyof Dictionary["packageBlurbs"]],
+    provider: ref(businessId),
+    offers:
+      low === high
+        ? { "@type": "Offer", price: low, ...terms }
+        : { "@type": "AggregateOffer", lowPrice: low, highPrice: high, offerCount: rates.length, ...terms },
+  };
+}
+
+/**
+ * One JSON-LD graph per page, built from the same content the page renders.
+ *
+ * Every page carries the website and the business, so whichever page a crawler
+ * lands on first, it learns who runs the site and how to reach them. Inner
+ * pages add their breadcrumb. The trips are listed where the packages are
+ * shown: the home page and the packages page.
+ */
+export function pageStructuredData(locale: Locale, key: RouteKey): Node {
+  const dict = getDictionary(locale);
+  const graph: Node[] = [website(), business(locale, dict), webPage(locale, dict, key)];
+
+  if (key !== "home") graph.push(breadcrumb(locale, dict, key));
+  if (key === "home" || key === "packages") {
+    graph.push(...packages.map((pkg) => trip(locale, dict, pkg)));
+  }
+
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
+/*
+  JSON.stringify leaves "<" alone, so a string holding "</script>" would end the
+  script element early and whatever followed would be read as markup. Written
+  as < it is the same character to any JSON parser.
+*/
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }

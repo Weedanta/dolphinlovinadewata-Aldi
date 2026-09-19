@@ -4,44 +4,54 @@ export const id = {
 
     Ditulis terpisah dari salinan di layar karena dua pekerjaannya berbeda:
     judul di layar adalah sapaan, judul di hasil pencarian harus memuat kata
-    yang benar-benar diketik orang, yaitu tempat dan jenis tripnya. Judul
-    dijaga di bawah 60 karakter setelah nama merek ditambahkan, deskripsi di
-    bawah 160, supaya tidak terpotong.
+    yang benar-benar diketik orang, yaitu tempat dan jenis tripnya: "tour
+    lumba-lumba", "Lovina", "harga". Judul dijaga paling panjang 60 karakter
+    setelah nama merek ditambahkan dan deskripsi 160, supaya tidak terpotong.
+    lib/seo.test.ts memeriksa keduanya, jadi naskah yang kepanjangan gagal di
+    test, bukan diam-diam terpotong di Google.
 
     {from} diganti dengan harga termurah yang dihitung langsung dari
     content/packages.ts, jadi angka di hasil pencarian tidak pernah basi.
   */
   meta: {
     home: {
-      title: "Tour Lumba-lumba Lovina, Bali Utara",
+      title: "Tour Lumba-Lumba Lovina, Bali Utara",
       description:
-        "Trip lumba-lumba dari Pantai Lovina, Bali Utara. Open trip mulai {from} per orang, private trip dengan jam berangkat sesuai keinginanmu. Kapal dan kapten lokal, pembayaran di hari keberangkatan.",
+        "Tour lumba-lumba di Pantai Lovina, Bali Utara, saat matahari terbit. Open trip mulai {from}/orang, private trip, snorkeling, dan layanan antar-jemput.",
     },
     about: {
-      title: "Tentang Kami",
+      title: "Tentang Kami, Nelayan Lokal Lovina",
       description:
-        "Operator kecil di Kalibukbuk, Lovina, dikelola langsung oleh keluarga nelayan setempat. Kapal sendiri, kapten sendiri, tanpa perantara, dan kami mendekat tanpa pernah mengejar kawanan.",
+        "Operator tour lumba-lumba di Kalibukbuk, Lovina, milik keluarga nelayan setempat. Kapal dan kapten sendiri, tanpa perantara, dan kami tidak mengejar kawanan.",
     },
     packages: {
-      title: "Paket dan Harga Trip",
+      title: "Harga Paket Tour Lumba-Lumba Lovina",
       description:
-        "Daftar harga lengkap open trip dan private trip Lovina, mulai {from} per orang. Sudah termasuk pelampung dan alat snorkeling, dengan rincian biaya tambahan serta antar jemput.",
+        "Harga tour lumba-lumba Lovina mulai {from}/orang: open trip, private trip, berenang bersama lumba-lumba, dan snorkeling di karang. Anak 0–5 tahun gratis.",
     },
     documentation: {
-      title: "Dokumentasi Foto Trip",
+      title: "Foto Trip Lumba-Lumba di Lovina",
       description:
         "Foto asli dari perjalanan kami di perairan Lovina: kawanan lumba-lumba, terumbu karang, dan kapal yang akan kamu naiki. Bukan foto stok.",
     },
     booking: {
-      title: "Hitung Harga dan Pesan Trip",
+      title: "Pesan Tour Lumba-Lumba Lovina",
       description:
-        "Susun rincian tripmu, pilih daerah penjemputan dan jumlah orang, lalu langsung kirim ke WhatsApp. Tidak ada pembayaran lewat situs ini.",
+        "Pesan tour lumba-lumba Lovina: pilih tanggal, paket, dan jumlah orang, lalu kirim rinciannya ke WhatsApp. Pembayaran di hari keberangkatan.",
     },
     links: {
       title: "Semua Tautan Kami",
       description:
         "Satu halaman berisi semua cara menghubungi dan memesan trip Dolphin Lovina Dewata: WhatsApp, harga, foto trip, titik kumpul, dan ulasan Google.",
     },
+  },
+  /*
+    Baris di bawah judul pada gambar yang muncul saat tautan situs ini
+    dibagikan di WhatsApp, Facebook atau X. Judul gambarnya diambil dari
+    `meta`, dan {from} diganti harga termurah seperti di deskripsi.
+  */
+  share: {
+    tagline: "Mulai {from}/orang · Pantai Lovina, Bali Utara",
   },
   nav: {
     home: "Beranda",
