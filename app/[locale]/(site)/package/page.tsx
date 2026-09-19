@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { StructuredData } from "@/components/atoms/StructuredData";
 import { AddOnsSection } from "@/components/sections/AddOnsSection";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { ItinerarySection } from "@/components/sections/ItinerarySection";
@@ -8,6 +9,7 @@ import { PageIntro } from "@/components/sections/PageIntro";
 import { PolicyStrip } from "@/components/sections/PolicyStrip";
 import { defaultCurrency, getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
+import { pageStructuredData } from "@/lib/structuredData";
 
 export async function generateMetadata({
   params,
@@ -25,6 +27,7 @@ export default async function PackagePage({ params }: PageProps<"/[locale]/packa
 
   return (
     <>
+      <StructuredData data={pageStructuredData(locale, "packages")} />
       <PageIntro title={dict.packages.title} lede={dict.packages.lede} />
       <PackagesSection locale={locale} dict={dict} currency={currency} tone="foam" showHeading={false} />
       <AddOnsSection dict={dict} currency={currency} />

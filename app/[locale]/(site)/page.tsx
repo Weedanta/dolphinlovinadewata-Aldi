@@ -13,7 +13,7 @@ import { ReviewsStrip } from "@/components/sections/ReviewsStrip";
 import { TrustStrip } from "@/components/sections/TrustStrip";
 import { defaultCurrency, getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { tourStructuredData } from "@/lib/structuredData";
+import { pageStructuredData } from "@/lib/structuredData";
 
 /*
   The home page used to be the one route with no metadata of its own, which
@@ -36,7 +36,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      <StructuredData data={tourStructuredData(locale, dict)} />
+      <StructuredData data={pageStructuredData(locale, "home")} />
       <HomeHero locale={locale} dict={dict} />
       <PickupBand dict={dict} />
       <TrustStrip dict={dict} />

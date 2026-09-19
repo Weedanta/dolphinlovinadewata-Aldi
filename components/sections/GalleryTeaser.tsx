@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/atoms/SectionHeading";
 import { Section } from "@/components/atoms/Section";
 import { Stack } from "@/components/atoms/Stack";
 import { PolaroidTile } from "@/components/molecules/PolaroidTile";
-import { photos } from "@/content/gallery";
+import { featuredPhotos } from "@/content/gallery";
 import type { Locale } from "@/content/types";
 import type { Dictionary } from "@/lib/i18n";
 import { href } from "@/lib/routes";
@@ -15,6 +15,9 @@ import { href } from "@/lib/routes";
  * Four prints from the morning, laid out on the light ground rather than on a
  * dark panel. Keeping this section in daylight matters: the trip happens at
  * sunrise, and a black gallery would tell the visitor the opposite.
+ *
+ * Which four is decided in content/gallery.ts, where the image sitemap reads
+ * the same list.
  */
 export function GalleryTeaser({
   locale,
@@ -23,8 +26,6 @@ export function GalleryTeaser({
   locale: Locale;
   dict: Dictionary;
 }) {
-  const featured = photos.slice(0, 4);
-
   return (
     <Section tone="lagoon">
       <Container width="wide">
@@ -46,7 +47,7 @@ export function GalleryTeaser({
           </Reveal>
 
           <ul className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {featured.map((photo, index) => (
+            {featuredPhotos.map((photo, index) => (
               <Reveal key={photo.src} as="li" order={index}>
                 <PolaroidTile photo={photo} dict={dict} index={index} />
               </Reveal>

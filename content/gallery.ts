@@ -30,6 +30,9 @@ export const photos: Photo[] = [
   { src: "/photos/snorkeling/sn1.jpg", width: 669, height: 446, category: "snorkeling", altKey: "shallows" },
 ];
 
+/** The four prints the home page teases the gallery with. */
+export const featuredPhotos = photos.slice(0, 4);
+
 /** The close portrait, used where a single quiet image is wanted. */
 export const portraitPhoto = {
   src: "/photos/background.jpg",
@@ -48,6 +51,32 @@ export const storyPhoto = {
   height: 1560,
   altKey: "towed",
 } as const;
+
+export type SharePhoto = {
+  /** A JPEG: the card is re-encoded as JPEG, and the hero WebPs are the same pictures. */
+  src: string;
+  altKey: string;
+};
+
+/**
+ * The photograph behind each page's share card, the picture a chat app shows
+ * when someone pastes the link.
+ *
+ * Each page gets the photograph that argues what the page is for, rather than
+ * one card for the whole site: the leap for the offer and the booking, the
+ * boats waiting at a distance for how we approach a pod, the bow at dawn for
+ * the price list, one of the client's own frames for the gallery. The card is
+ * cut from the middle of each, so every subject here sits in its photograph's
+ * middle band.
+ */
+export const sharePhotos: Record<RouteKey, SharePhoto> = {
+  home: { src: "/photos/hero/slide-1-experience.jpg", altKey: "leap" },
+  about: { src: "/photos/hero/slide-3-unique.jpg", altKey: "pod" },
+  packages: { src: "/photos/hero/slide-2-journey.jpg", altKey: "morningBoat" },
+  documentation: { src: "/photos/watching/w2.jpg", altKey: "pod" },
+  booking: { src: "/photos/hero/slide-1-experience.jpg", altKey: "leap" },
+  links: { src: "/photos/background.jpg", altKey: "portrait" },
+};
 
 export const galleryCategories: GalleryCategory[] = ["watching", "swimming", "snorkeling"];
 

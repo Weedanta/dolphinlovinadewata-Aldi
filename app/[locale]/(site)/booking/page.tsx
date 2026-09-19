@@ -8,6 +8,7 @@ import { Section } from "@/components/atoms/Section";
 import { Prose } from "@/components/atoms/Prose";
 import { SectionHeading } from "@/components/atoms/SectionHeading";
 import { Stack } from "@/components/atoms/Stack";
+import { StructuredData } from "@/components/atoms/StructuredData";
 import { Surface } from "@/components/atoms/Surface";
 import { BookingBuilder } from "@/components/organisms/BookingBuilder";
 import { PageIntro } from "@/components/sections/PageIntro";
@@ -16,6 +17,7 @@ import { packageById } from "@/content/packages";
 import { site } from "@/content/site";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
+import { pageStructuredData } from "@/lib/structuredData";
 
 export async function generateMetadata({
   params,
@@ -44,6 +46,7 @@ export default async function BookingPage({
 
   return (
     <>
+      <StructuredData data={pageStructuredData(locale, "booking")} />
       <PageIntro title={dict.booking.title} lede={dict.booking.lede} />
 
       {/*

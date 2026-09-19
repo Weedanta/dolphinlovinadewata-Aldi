@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   GoogleGlyph,
+  GoogleMapsGlyph,
   InstagramGlyph,
   TikTokGlyph,
   WhatsAppGlyph,
@@ -61,6 +62,7 @@ export default async function LinksPage({ params }: PageProps<"/[locale]/links">
               title={dict.links.whatsapp}
               subtitle={dict.links.whatsappSub}
               mark={<WhatsAppGlyph size={19} brand />}
+              theme="whatsapp"
               external
             />
             <LinkRow
@@ -68,24 +70,28 @@ export default async function LinksPage({ params }: PageProps<"/[locale]/links">
               title={dict.links.booking}
               subtitle={dict.links.bookingSub}
               icon="Sunrise"
+              theme="booking"
             />
             <LinkRow
               href={href(locale, "packages")}
               title={dict.links.packages}
               subtitle={dict.links.packagesSub}
               icon="Sailboat"
+              theme="packages"
             />
             <LinkRow
               href={href(locale, "documentation")}
               title={dict.links.gallery}
               subtitle={dict.links.gallerySub}
               icon="Camera"
+              theme="gallery"
             />
             <LinkRow
               href={site.meetingPointMapsUrl}
               title={dict.links.maps}
               subtitle={dict.links.mapsSub}
-              icon="MapPin"
+              mark={<GoogleMapsGlyph size={21} />}
+              theme="maps"
               external
             />
             <LinkRow
@@ -93,6 +99,7 @@ export default async function LinksPage({ params }: PageProps<"/[locale]/links">
               title={dict.links.instagram}
               subtitle={dict.links.instagramSub}
               mark={<InstagramGlyph size={19} brand />}
+              theme="instagram"
               external
             />
             <LinkRow
@@ -100,6 +107,7 @@ export default async function LinksPage({ params }: PageProps<"/[locale]/links">
               title={dict.links.tiktok}
               subtitle={dict.links.tiktokSub}
               mark={<TikTokGlyph size={19} brand />}
+              theme="tiktok"
               external
             />
             <LinkRow
@@ -107,6 +115,7 @@ export default async function LinksPage({ params }: PageProps<"/[locale]/links">
               title={dict.links.reviewUs}
               subtitle={dict.links.reviewUsSub}
               mark={<GoogleGlyph size={18} />}
+              theme="google"
               external
             />
           </Stack>

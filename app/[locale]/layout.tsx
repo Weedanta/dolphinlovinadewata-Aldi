@@ -7,6 +7,7 @@ import { site } from "@/content/site";
 import { SkipLink } from "@/components/atoms/SkipLink";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import { getUsdRate } from "@/lib/rates";
+import { pageDescription } from "@/lib/seo";
 import "../globals.css";
 
 /*
@@ -35,6 +36,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const known = isLocale(locale) ? locale : "id";
   const dict = getDictionary(known);
+  const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
 
   return {
     metadataBase: new URL(site.url),
@@ -42,7 +44,13 @@ export async function generateMetadata({
       default: `${site.name}, ${dict.footer.tagline}`,
       template: `%s | ${site.name}`,
     },
-    description: dict.meta.home.description,
+    /*
+      The fallback for a route with no description of its own, which in
+      practice is the 404 page. It goes through the same helper every page
+      uses: the raw dictionary string still carries its {from} placeholder, and
+      that placeholder was being shipped to the 404 page verbatim.
+    */
+    description: pageDescription(known, "home"),
     applicationName: site.name,
     /*
       Deliberately no canonical and no og:url here.
@@ -70,6 +78,12 @@ export async function generateMetadata({
         "max-snippet": -1,
       },
     },
+    /*
+      Search Console's HTML tag check. The token is read from the environment
+      (GOOGLE_SITE_VERIFICATION in the Vercel project settings) so it is set
+      once per deployment instead of committed. Unset, no tag is written.
+    */
+    ...(googleVerification ? { verification: { google: googleVerification } } : {}),
     // Safari turns anything that looks like a phone number into a tel: link in
     // a blue that is not on the palette. The numbers in this copy are clock
     // times and prices, so the detection is only ever wrong here.

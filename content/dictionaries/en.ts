@@ -5,33 +5,36 @@ export const en: Dictionary = {
     home: {
       title: "Lovina Dolphin Tour, North Bali",
       description:
-        "Dolphin trips from Lovina Beach, North Bali. Shared trips from {from} a person, private boats on your own schedule. Local captain, paid on the morning you sail.",
+        "Sunrise dolphin tours from Lovina Beach, North Bali. Shared trips from {from} a person, private boats, swimming with dolphins and reef snorkeling.",
     },
     about: {
-      title: "About Us",
+      title: "About Us, a Lovina Fishing Family",
       description:
-        "A small operator in Kalibukbuk, Lovina, run by a local fishing family. Our own boat, our own captain, no middleman, and an approach that never chases the pod.",
+        "A Lovina dolphin tour run by a local fishing family in Kalibukbuk. Our own boat and captain, no middleman, and we never chase the pod.",
     },
     packages: {
-      title: "Packages and Prices",
+      title: "Lovina Dolphin Tour Prices",
       description:
-        "The full Lovina price list for shared and private dolphin trips, from {from} a person. Life jackets and snorkel gear included, with add-ons and pickup fees itemised.",
+        "Lovina dolphin tour prices from {from} a person: shared trips, private boats, swimming with dolphins and reef snorkeling. Children 0–5 travel free.",
     },
     documentation: {
-      title: "Trip Photos",
+      title: "Lovina Dolphin Trip Photos",
       description:
-        "Real photographs from our mornings in the Lovina water: the pods, the reef and the boat you will be on. No stock imagery.",
+        "Real photos from our mornings on the Lovina water: the dolphin pods, the reef and the boat you will be on. No stock imagery.",
     },
     booking: {
-      title: "Build Your Price and Book",
+      title: "Book a Lovina Dolphin Tour",
       description:
-        "Build your trip, choose your pickup area and party size, then send it to WhatsApp in one tap. Nothing is charged on this site.",
+        "Book a Lovina dolphin tour: pick your date, trip and group size, then send the details to WhatsApp in one tap. You pay on the day.",
     },
     links: {
       title: "All Our Links",
       description:
         "Every way to reach and book Dolphin Lovina Dewata on one page: WhatsApp, prices, trip photos, the meeting point and Google reviews.",
     },
+  },
+  share: {
+    tagline: "From {from} a person · Lovina Beach, North Bali",
   },
   nav: {
     home: "Home",
