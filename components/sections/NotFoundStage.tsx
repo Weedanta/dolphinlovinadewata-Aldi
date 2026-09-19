@@ -83,18 +83,21 @@ export function NotFoundStage({
                 title={dict.links.booking}
                 subtitle={dict.links.bookingSub}
                 icon="Sunrise"
+                theme="booking"
               />
               <LinkRow
                 href={href(locale, "packages")}
                 title={dict.links.packages}
                 subtitle={dict.links.packagesSub}
                 icon="Sailboat"
+                theme="packages"
               />
               <LinkRow
                 href={whatsAppLink()}
                 title={dict.links.whatsapp}
                 subtitle={dict.links.whatsappSub}
-                mark={<WhatsAppGlyph size={19} />}
+                mark={<WhatsAppGlyph size={19} brand />}
+                theme="whatsapp"
                 external
               />
             </Stack>
