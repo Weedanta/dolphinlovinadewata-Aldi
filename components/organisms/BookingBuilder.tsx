@@ -452,12 +452,11 @@ export function BookingBuilder({
       </motion.div>
 
       {/*
-        The running total, on every step but the last, where the receipt below
-        prints the same figure with the arithmetic behind it. It rides directly
-        above the button that moves the reader on, which is where they are
-        looking when they decide whether to.
+        The running total, on every step except the first (where no trip or party
+        size has been chosen yet) and the last (where the receipt below prints the
+        same figure with the arithmetic behind it).
       */}
-      {stepId === "addons" ? null : (
+      {stepId === "date" || stepId === "addons" ? null : (
         <div className="flex items-center justify-between gap-4 rounded-[var(--radius-soft)] bg-abyss px-5 py-3.5 text-foam">
           <span className="text-[14px] text-foam/70">{dict.booking.total}</span>
           <span className="font-display text-[1.4rem] leading-none tabular-nums">
