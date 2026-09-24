@@ -116,6 +116,13 @@ export type HeroSlide = {
  * Only the first is fetched eagerly. The other two are ordinary lazy images
  * and have ten seconds to arrive before anyone sees them.
  */
+/**
+ * The ground of the closing call to action on every page: the bow of a jukung
+ * pointing out over flat water at dawn, the same frame as the second hero
+ * slide. It sits under a heavy scrim, so it is never the subject.
+ */
+export const closingPhoto = "/photos/hero/slide-2-journey.webp";
+
 export const heroSlides = [
   {
     /*
