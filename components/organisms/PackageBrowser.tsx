@@ -3,22 +3,29 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Cluster } from "@/components/atoms/Cluster";
+import { Glyph, type GlyphName } from "@/components/atoms/Glyph";
 import { Grid } from "@/components/atoms/Grid";
 import { Reveal } from "@/components/atoms/Reveal";
 import { SegmentedToggle } from "@/components/atoms/SegmentedToggle";
 import { Stack } from "@/components/atoms/Stack";
-import { PackageCard } from "@/components/organisms/PackageCard";
-import { packagesForBoat } from "@/content/packages";
+import { PackageTile } from "@/components/organisms/PackageTile";
+import { useCatalog } from "@/components/providers/CatalogProvider";
 import type { BoatType, Currency, Locale } from "@/content/types";
+import { packagesForBoat } from "@/lib/catalog/select";
 import type { Dictionary } from "@/lib/i18n";
 
+const PERK_ICONS: Record<BoatType, GlyphName[]> = {
+  sharing: ["Star", "ShieldCheck", "Users"],
+  private: ["Sailboat", "ShieldCheck", "Users"],
+};
+
 /**
- * The five packages, split by the one distinction a reader actually makes
- * first: are you sharing the boat, or is it yours?
+ * The packages, split by the one distinction a reader actually makes first:
+ * are you sharing the boat, or is it yours?
  *
- * Reading five cards to work that out was the whole problem. The open trip is
- * one card and the private boat is four, so the grid narrows rather than
- * leaving a lone card stranded in a three-column row.
+ * Each package is a compact card, so the whole private range fits one row on a
+ * wide screen and the reader compares five photos and five prices at a glance.
+ * The detail of any one of them opens over the page.
  */
 export function PackageBrowser({
   locale,
@@ -32,13 +39,16 @@ export function PackageBrowser({
   // The open trip opens the list because it is the cheapest way onto a boat
   // and the one a reader arriving cold is most likely to be pricing.
   const [boat, setBoat] = useState<BoatType>("sharing");
-  const shown = packagesForBoat(boat);
+  const catalog = useCatalog();
+  const shown = packagesForBoat(catalog, boat);
 
-  const cols = shown.length === 1 ? 1 : shown.length % 3 === 0 ? 3 : 2;
+  const cols = shown.length >= 5 ? 5 : shown.length === 4 ? 4 : 3;
+  const boatLabel = boat === "sharing" ? dict.packages.sharingTab : dict.packages.privateTab;
+  const perks = boat === "sharing" ? dict.packages.sharingPerks : dict.packages.privatePerks;
 
   return (
     <Stack gap="lg">
-      <Cluster gap="sm">
+      <Cluster gap="md" justify="between" wrap>
         <SegmentedToggle<BoatType>
           label={dict.packages.boatFilterLabel}
           value={boat}
@@ -48,6 +58,16 @@ export function PackageBrowser({
             { value: "private", label: dict.packages.privateTab, icon: "Anchor" },
           ]}
         />
+        <Cluster as="ul" gap="md" wrap>
+          {perks.map((perk, index) => (
+            <li key={perk} className="flex max-w-[11rem] items-center gap-2.5">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-tide shadow-float">
+                <Glyph name={PERK_ICONS[boat][index] ?? "Check"} size={17} />
+              </span>
+              <span className="text-[12.5px] leading-snug text-ink-soft">{perk}</span>
+            </li>
+          ))}
+        </Cluster>
       </Cluster>
 
       <AnimatePresence mode="wait">
@@ -59,23 +79,24 @@ export function PackageBrowser({
           transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
           className="w-full"
         >
-          <Grid
-            cols={cols}
-            gap="md"
-            as="div"
-            className={shown.length === 1 ? "mx-auto w-full max-w-xl" : undefined}
-          >
-            {shown.map((pkg, index) => (
-              <Reveal key={pkg.id} order={index}>
-                <PackageCard
-                  pkg={pkg}
-                  dict={dict}
-                  locale={locale}
-                  currency={currency}
-                />
-              </Reveal>
-            ))}
-          </Grid>
+          <Stack gap="lg">
+            <Stack gap="xs">
+              <h2 className="font-display text-[clamp(1.6rem,3vw,2.1rem)] leading-tight">
+                {dict.packages.heading.replace("{boat}", boatLabel)}
+              </h2>
+              <p className="text-[14.5px] text-ink-soft">
+                {boat === "sharing" ? dict.packages.sharingLede : dict.packages.privateLede}
+              </p>
+            </Stack>
+
+            <Grid cols={cols} gap="sm" as="div">
+              {shown.map((pkg, index) => (
+                <Reveal key={pkg.id} order={index} className="h-full">
+                  <PackageTile pkg={pkg} dict={dict} locale={locale} currency={currency} />
+                </Reveal>
+              ))}
+            </Grid>
+          </Stack>
         </motion.div>
       </AnimatePresence>
     </Stack>

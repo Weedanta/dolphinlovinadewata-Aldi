@@ -9,6 +9,7 @@ import {
 } from "@/components/atoms/BrandGlyph";
 import { BrandMark } from "@/components/atoms/BrandMark";
 import { Container } from "@/components/atoms/Container";
+import { Divider } from "@/components/atoms/Divider";
 import { PhotoStage } from "@/components/atoms/PhotoStage";
 import { Prose } from "@/components/atoms/Prose";
 import { SectionHeading } from "@/components/atoms/SectionHeading";
@@ -17,6 +18,7 @@ import { LinkRow } from "@/components/molecules/LinkRow";
 import { portraitPhoto } from "@/content/gallery";
 import { site } from "@/content/site";
 import { photoAlt } from "@/lib/altText";
+import { getCatalog } from "@/lib/catalog";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { href } from "@/lib/routes";
@@ -27,7 +29,7 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/links">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return pageMetadata(locale, "links");
+  return pageMetadata(locale, "links", await getCatalog());
 }
 
 /**
@@ -61,24 +63,39 @@ export default async function LinksPage({ params }: PageProps<"/[locale]/links">
               href={whatsAppLink()}
               title={dict.links.whatsapp}
               subtitle={dict.links.whatsappSub}
-              mark={<WhatsAppGlyph size={19} brand />}
+              mark={<WhatsAppGlyph size={24} />}
               theme="whatsapp"
+              tag={dict.links.recommended}
+              highlight
               external
             />
             <LinkRow
               href={href(locale, "booking")}
               title={dict.links.booking}
               subtitle={dict.links.bookingSub}
-              icon="Sunrise"
+              icon="Calendar"
               theme="booking"
             />
             <LinkRow
               href={href(locale, "packages")}
               title={dict.links.packages}
               subtitle={dict.links.packagesSub}
-              icon="Sailboat"
+              icon="Globe"
               theme="packages"
             />
+            <LinkRow
+              href={site.meetingPointMapsUrl}
+              title={dict.links.maps}
+              subtitle={dict.links.mapsSub}
+              mark={<GoogleMapsGlyph size={22} />}
+              theme="maps"
+              external
+            />
+          </Stack>
+
+          <Divider label={dict.links.exploreMore} />
+
+          <Stack gap="sm" as="ul">
             <LinkRow
               href={href(locale, "documentation")}
               title={dict.links.gallery}
@@ -87,18 +104,10 @@ export default async function LinksPage({ params }: PageProps<"/[locale]/links">
               theme="gallery"
             />
             <LinkRow
-              href={site.meetingPointMapsUrl}
-              title={dict.links.maps}
-              subtitle={dict.links.mapsSub}
-              mark={<GoogleMapsGlyph size={21} />}
-              theme="maps"
-              external
-            />
-            <LinkRow
               href={site.instagramUrl}
               title={dict.links.instagram}
               subtitle={dict.links.instagramSub}
-              mark={<InstagramGlyph size={19} brand />}
+              mark={<InstagramGlyph size={21} brand />}
               theme="instagram"
               external
             />
@@ -106,7 +115,7 @@ export default async function LinksPage({ params }: PageProps<"/[locale]/links">
               href={site.tiktokUrl}
               title={dict.links.tiktok}
               subtitle={dict.links.tiktokSub}
-              mark={<TikTokGlyph size={19} brand />}
+              mark={<TikTokGlyph size={21} brand />}
               theme="tiktok"
               external
             />
@@ -114,7 +123,7 @@ export default async function LinksPage({ params }: PageProps<"/[locale]/links">
               href={site.googleReviewsUrl}
               title={dict.links.reviewUs}
               subtitle={dict.links.reviewUsSub}
-              mark={<GoogleGlyph size={18} />}
+              mark={<GoogleGlyph size={20} />}
               theme="google"
               external
             />

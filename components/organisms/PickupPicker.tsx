@@ -4,24 +4,20 @@ import { useId } from "react";
 import { Cluster } from "@/components/atoms/Cluster";
 import { SegmentedToggle } from "@/components/atoms/SegmentedToggle";
 import { FieldError } from "@/components/molecules/FieldError";
+import { PackagePhoto } from "@/components/molecules/PackagePhoto";
 import { Glyph } from "@/components/atoms/Glyph";
 import { Price } from "@/components/atoms/Price";
 import { Stack } from "@/components/atoms/Stack";
 import { TimeStamp } from "@/components/atoms/TimeStamp";
 import { TimeCardRow } from "@/components/organisms/TimeCardRow";
+import { useCatalog } from "@/components/providers/CatalogProvider";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
 import { useQuoteSelection } from "@/components/providers/QuoteProvider";
 import { DEPARTURE_MINUTES } from "@/content/itinerary";
-import {
-  MEETING_MINUTES,
-  pickupAreas,
-  pickupById,
-  pickupMinutes,
-} from "@/content/pickups";
+import { MEETING_MINUTES, pickupById, pickupMinutes } from "@/lib/catalog/select";
 import type { Dictionary } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import type { PickupMode } from "@/lib/pricing";
-import { pickupAreaName } from "@/lib/whatsapp";
 
 /**
  * The hero's working part. Choosing where you are staying answers the question
@@ -54,14 +50,15 @@ export function PickupPicker({
   const generatedId = useId();
   const selectId = fieldId ?? generatedId;
   const errorId = `${selectId}-error`;
-  const { locale, currency } = usePreferences();
+  const { currency } = usePreferences();
+  const catalog = useCatalog();
   const { selection, setPickup, setPickupMode } = useQuoteSelection();
 
   // Only the booking page asks, so only the booking page can be answered
   // "I will make my own way" -- everywhere else the picker stays a lookup.
   const self = withMode && selection.pickupMode === "self";
 
-  const area = selection.pickupId ? pickupById(selection.pickupId) : null;
+  const area = selection.pickupId ? pickupById(catalog, selection.pickupId) : null;
   const departure = area ? pickupMinutes(area) : null;
 
   /*
@@ -145,9 +142,9 @@ export function PickupPicker({
                 )}
               >
                 <option value="">{dict.hero.pickupPlaceholder}</option>
-                {pickupAreas.map((option) => (
+                {catalog.pickups.map((option) => (
                   <option key={option.id} value={option.id}>
-                    {pickupAreaName(option.id, locale)}
+                    {option.name}
                   </option>
                 ))}
               </select>
@@ -160,6 +157,10 @@ export function PickupPicker({
             {error ? <FieldError id={errorId}>{error}</FieldError> : null}
           </Stack>
 
+          {area?.photoUrl ? (
+            <PackagePhoto key={area.id} src={area.photoUrl} alt={area.name} ratio="compact" />
+          ) : null}
+
           {area && departure !== null ? (
             <Stack gap="xs">
               <Cluster gap="xs" align="baseline">
@@ -170,7 +171,7 @@ export function PickupPicker({
                 <span className="text-sm opacity-70">
                   {dict.hero.pickupResultTrail}
                 </span>
-                <span className="text-sm">{pickupAreaName(area.id, locale)}</span>
+                <span className="text-sm">{area.name}</span>
               </Cluster>
               <Cluster gap="xs" align="baseline">
                 {area.surchargeIdr > 0 ? (

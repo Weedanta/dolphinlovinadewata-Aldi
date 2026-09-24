@@ -1,11 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { addOnsForPackage } from "@/content/addons";
-import { packageById, packages } from "@/content/packages";
-import { chargeablePax, hasPickupAnswer, isFlatRate, lowestRate, quote, resolveTier } from "./pricing";
+import { seedCatalog } from "./catalog/seed";
+import { addOnsForPackage, packageById as byId } from "./catalog/select";
+import { chargeablePax, hasPickupAnswer, isFlatRate, lowestRate, quote as priceQuote, resolveTier } from "./pricing";
 import type { PriceTier } from "@/content/types";
+import type { Selection } from "./pricing";
 
-const sharing = packageById("sharing-sunrise")!;
-const privateAll = packageById("private-all")!;
+const pkg = (id: string) => byId(seedCatalog, id)!;
+/** Every quote in this file is priced against the seeded catalog. */
+const quote = (selection: Selection) => priceQuote(selection, seedCatalog);
+
+const sharing = pkg("sharing-sunrise");
+const privateAll = pkg("private-all");
 
 describe("resolveTier", () => {
   it("returns null below the first band", () => {
@@ -113,11 +118,11 @@ describe("quote", () => {
       packageId: "sharing-sunrise",
       pax: 4,
       freeChildren: 0,
-      addOnIds: ["underwaterCamera"],
+      addOnIds: ["underwater-camera"],
       pickupId: null,
       pickupMode: "pickup",
     });
-    const camera = q.lines.find((l) => l.id === "addon:underwaterCamera");
+    const camera = q.lines.find((l) => l.id === "addon:underwater-camera");
     expect(camera?.units).toBe(1);
     expect(camera?.totalIdr).toBe(150_000);
     expect(q.hasEstimates).toBe(true);
@@ -162,11 +167,17 @@ describe("quote", () => {
     const q = quote({ packageId: "sharing-sunrise", pax: 2, freeChildren: 0, addOnIds: ["nope"], pickupId: null, pickupMode: "pickup" });
     expect(q.totalIdr).toBe(150_000);
   });
+
+  // The operator can hide or delete an area while a guest still has it picked.
+  it("ignores a pickup area that is no longer in the catalog", () => {
+    const q = quote({ packageId: "sharing-sunrise", pax: 2, freeChildren: 0, addOnIds: [], pickupId: "gone", pickupMode: "pickup" });
+    expect(q.totalIdr).toBe(150_000);
+  });
 });
 
 describe("the activity trips sold on their own", () => {
-  const swim = packageById("private-swim")!;
-  const snorkel = packageById("private-snorkeling")!;
+  const swim = pkg("private-swim");
+  const snorkel = pkg("private-snorkeling");
 
   it("follows the printed private boat sheet", () => {
     expect(resolveTier(1, swim.tiers)?.pricePerPersonIdr).toBe(125_000);
@@ -185,23 +196,21 @@ describe("the activity trips sold on their own", () => {
 
 describe("addOnsForPackage", () => {
   // Every package the site sells must be nameable, or the card renders the
-  // word "undefined" where its title goes. The cast at the call site hides
-  // this from the compiler, so it is checked here instead.
-  it("keeps a name and a blurb for all five packages", async () => {
-    const { id } = await import("@/content/dictionaries/id");
-    const { en } = await import("@/content/dictionaries/en");
-    expect(packages).toHaveLength(5);
-    for (const dict of [id, en]) {
-      for (const pkg of packages) {
-        expect(dict.packageNames[pkg.id as keyof typeof dict.packageNames]).toBeTruthy();
-        expect(dict.packageBlurbs[pkg.id as keyof typeof dict.packageBlurbs]).toBeTruthy();
+  // word "undefined" where its title goes. Both languages are checked because
+  // the operator now writes them by hand.
+  it("keeps a name and a blurb in both languages for all five packages", () => {
+    expect(seedCatalog.packages).toHaveLength(5);
+    for (const p of seedCatalog.packages) {
+      for (const text of [p.name, p.blurb]) {
+        expect(text.id.trim()).not.toBe("");
+        expect(text.en.trim()).not.toBe("");
       }
     }
   });
 
   it("does not sell a trip the activity it already includes", () => {
     const ids = (pkgId: string) =>
-      addOnsForPackage(packageById(pkgId)!).map((a) => a.id);
+      addOnsForPackage(seedCatalog, pkg(pkgId)).map((a) => a.id);
 
     // The all-activities trip and snorkeling trip already snorkel.
     expect(ids("private-all")).not.toContain("snorkeling");
@@ -213,8 +222,8 @@ describe("addOnsForPackage", () => {
   });
 
   it("still leaves the boat-wide extras on offer", () => {
-    expect(addOnsForPackage(packageById("private-all")!).map((a) => a.id)).toEqual([
-      "underwaterCamera",
+    expect(addOnsForPackage(seedCatalog, pkg("private-all")).map((a) => a.id)).toEqual([
+      "underwater-camera",
       "breakfast",
     ]);
   });

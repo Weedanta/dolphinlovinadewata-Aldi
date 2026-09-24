@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { cn } from "@/lib/cn";
+import { Glyph } from "./Glyph";
 
-type Ratio = "cinema" | "portrait" | "square" | "band";
+type Ratio = "cinema" | "portrait" | "landscape" | "square" | "band";
 
 const ratios: Record<Ratio, string> = {
   cinema: "aspect-4/5 sm:aspect-16/10 lg:aspect-16/9",
   portrait: "aspect-4/5",
+  landscape: "aspect-4/3",
   square: "aspect-4/5 sm:aspect-square",
   band: "aspect-3/2 sm:aspect-16/7 lg:aspect-[21/7]",
 };
@@ -30,6 +32,7 @@ export function PhotoFrame({
   priority = false,
   scrim = true,
   overlay,
+  caption,
   overlayWidth = "lg:w-[23rem]",
   sizes = "(min-width: 1280px) 1216px, 100vw",
   className,
@@ -46,6 +49,8 @@ export function PhotoFrame({
   priority?: boolean;
   scrim?: boolean;
   overlay?: React.ReactNode;
+  /** A place name pinned to the lower left corner of the picture. */
+  caption?: string;
   overlayWidth?: string;
   sizes?: string;
   className?: string;
@@ -69,6 +74,12 @@ export function PhotoFrame({
         />
         {scrim ? (
           <span aria-hidden className="absolute inset-0 bg-scrim-frame" />
+        ) : null}
+        {caption ? (
+          <figcaption className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-abyss/75 px-3.5 py-2 text-[12.5px] font-semibold text-foam shadow-float sm:bottom-5 sm:left-5">
+            <Glyph name="MapPin" size={14} />
+            {caption}
+          </figcaption>
         ) : null}
       </div>
 

@@ -8,11 +8,11 @@ import { Glyph } from "@/components/atoms/Glyph";
 import { Price } from "@/components/atoms/Price";
 import { heroHighlights } from "@/content/facilities";
 import { heroSlides, type HeroDestination } from "@/content/gallery";
-import { packages } from "@/content/packages";
+import { useCatalog } from "@/components/providers/CatalogProvider";
 import type { Locale } from "@/content/types";
 import { photoAlt } from "@/lib/altText";
+import { cheapestRateIdr } from "@/lib/catalog/select";
 import { defaultCurrency, type Dictionary } from "@/lib/i18n";
-import { lowestRate } from "@/lib/pricing";
 import { href } from "@/lib/routes";
 import { cn } from "@/lib/cn";
 
@@ -117,7 +117,7 @@ export function HeroCarousel({
 
   const slide = slides[index];
   const chapter = heroSlides[index];
-  const cheapest = Math.min(...packages.map((pkg) => lowestRate(pkg.tiers)));
+  const cheapest = cheapestRateIdr(useCatalog());
 
   /*
     Where a chapter's button goes. The itinerary is a section of this same page

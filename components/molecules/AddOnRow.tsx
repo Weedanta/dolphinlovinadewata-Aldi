@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { Glyph } from "@/components/atoms/Glyph";
 import type { AddOn, Currency } from "@/content/types";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
-import { addOnPriceLabel } from "@/lib/addonDisplay";
+import { addOnPriceLabel, addOnPriceParts } from "@/lib/addonDisplay";
+import { pickText } from "@/lib/catalog/text";
 import type { Dictionary } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
@@ -28,9 +30,9 @@ export function AddOnRow({
   selected,
   onToggle,
 }: AddOnRowProps) {
-  const { usdRate } = usePreferences();
-  const name = dict.addOns.names[addOn.id as keyof typeof dict.addOns.names];
-  const blurb = dict.addOns.blurbs[addOn.id as keyof typeof dict.addOns.blurbs];
+  const { locale, usdRate } = usePreferences();
+  const name = pickText(addOn.name, locale);
+  const blurb = pickText(addOn.blurb, locale);
   const price = addOnPriceLabel(addOn, dict, currency, usdRate);
 
   const body = (on: boolean) => (
@@ -73,15 +75,34 @@ export function AddOnRow({
   }
 
   const on = Boolean(selected);
+  const parts = addOnPriceParts(addOn, dict, currency, usdRate);
+  const soft = on ? "text-foam/75" : "text-ink-soft";
+
+  /*
+    On the booking page the figure is the thing being decided, so it gets a
+    column of its own, large, with its unit under it. On a phone the column
+    folds under the copy rather than squeezing it.
+  */
+  const priceBlock = (
+    <span className="flex flex-col sm:items-end">
+      {parts.from ? (
+        <span className={cn("text-[12px] leading-tight", soft)}>{dict.packages.from}</span>
+      ) : null}
+      <span className="font-display text-[1.05rem] font-bold leading-tight tabular-nums">
+        {parts.amount}
+      </span>
+      <span className={cn("text-[12px]", soft)}>{parts.unit}</span>
+    </span>
+  );
 
   return (
     <li>
       <label
         className={cn(
-          "flex cursor-pointer items-start gap-4 rounded-[var(--radius-soft)] p-5",
+          "flex cursor-pointer items-center gap-3 rounded-[var(--radius-soft)] p-3 sm:gap-4 sm:p-3.5",
           "transition-[background-color,color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
           on
-            ? "bg-abyss text-foam"
+            ? "bg-abyss text-foam shadow-lift"
             : "bg-foam-warm text-ink hover:-translate-y-0.5 hover:bg-line",
         )}
       >
@@ -94,13 +115,43 @@ export function AddOnRow({
         <span
           aria-hidden
           className={cn(
-            "mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg",
-            on ? "bg-shallow text-abyss" : "bg-white text-transparent",
+            "flex size-6 shrink-0 items-center justify-center rounded-md border-2",
+            on ? "border-shallow bg-shallow text-abyss" : "border-line bg-white text-transparent",
           )}
         >
-          <Glyph name="Check" size={16} />
+          <Glyph name="Check" size={15} />
         </span>
-        {body(on)}
+
+        {/* The photo from the admin panel, or the add-on icon when there is none. */}
+        <span className="relative aspect-4/3 w-20 shrink-0 overflow-hidden rounded-xl bg-white sm:w-28">
+          {addOn.photoUrl ? (
+            <Image src={addOn.photoUrl} alt="" fill sizes="112px" className="object-cover" />
+          ) : (
+            <span aria-hidden className="absolute inset-0 flex items-center justify-center text-tide">
+              <Glyph name={addOn.icon} size={26} />
+            </span>
+          )}
+        </span>
+
+        <span className="flex min-w-0 flex-1 flex-col gap-1">
+          <span className="font-display text-[1.02rem] font-bold leading-snug">{name}</span>
+          <span className={cn("text-[13.5px] leading-relaxed", soft)}>{blurb}</span>
+          {addOn.estimated ? (
+            <span className={cn("text-xs", on ? "text-foam/55" : "text-ink-soft")}>
+              {dict.addOns.estimated}
+            </span>
+          ) : null}
+          <span className="mt-1 sm:hidden">{priceBlock}</span>
+        </span>
+
+        <span
+          className={cn(
+            "hidden w-32 shrink-0 self-stretch items-center justify-end border-l pl-4 sm:flex",
+            on ? "border-line-dark" : "border-line",
+          )}
+        >
+          {priceBlock}
+        </span>
       </label>
     </li>
   );

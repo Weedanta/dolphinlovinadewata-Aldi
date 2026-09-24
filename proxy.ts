@@ -1,13 +1,24 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { locales, matchLocale } from "@/lib/i18n";
+import { updateSession } from "@/lib/supabase/session";
 
 /**
- * Middleware was renamed to Proxy in Next.js 16. This one only does one job:
- * send a visitor who lands on a path with no locale to the right prefix, so
- * every page below has a guaranteed locale segment to read.
+ * Middleware was renamed to Proxy in Next.js 16. It does two jobs.
+ *
+ * The first: send a visitor who lands on a path with no locale to the right
+ * prefix, so every page below has a guaranteed locale segment to read.
+ *
+ * The second: /admin has no locale, so it is handed to updateSession before
+ * the locale logic can prefix it. That keeps the admin's login session fresh
+ * and sends a visitor with no session to the login page. It is a convenience;
+ * the panel layout and Row Level Security are what actually keep people out.
  */
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    return updateSession(request);
+  }
 
   const hasLocale = locales.some(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),

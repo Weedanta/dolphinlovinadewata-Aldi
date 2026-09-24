@@ -5,10 +5,12 @@ import { Price } from "@/components/atoms/Price";
 import { Stack } from "@/components/atoms/Stack";
 import { Surface } from "@/components/atoms/Surface";
 import { IncludeItem } from "@/components/molecules/IncludeItem";
+import { PackagePhoto } from "@/components/molecules/PackagePhoto";
 import { PriceTierRow } from "@/components/molecules/PriceTierRow";
 import { TimeCardRow } from "@/components/organisms/TimeCardRow";
 import { DEPARTURE_MINUTES } from "@/content/itinerary";
 import type { Currency, Locale, TourPackage } from "@/content/types";
+import { pickText } from "@/lib/catalog/text";
 import { formatDuration } from "@/lib/currency";
 import type { Dictionary } from "@/lib/i18n";
 import { isFlatRate, lowestRate } from "@/lib/pricing";
@@ -32,8 +34,8 @@ export function PackageCard({
   locale: Locale;
   currency: Currency;
 }) {
-  const name = dict.packageNames[pkg.id as keyof typeof dict.packageNames];
-  const blurb = dict.packageBlurbs[pkg.id as keyof typeof dict.packageBlurbs];
+  const name = pickText(pkg.name, locale);
+  const blurb = pickText(pkg.blurb, locale);
   // The open trip charges one rate, so it prints a price rather than a floor
   // with a band table under it. A table holding a single row reads as a table
   // that lost its other rows, and sends the reader looking for the catch.
@@ -49,6 +51,20 @@ export function PackageCard({
       className="h-full"
     >
       <Stack gap="lg" className="h-full">
+        {/*
+          The photo heads the card. Two packages can share a name (the same
+          sunrise trip is sold on both boats), so the alt names the boat too.
+        */}
+        {pkg.photoUrl ? (
+          <PackagePhoto
+            src={pkg.photoUrl}
+            alt={`${name}, ${
+              pkg.boat === "sharing" ? dict.packages.sharingTab : dict.packages.privateTab
+            }`}
+            ratio="card"
+          />
+        ) : null}
+
         <Stack gap="sm">
           <h3 className="font-display text-[1.7rem] font-bold leading-[1.08] text-balance">
             {name}
@@ -123,9 +139,9 @@ export function PackageCard({
 
         <Stack gap="xs">
           <Stack gap="xs" as="ul">
-            {pkg.includes.map((key) => (
-              <IncludeItem key={key} variant="include">
-                {dict.includes[key as keyof typeof dict.includes]}
+            {pkg.includes.map((item, index) => (
+              <IncludeItem key={`${index}-${item.id}`} variant="include">
+                {pickText(item, locale)}
               </IncludeItem>
             ))}
           </Stack>
@@ -134,9 +150,9 @@ export function PackageCard({
         {pkg.excludes && pkg.excludes.length > 0 ? (
           <Stack gap="xs">
             <Stack gap="xs" as="ul">
-              {pkg.excludes.map((key) => (
-                <IncludeItem key={key} variant="exclude">
-                  {dict.includes[key as keyof typeof dict.includes]}
+              {pkg.excludes.map((item, index) => (
+                <IncludeItem key={`${index}-${item.id}`} variant="exclude">
+                  {pickText(item, locale)}
                 </IncludeItem>
               ))}
             </Stack>

@@ -1,12 +1,11 @@
 import type { Metadata, MetadataRoute } from "next";
 import { featuredPhotos, heroSlides, photos, sharePhotos, storyPhoto } from "@/content/gallery";
-import { packages } from "@/content/packages";
 import { site } from "@/content/site";
-import type { Locale } from "@/content/types";
+import type { Catalog, Locale } from "@/content/types";
 import { photoAlt } from "@/lib/altText";
 import { formatMoney } from "@/lib/currency";
 import { getDictionary, locales } from "@/lib/i18n";
-import { lowestRate } from "@/lib/pricing";
+import { cheapestRateIdr } from "@/lib/catalog/select";
 import { href, routes, type RouteKey } from "@/lib/routes";
 
 /**
@@ -19,20 +18,19 @@ import { href, routes, type RouteKey } from "@/lib/routes";
  * fields does not fall back to nothing, it falls back to its parent's, which is
  * the trap. So the helper always writes the whole set.
  *
- * The rupiah figure is read from content/packages.ts rather than written into
- * the dictionary, so a price change on the printed sheet cannot leave a stale
- * number sitting in a search result for months.
+ * The rupiah figure is read from the catalog rather than written into the
+ * dictionary, so a price the operator changes in the admin panel cannot leave
+ * a stale number sitting in a search result for months.
  */
-function cheapestLabel(): string {
-  const idr = Math.min(...packages.map((pkg) => lowestRate(pkg.tiers)));
+function cheapestLabel(catalog: Catalog): string {
   // Rupiah in both languages: rupiah is what is actually charged, and a dollar
   // figure here would be built from a rate this function has no way to await.
-  return formatMoney(idr, "IDR");
+  return formatMoney(cheapestRateIdr(catalog), "IDR");
 }
 
 /** Fills the {from} placeholder the search and share copy carries. */
-export function fillPrice(text: string): string {
-  return text.replace("{from}", cheapestLabel());
+export function fillPrice(text: string, catalog: Catalog): string {
+  return text.replace("{from}", cheapestLabel(catalog));
 }
 
 /** The title as a result and a share show it, brand included. */
@@ -40,8 +38,8 @@ export function pageTitle(locale: Locale, key: RouteKey): string {
   return `${getDictionary(locale).meta[key].title} | ${site.name}`;
 }
 
-export function pageDescription(locale: Locale, key: RouteKey): string {
-  return fillPrice(getDictionary(locale).meta[key].description);
+export function pageDescription(locale: Locale, key: RouteKey, catalog: Catalog): string {
+  return fillPrice(getDictionary(locale).meta[key].description, catalog);
 }
 
 /** The absolute URL, for the sitemap and the structured data, which have no metadataBase. */
@@ -91,9 +89,9 @@ function shareImage(locale: Locale, key: RouteKey) {
   };
 }
 
-export function pageMetadata(locale: Locale, key: RouteKey): Metadata {
+export function pageMetadata(locale: Locale, key: RouteKey, catalog: Catalog): Metadata {
   const title = pageTitle(locale, key);
-  const description = pageDescription(locale, key);
+  const description = pageDescription(locale, key, catalog);
   const path = href(locale, key);
   const image = shareImage(locale, key);
 

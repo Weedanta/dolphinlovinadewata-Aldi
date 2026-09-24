@@ -11,10 +11,11 @@ import { Stack } from "@/components/atoms/Stack";
 import { StructuredData } from "@/components/atoms/StructuredData";
 import { Surface } from "@/components/atoms/Surface";
 import { BookingBuilder } from "@/components/organisms/BookingBuilder";
-import { PageIntro } from "@/components/sections/PageIntro";
+import { PhotoIntro } from "@/components/sections/PhotoIntro";
 import { PolicyStrip } from "@/components/sections/PolicyStrip";
-import { packageById } from "@/content/packages";
 import { site } from "@/content/site";
+import { getCatalog } from "@/lib/catalog";
+import { packageById } from "@/lib/catalog/select";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { pageStructuredData } from "@/lib/structuredData";
@@ -24,7 +25,7 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/booking">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return pageMetadata(locale, "booking");
+  return pageMetadata(locale, "booking", await getCatalog());
 }
 
 export default async function BookingPage({
@@ -40,14 +41,15 @@ export default async function BookingPage({
     against the price list rather than trusted: an unknown id leaves the builder
     on its own default instead of pricing a trip that does not exist.
   */
+  const catalog = await getCatalog();
   const requested = (await searchParams).package;
   const initialPackageId =
-    typeof requested === "string" && packageById(requested) ? requested : undefined;
+    typeof requested === "string" && packageById(catalog, requested) ? requested : undefined;
 
   return (
     <>
-      <StructuredData data={pageStructuredData(locale, "booking")} />
-      <PageIntro title={dict.booking.title} lede={dict.booking.lede} />
+      <StructuredData data={pageStructuredData(locale, "booking", catalog)} />
+      <PhotoIntro page="booking" title={dict.booking.title} lede={dict.booking.lede} />
 
       {/*
         One narrow column, centred. The flow used to run beside a sticky

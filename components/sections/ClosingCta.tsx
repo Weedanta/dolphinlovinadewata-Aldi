@@ -4,17 +4,19 @@ import { Cluster } from "@/components/atoms/Cluster";
 import { Container } from "@/components/atoms/Container";
 import { Reveal } from "@/components/atoms/Reveal";
 import { Section } from "@/components/atoms/Section";
+import { PhotoPanel } from "@/components/atoms/PhotoPanel";
 import { Stack } from "@/components/atoms/Stack";
-import { Surface } from "@/components/atoms/Surface";
+import { closingPhoto } from "@/content/gallery";
 import type { Locale } from "@/content/types";
 import type { Dictionary } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import { whatsAppLink } from "@/lib/whatsapp";
 
 /**
- * The last thing on every page. It is drawn as a deep water plate seated on
+ * The last thing on every page. It is drawn as a photographic plate seated on
  * the light ground rather than a full width band, so the page ends on an
- * object the eye can land on instead of running off the bottom edge.
+ * object the eye can land on instead of running off the bottom edge. The
+ * picture is the bow of a boat at dawn, darkened on the left under the copy.
  */
 export function ClosingCta({
   locale,
@@ -27,18 +29,13 @@ export function ClosingCta({
     <Section tone="foam" size="tight">
       <Container width="wide">
         <Reveal>
-          <Surface bezel tone="dark" padding="lg" className="shadow-lift">
-            <Cluster
-              justify="between"
-              align="center"
-              gap="lg"
-              className="lg:flex-nowrap"
-            >
-              <Stack gap="sm" className="max-w-lg">
+          <PhotoPanel src={closingPhoto}>
+            <Stack gap="lg" className="max-w-xl">
+              <Stack gap="sm">
                 <h2 className="font-display text-[clamp(1.9rem,3.4vw,2.75rem)] leading-[1.02] text-balance">
                   {dict.closingCta.title}
                 </h2>
-                <p className="text-[15px] leading-relaxed text-foam/70">
+                <p className="text-[15px] leading-relaxed text-foam/85">
                   {dict.closingCta.lede}
                 </p>
               </Stack>
@@ -61,8 +58,8 @@ export function ClosingCta({
                   {dict.footer.whatsapp}
                 </ActionLink>
               </Cluster>
-            </Cluster>
-          </Surface>
+            </Stack>
+          </PhotoPanel>
         </Reveal>
       </Container>
     </Section>

@@ -1,3 +1,5 @@
+import type { GlyphName } from "@/components/atoms/Glyph";
+
 export type Locale = "id" | "en";
 export type Currency = "IDR" | "USD";
 export type BoatType = "sharing" | "private";
@@ -12,21 +14,59 @@ export type PriceTier = {
   pricePerPersonIdr: number;
 };
 
+/** The four things a trip can do. Add-on rules key off these, so the set is closed. */
+export const ACTIVITIES = ["sunrise", "dolphins", "swim", "snorkeling"] as const;
+export type Activity = (typeof ACTIVITIES)[number];
+
+/** Text an operator writes once per language. */
+export type LocalizedText = { id: string; en: string };
+
 export type TourPackage = {
   id: string;
   boat: BoatType;
   /** Minutes on the water, used by the duration bar on the package card. */
   durationMinutes: number;
+  name: LocalizedText;
+  blurb: LocalizedText;
+  /** Two or three short points the package card lists under its blurb. */
+  highlights: LocalizedText[];
   tiers: PriceTier[];
-  /** Keys into the include list, resolved per locale by the dictionary. */
-  includes: string[];
-  /** Keys into the exclude list, resolved per locale by the dictionary. */
-  excludes?: string[];
-  activities: string[];
+  includes: LocalizedText[];
+  excludes: LocalizedText[];
+  activities: Activity[];
+  /** Public URL of the card photo, or null when the package has none. */
+  photoUrl: string | null;
+  sortOrder: number;
+  isActive: boolean;
 };
+
+/** The icons an operator can give an add-on that has no photo. */
+export const ADD_ON_ICONS = [
+  "Star",
+  "Camera",
+  "UtensilsCrossed",
+  "Coffee",
+  "Croissant",
+  "Fish",
+  "Waves",
+  "Glasses",
+  "LifeBuoy",
+  "Sailboat",
+  "Sunrise",
+  "TreePalm",
+  "Car",
+] as const;
+export type AddOnIcon = (typeof ADD_ON_ICONS)[number];
 
 export type AddOn = {
   id: string;
+  name: LocalizedText;
+  blurb: LocalizedText;
+  /** Public URL of the card photo, or null when the add-on shows its icon. */
+  photoUrl: string | null;
+  icon: AddOnIcon;
+  sortOrder: number;
+  isActive: boolean;
   /** per-person tiers, or a single flat charge for the whole booking */
   pricing:
     | { kind: "tiered"; tiers: PriceTier[] }
@@ -41,11 +81,17 @@ export type AddOn = {
    * activity, the add-on is not offered, because the guest would be paying a
    * second time for something their trip already takes them to.
    */
-  coversActivity?: string;
+  coversActivity?: Activity;
 };
 
 export type PickupArea = {
   id: string;
+  /** A proper noun, so one spelling serves both languages. */
+  name: string;
+  /** Public URL of a photo of the area, or null when it has none. */
+  photoUrl: string | null;
+  sortOrder: number;
+  isActive: boolean;
   /** Minutes before the 05:45 meeting time that the driver collects you. */
   leadMinutes: number;
   /** Extra transport charge for the whole booking, not per person. */
@@ -53,8 +99,18 @@ export type PickupArea = {
   estimated: boolean;
 };
 
+/** Everything an operator edits from the admin panel, as the site reads it. */
+export type Catalog = {
+  packages: TourPackage[];
+  addOns: AddOn[];
+  pickups: PickupArea[];
+};
+
 export type ItineraryBeat = {
   id: string;
   /** Minutes after midnight, so the ribbon can plot it without parsing. */
   atMinutes: number;
+  icon: GlyphName;
+  /** A photograph of this moment, when the client has one. */
+  photo?: string;
 };

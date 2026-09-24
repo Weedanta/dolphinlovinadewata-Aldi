@@ -11,6 +11,7 @@ import { PickupBand } from "@/components/sections/PickupBand";
 import { PolicyStrip } from "@/components/sections/PolicyStrip";
 import { ReviewsStrip } from "@/components/sections/ReviewsStrip";
 import { TrustStrip } from "@/components/sections/TrustStrip";
+import { getCatalog } from "@/lib/catalog";
 import { defaultCurrency, getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { pageStructuredData } from "@/lib/structuredData";
@@ -24,7 +25,7 @@ import { pageStructuredData } from "@/lib/structuredData";
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return pageMetadata(locale, "home");
+  return pageMetadata(locale, "home", await getCatalog());
 }
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
@@ -33,10 +34,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   const dict = getDictionary(locale);
   const currency = defaultCurrency(locale);
+  const catalog = await getCatalog();
 
   return (
     <>
-      <StructuredData data={pageStructuredData(locale, "home")} />
+      <StructuredData data={pageStructuredData(locale, "home", catalog)} />
       <HomeHero locale={locale} dict={dict} />
       <PickupBand dict={dict} />
       <TrustStrip dict={dict} />

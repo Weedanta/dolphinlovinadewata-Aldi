@@ -24,6 +24,13 @@
   --color-tide-deep: #0850a3;
   --color-shallow: #12b5c9;
   --color-shallow-soft: #9ed7de;
+  /*
+    Current thinned almost to paper. The ground for a note or a running figure
+    that belongs to the flow but is not a control: tinted with the action
+    colour so it reads as part of the booking, never filled enough to be
+    mistaken for a button.
+  */
+  --color-mist: #e3edf8;
 
   /* Paper and ink */
   --color-foam: #f5f2ea;
@@ -181,6 +188,22 @@
       linear-gradient(0deg, rgba(4, 24, 46, 0.85) 0%, rgba(4, 24, 46, 0) 46%);
   }
 
+  /*
+    The inner page scrim. Heavier than the home hero's: a flat deep water
+    wash over the whole picture so the photograph reads as a tinted ground,
+    then a directional pass that darkens the left where the title sits.
+  */
+  .bg-scrim-intro {
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(4, 24, 46, 0.78) 0%,
+        rgba(4, 24, 46, 0.55) 45%,
+        rgba(4, 24, 46, 0.2) 100%
+      ),
+      linear-gradient(rgba(4, 24, 46, 0.45), rgba(4, 24, 46, 0.45));
+  }
+
   /* A flat scrim for a picture used as a band rather than as a stage. */
   .bg-scrim-flat {
     background-image: linear-gradient(
@@ -212,6 +235,23 @@
         rgba(4, 24, 46, 0.36) 64%,
         rgba(4, 24, 46, 0.82) 100%
       );
+  }
+
+  /*
+    The closing call to action. The copy sits on the left over a photograph, so
+    a flat pass darkens the whole picture first and a directional one takes the
+    left, where the headline and buttons are, most of the way to midnight.
+  */
+  .bg-scrim-cta {
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(4, 24, 46, 0.9) 0%,
+        rgba(4, 24, 46, 0.72) 40%,
+        rgba(4, 24, 46, 0.3) 75%,
+        rgba(4, 24, 46, 0.15) 100%
+      ),
+      linear-gradient(rgba(4, 24, 46, 0.35), rgba(4, 24, 46, 0.35));
   }
 
   /* A wash over the foot of a framed photograph, so it settles into the page. */

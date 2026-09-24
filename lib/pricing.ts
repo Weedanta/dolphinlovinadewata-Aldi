@@ -1,7 +1,5 @@
-import { addOnById } from "@/content/addons";
-import { packageById } from "@/content/packages";
-import { pickupById } from "@/content/pickups";
-import type { PriceTier } from "@/content/types";
+import type { Catalog, PriceTier } from "@/content/types";
+import { addOnById, packageById, pickupById } from "./catalog/select";
 
 export type Selection = {
   /** Tour date in ISO format YYYY-MM-DD. */
@@ -69,11 +67,11 @@ export function chargeablePax(selection: Selection): number {
   return Math.max(0, selection.pax - selection.freeChildren);
 }
 
-export function quote(selection: Selection): Quote {
+export function quote(selection: Selection, catalog: Catalog): Quote {
   const lines: QuoteLine[] = [];
   const pax = chargeablePax(selection);
 
-  const pkg = packageById(selection.packageId);
+  const pkg = packageById(catalog, selection.packageId);
   if (pkg && pax > 0) {
     const tier = resolveTier(pax, pkg.tiers);
     if (tier) {
@@ -88,7 +86,7 @@ export function quote(selection: Selection): Quote {
   }
 
   for (const addOnId of selection.addOnIds) {
-    const addOn = addOnById(addOnId);
+    const addOn = addOnById(catalog, addOnId);
     if (!addOn) continue;
 
     if (addOn.pricing.kind === "flat") {
@@ -124,7 +122,7 @@ export function quote(selection: Selection): Quote {
   // themselves is never billed for a transfer by a pickup id left behind.
   const pickup =
     selection.pickupMode === "pickup" && selection.pickupId
-      ? pickupById(selection.pickupId)
+      ? pickupById(catalog, selection.pickupId)
       : null;
   if (pickup && pickup.surchargeIdr > 0) {
     lines.push({

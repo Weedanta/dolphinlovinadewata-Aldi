@@ -141,7 +141,7 @@ export function GalleryBrowser({ dict }: { dict: Dictionary }) {
             >
               <PhotoPrint
                 photo={photo}
-                caption={
+                alt={
                   dict.gallery.alt[
                     photo.altKey as keyof typeof dict.gallery.alt
                   ]
@@ -241,7 +241,7 @@ export function GalleryBrowser({ dict }: { dict: Dictionary }) {
                 // `items-center` matters: a flex column stretches its children,
                 // which would blow the photograph out to the width of the mount
                 // and letterbox it inside its own print.
-                "relative flex max-w-full flex-col items-center rounded-[var(--radius-soft)] bg-white p-2.5 pb-3 shadow-raise sm:p-3.5 sm:pb-4",
+                "relative flex max-w-full flex-col items-center rounded-[var(--radius-soft)] bg-white p-2.5 shadow-raise sm:p-3.5",
                 "transition-[opacity,transform] duration-500 ease-[var(--ease-spring)]",
                 enlargedReady
                   ? "opacity-100"
@@ -262,23 +262,12 @@ export function GalleryBrowser({ dict }: { dict: Dictionary }) {
                 /*
                   Held off the viewport rather than off the mount. The chrome
                   above and below it is a fixed height, so the room left for a
-                  print is arithmetic, and doing it this way keeps the caption
-                  on screen on a short phone rather than pushing it past the
-                  bottom of the window.
+                  print is arithmetic, and doing it this way keeps the whole
+                  print on screen on a short phone rather than pushing it past
+                  the bottom of the window.
                 */
                 className="max-h-[calc(100svh-13.5rem)] w-auto max-w-full rounded-[calc(var(--radius-soft)-0.625rem)] object-contain sm:max-h-[calc(100svh-14rem)]"
               />
-              {/*
-                Zero wide with a full-width floor. A caption long enough to run
-                past a portrait print would otherwise widen the mount and leave
-                the photograph floating in a field of white, so it is given no
-                say in how wide the print is and told to fill whatever it gets.
-                Two lines is the ceiling, which is what the height above is
-                reserved for.
-              */}
-              <figcaption className="line-clamp-2 w-0 min-w-full pt-2.5 text-left font-mono text-[10px] uppercase leading-[1.5] tracking-[0.18em] text-ink-soft sm:pt-3">
-                {activeCaption}
-              </figcaption>
             </figure>
           </div>
 

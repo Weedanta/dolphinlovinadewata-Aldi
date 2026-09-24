@@ -10,13 +10,16 @@ import { site } from "@/content/site";
  * it: a blocked stylesheet reads as a broken, unstyled page, and a blocked
  * /_next/image keeps every photograph out of Google Images. Only the API
  * surface, which serves no page, stays closed.
+ *
+ * The admin panel is closed too. It is not a page anyone searches for, it sits
+ * behind a login, and its own layout also says noindex, so the two agree.
  */
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/"],
+      disallow: ["/api/", "/admin"],
     },
     sitemap: `${site.url}/sitemap.xml`,
     host: site.url,

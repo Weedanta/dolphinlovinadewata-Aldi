@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { CatalogProvider } from "@/components/providers/CatalogProvider";
 import { PreferencesProvider } from "@/components/providers/PreferencesProvider";
 import { QuoteProvider } from "@/components/providers/QuoteProvider";
 import { site } from "@/content/site";
 import { SkipLink } from "@/components/atoms/SkipLink";
+import { getCatalog } from "@/lib/catalog";
+import { defaultPackageId } from "@/lib/catalog/select";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import { getUsdRate } from "@/lib/rates";
 import { pageDescription } from "@/lib/seo";
@@ -30,6 +33,7 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+
 export async function generateMetadata({
   params,
 }: LayoutProps<"/[locale]">): Promise<Metadata> {
@@ -50,7 +54,7 @@ export async function generateMetadata({
       uses: the raw dictionary string still carries its {from} placeholder, and
       that placeholder was being shipped to the 404 page verbatim.
     */
-    description: pageDescription(known, "home"),
+    description: pageDescription(known, "home", await getCatalog()),
     applicationName: site.name,
     /*
       Deliberately no canonical and no og:url here.
@@ -113,7 +117,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   if (!isLocale(locale)) notFound();
 
   const dict = getDictionary(locale);
-  const usdRate = await getUsdRate();
+  const [usdRate, catalog] = await Promise.all([getUsdRate(), getCatalog()]);
 
   return (
     <html
@@ -135,7 +139,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <span className="grain" aria-hidden />
         <SkipLink label={dict.common.skipToContent} />
         <PreferencesProvider locale={locale} usdRate={usdRate}>
-          <QuoteProvider>{children}</QuoteProvider>
+          <CatalogProvider catalog={catalog}>
+            <QuoteProvider defaultPackageId={defaultPackageId(catalog)}>
+              {children}
+            </QuoteProvider>
+          </CatalogProvider>
         </PreferencesProvider>
       </body>
     </html>
