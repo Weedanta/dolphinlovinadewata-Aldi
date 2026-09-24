@@ -12,10 +12,10 @@ import { cn } from "@/lib/cn";
  * way prints are: a handful of them dropped on a table, each one on its own
  * board, each sitting at its own small angle.
  *
- * So the mount is solid paper white with the image window inset inside it and
- * the caption written in the wider bottom margin, the way a date is written
- * under a print. The two radii stay concentric: `--radius-soft` outside, the
- * same value less the padding inside.
+ * So the mount is solid paper white with the image window inset inside it,
+ * and nothing written under it: the photographs speak for themselves, and the
+ * description lives only in `alt`. The two radii stay concentric:
+ * `--radius-soft` outside, the same value less the padding inside.
  *
  * `index` picks the resting angle off a short cycle, so a row never repeats
  * the same tilt twice running. The tilt is dropped below `sm`, where rotated
@@ -27,14 +27,14 @@ const tilts = ["-1.9deg", "1.5deg", "-1.1deg", "2.1deg", "-0.6deg", "1.2deg"];
 
 export function PhotoPrint({
   photo,
-  caption,
+  alt,
   index = 0,
   sizes = "(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 92vw",
   priority = false,
   className,
 }: {
   photo: Photo;
-  caption: string;
+  alt: string;
   index?: number;
   sizes?: string;
   priority?: boolean;
@@ -44,7 +44,7 @@ export function PhotoPrint({
     <figure
       style={{ "--tilt": tilts[index % tilts.length] } as CSSProperties}
       className={cn(
-        "flex flex-col gap-3 rounded-[var(--radius-soft)] bg-white p-2.5 pb-3.5 shadow-float",
+        "rounded-[var(--radius-soft)] bg-white p-2.5 shadow-float",
         "transition-[transform,box-shadow] duration-500 ease-[var(--ease-spring)]",
         "sm:rotate-[var(--tilt)]",
         "group-hover:-translate-y-1.5 group-hover:rotate-0 group-hover:shadow-raise",
@@ -55,7 +55,7 @@ export function PhotoPrint({
       <span className="block overflow-hidden rounded-[calc(var(--radius-soft)-0.625rem)] bg-foam-warm">
         <Image
           src={photo.src}
-          alt={caption}
+          alt={alt}
           width={photo.width}
           height={photo.height}
           sizes={sizes}
@@ -64,9 +64,6 @@ export function PhotoPrint({
           className="h-auto w-full"
         />
       </span>
-      <figcaption className="px-1 text-left font-mono text-[10px] uppercase leading-[1.5] tracking-[0.18em] text-ink-soft">
-        {caption}
-      </figcaption>
     </figure>
   );
 }
