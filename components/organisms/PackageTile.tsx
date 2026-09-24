@@ -41,7 +41,7 @@ export function PackageTile({
   const points = (pkg.highlights.length > 0 ? pkg.highlights : pkg.includes.slice(0, 2)).map(
     (item) => pickText(item, locale),
   );
-  points.push(`${dict.packages.duration}: ${formatDuration(pkg.durationMinutes, locale)}`);
+  points.push(`${dict.packages.duration}: ${formatDuration(pkg.durationMinutes, locale, pkg.durationMaxMinutes)}`);
 
   return (
     <>
