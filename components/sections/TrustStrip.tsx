@@ -1,21 +1,22 @@
+import type { GlyphName } from "@/components/atoms/Glyph";
 import { Container } from "@/components/atoms/Container";
-import { CountUp } from "@/components/atoms/CountUp";
 import { Grid } from "@/components/atoms/Grid";
 import { Reveal } from "@/components/atoms/Reveal";
 import { Section } from "@/components/atoms/Section";
-import { Stack } from "@/components/atoms/Stack";
-import { Surface } from "@/components/atoms/Surface";
+import { FactCard } from "@/components/molecules/FactCard";
 import type { Dictionary } from "@/lib/i18n";
+
+/*
+  One icon per fact, in the dictionary's order: the meeting time, the boat's
+  capacity, children free. The icons are not language, so they live here
+  rather than being written twice into both dictionaries.
+*/
+const icons: readonly GlyphName[] = ["Clock", "Users", "Family"];
 
 /**
  * Three fixed facts rather than three claims. Every figure here is something
  * the operator commits to, not a marketing number, so each one gets its own
- * plate and enough air around it to be read as a statement.
- *
- * The label leads and the figure answers it, so a card can be read straight
- * down without holding a bare number in mind first. The numbers still count
- * up as they arrive, which is the one place on the site where drawing the eye
- * to a figure is the point.
+ * card, its own icon and one line under the figure saying what it rests on.
  */
 export function TrustStrip({ dict }: { dict: Dictionary }) {
   return (
@@ -24,17 +25,12 @@ export function TrustStrip({ dict }: { dict: Dictionary }) {
         <Grid cols={3} gap="md" as="ul">
           {dict.trust.items.map((item, index) => (
             <Reveal key={item.label} as="li" order={index}>
-              <Surface tone="paper" padding="lg" className="h-full">
-                <Stack gap="sm">
-                  <span className="text-[15.5px] font-semibold leading-snug text-ink">
-                    {item.label}
-                  </span>
-                  <CountUp
-                    value={item.value}
-                    className="font-display text-[clamp(2.5rem,4.4vw,3.5rem)] leading-none tabular-nums"
-                  />
-                </Stack>
-              </Surface>
+              <FactCard
+                icon={icons[index] ?? "Check"}
+                label={item.label}
+                value={item.value}
+                note={item.note}
+              />
             </Reveal>
           ))}
         </Grid>

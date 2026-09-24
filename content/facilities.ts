@@ -8,11 +8,11 @@ import type { GlyphName } from "@/components/atoms/Glyph";
 type FacilityEntry = { id: string; icon: GlyphName };
 
 export const facilities: FacilityEntry[] = [
-  { id: "privateBoat", icon: "Sailboat" },
+  { id: "privateBoat", icon: "Ship" },
   { id: "captain", icon: "Anchor" },
   { id: "lifeJacket", icon: "LifeBuoy" },
   { id: "snorkelGear", icon: "Glasses" },
-  { id: "hammock", icon: "TreePalm" },
+  { id: "parking", icon: "Car" },
   { id: "coffeeBreak", icon: "Coffee" },
   /*
     The two ashore, which close the morning and so close the row. They were
