@@ -4,9 +4,10 @@ import { Container } from "@/components/atoms/Container";
 import { Section } from "@/components/atoms/Section";
 import { StructuredData } from "@/components/atoms/StructuredData";
 import { ClosingCta } from "@/components/sections/ClosingCta";
-import { PageIntro } from "@/components/sections/PageIntro";
+import { PhotoIntro } from "@/components/sections/PhotoIntro";
 import { ReviewsStrip } from "@/components/sections/ReviewsStrip";
 import { GalleryBrowser } from "@/components/organisms/GalleryBrowser";
+import { getCatalog } from "@/lib/catalog";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { pageStructuredData } from "@/lib/structuredData";
@@ -16,7 +17,7 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/documentation">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return pageMetadata(locale, "documentation");
+  return pageMetadata(locale, "documentation", await getCatalog());
 }
 
 export default async function DocumentationPage({
@@ -25,11 +26,12 @@ export default async function DocumentationPage({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
+  const catalog = await getCatalog();
 
   return (
     <>
-      <StructuredData data={pageStructuredData(locale, "documentation")} />
-      <PageIntro title={dict.gallery.title} lede={dict.gallery.lede} />
+      <StructuredData data={pageStructuredData(locale, "documentation", catalog)} />
+      <PhotoIntro page="documentation" title={dict.gallery.title} lede={dict.gallery.lede} />
       <Section tone="foam">
         <Container width="wide">
           <GalleryBrowser dict={dict} />

@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { StructuredData } from "@/components/atoms/StructuredData";
-import { CaptainStory } from "@/components/sections/CaptainStory";
-import { ClosingCta } from "@/components/sections/ClosingCta";
-import { EthicsPledge } from "@/components/sections/EthicsPledge";
-import { FacilitiesSafety } from "@/components/sections/FacilitiesSafety";
-import { PageIntro } from "@/components/sections/PageIntro";
-import { ReviewsStrip } from "@/components/sections/ReviewsStrip";
+import { AboutCta } from "@/components/sections/AboutCta";
+import { AboutStory } from "@/components/sections/AboutStory";
+import { PhotoIntro } from "@/components/sections/PhotoIntro";
+import { WhyLovina } from "@/components/sections/WhyLovina";
+import { getCatalog } from "@/lib/catalog";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { pageStructuredData } from "@/lib/structuredData";
@@ -16,23 +15,23 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/about">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return pageMetadata(locale, "about");
+  return pageMetadata(locale, "about", await getCatalog());
 }
 
 export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
+  const catalog = await getCatalog();
 
   return (
     <>
-      <StructuredData data={pageStructuredData(locale, "about")} />
-      <PageIntro title={dict.about.title} lede={dict.about.lede} />
-      <CaptainStory dict={dict} />
-      <EthicsPledge dict={dict} />
-      <FacilitiesSafety dict={dict} />
-      <ReviewsStrip dict={dict} locale={locale} limit={3} />
-      <ClosingCta locale={locale} dict={dict} />
+      <StructuredData data={pageStructuredData(locale, "about", catalog)} />
+      {/* Built to the client mockup, section for section. */}
+      <PhotoIntro page="about" title={dict.about.title} lede={dict.about.lede} />
+      <AboutStory locale={locale} dict={dict} />
+      <WhyLovina dict={dict} />
+      <AboutCta locale={locale} dict={dict} />
     </>
   );
 }
