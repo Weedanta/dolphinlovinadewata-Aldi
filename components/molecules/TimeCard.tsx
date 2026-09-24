@@ -17,10 +17,13 @@ export function TimeCard({
   atMinutes,
   label,
   emphasis = false,
+  approx = false,
 }: {
   atMinutes: number;
   label: string;
   emphasis?: boolean;
+  /** An estimate rather than a fixed time: printed with a leading "±". */
+  approx?: boolean;
 }) {
   return (
     <li
@@ -29,7 +32,10 @@ export function TimeCard({
         emphasis ? "bg-tide text-foam" : "bg-foam-warm text-ink",
       )}
     >
-      <TimeStamp minutes={atMinutes} size="lg" className="font-bold" />
+      <span className="font-mono text-lg font-bold tracking-tight">
+        {approx ? "±" : null}
+        <TimeStamp minutes={atMinutes} size="lg" className="font-bold" />
+      </span>
       <span
         className={cn(
           "text-[11px] font-normal leading-[1.25] text-balance",

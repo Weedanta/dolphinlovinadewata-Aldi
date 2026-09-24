@@ -43,7 +43,7 @@ export function PickupStep({
 
   const self = selection.pickupMode === "self";
   const area = selection.pickupId ? pickupById(catalog, selection.pickupId) : null;
-  const pickupAt = area ? pickupMinutes(area) : null;
+  const pickupAt = area && !area.onRequest ? pickupMinutes(area) : null;
 
   // The pickup tile only exists once there is somewhere to pick up from, and
   // it is the one tile tinted, because it is the one time that moves.
@@ -125,7 +125,7 @@ export function PickupStep({
             {error ? <FieldError id={errorId}>{error}</FieldError> : null}
           </div>
 
-          {area && pickupAt !== null ? (
+          {area ? (
             <div className="flex items-center gap-4 rounded-[var(--radius-soft)] bg-mist p-3">
               <span className="relative aspect-4/3 w-28 shrink-0 overflow-hidden rounded-xl bg-abyss-soft sm:w-40">
                 {area.photoUrl ? (
@@ -148,14 +148,16 @@ export function PickupStep({
                   {area.name}
                 </span>
                 <span className="text-[13.5px] leading-relaxed text-ink-soft">
-                  {fill(dict.booking.pickupAreaNote, {
-                    time: formatClock(pickupAt),
-                    area: area.name,
-                  })}
+                  {pickupAt === null
+                    ? dict.hero.pickupOnRequest
+                    : fill(dict.booking.pickupAreaNote, {
+                        time: `±${formatClock(pickupAt)}`,
+                        area: area.name,
+                      })}
                 </span>
-                {area.surchargeIdr > 0 ? (
+                {area.onRequest ? null : area.surchargeIdr > 0 ? (
                   <span className="inline-flex items-baseline gap-1 rounded-full bg-white px-3 py-1 text-[12.5px] font-semibold text-ink">
-                    {dict.hero.surcharge}
+                    {dict.hero.surcharge} ±
                     <Price amountIdr={area.surchargeIdr} currency={currency} size="sm" />
                     <span className="font-normal text-ink-soft">{dict.hero.surchargeUnit}</span>
                   </span>
