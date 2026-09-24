@@ -2,7 +2,7 @@ import { cn } from "@/lib/cn";
 
 type GridProps = {
   children: React.ReactNode;
-  cols?: 1 | 2 | 3 | 4;
+  cols?: 1 | 2 | 3 | 4 | 5;
   gap?: "sm" | "md" | "lg";
   as?: "div" | "ul" | "ol";
   className?: string;
@@ -15,6 +15,8 @@ const columns = {
   2: "sm:grid-cols-2",
   3: "sm:grid-cols-2 lg:grid-cols-3",
   4: "sm:grid-cols-2 lg:grid-cols-4",
+  // Compact cards only: five across needs the width of a wide container.
+  5: "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5",
 };
 
 const gaps = { sm: "gap-4", md: "gap-6", lg: "gap-8" };
