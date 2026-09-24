@@ -13,11 +13,14 @@ import type { Database } from "./database.types";
  * must not be kept in a module-level variable shared between requests.
  */
 export async function createServerSupabase(): Promise<SupabaseClient<Database>> {
+  // Read the cookies first: that is what marks an admin page as per request, so
+  // the build never tries to prerender one and never needs the env vars to do it.
+  const cookieStore = await cookies();
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) throw new Error("Supabase env vars are not set");
 
-  const cookieStore = await cookies();
   return createServerClient<Database>(url, key, {
     cookies: {
       getAll() {
