@@ -126,57 +126,59 @@ export function PickupStep({
           </div>
 
           {area ? (
-            <div className="flex items-center gap-4 rounded-[var(--radius-soft)] bg-mist p-3">
-              <span className="relative aspect-4/3 w-28 shrink-0 overflow-hidden rounded-xl bg-abyss-soft sm:w-40">
-                {area.photoUrl ? (
-                  <Image
-                    key={area.id}
-                    src={area.photoUrl}
-                    alt={area.name}
-                    fill
-                    sizes="160px"
-                    className="object-cover"
-                  />
-                ) : (
-                  <span aria-hidden className="absolute inset-0 flex items-center justify-center text-shallow">
-                    <Glyph name="Hotel" size={28} />
-                  </span>
-                )}
-              </span>
-              <span className="flex min-w-0 flex-col items-start gap-1.5">
-                <span className="font-display text-[1.1rem] font-bold leading-tight">
-                  {area.name}
-                </span>
-                <span className="text-[13.5px] leading-relaxed text-ink-soft">
-                  {pickupAt === null
-                    ? dict.hero.pickupOnRequest
-                    : fill(dict.booking.pickupAreaNote, {
-                        time: `±${formatClock(pickupAt)}`,
-                        area: area.name,
-                      })}
-                </span>
-                {area.onRequest ? null : area.surchargeIdr > 0 ? (
-                  /*
-                    Plain wrapping text rather than a flex row. As a flex pill
-                    the label, the price and the unit each became a column, so
-                    in the narrow card the label broke one word per line and
-                    the price ran out past the edge. The figure and its unit
-                    stay together on one line.
-                  */
-                  <span className="max-w-full rounded-2xl bg-white px-3 py-1.5 text-[12.5px] font-semibold leading-snug text-ink">
-                    {dict.hero.surcharge}{" "}
-                    <span className="whitespace-nowrap">
-                      ±<Price amountIdr={area.surchargeIdr} currency={currency} size="sm" />
-                      <span className="font-normal text-ink-soft">{dict.hero.surchargeUnit}</span>
+            <div className="flex flex-col gap-3 rounded-[var(--radius-soft)] bg-mist p-3.5 sm:p-4">
+              <div className="flex items-start gap-3.5 sm:items-center sm:gap-4">
+                <span className="relative aspect-4/3 w-20 shrink-0 overflow-hidden rounded-xl bg-abyss-soft sm:w-28">
+                  {area.photoUrl ? (
+                    <Image
+                      key={area.id}
+                      src={area.photoUrl}
+                      alt={area.name}
+                      fill
+                      sizes="(min-width: 640px) 112px, 80px"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <span aria-hidden className="absolute inset-0 flex items-center justify-center text-shallow">
+                      <Glyph name="Hotel" size={24} />
                     </span>
+                  )}
+                </span>
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <span className="font-display text-[1.1rem] font-bold leading-tight text-ink sm:text-[1.15rem]">
+                    {area.name}
                   </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[12.5px] font-semibold text-tide-deep">
-                    <Glyph name="Check" size={13} />
-                    {dict.booking.pickupFreeChip}
+                  <span className="text-[13px] leading-relaxed text-ink-soft sm:text-[13.5px]">
+                    {pickupAt === null
+                      ? dict.hero.pickupOnRequest
+                      : fill(dict.booking.pickupAreaNote, {
+                          time: `±${formatClock(pickupAt)}`,
+                          area: area.name,
+                        })}
                   </span>
-                )}
-              </span>
+                </div>
+              </div>
+
+              {area.onRequest ? (
+                <div className="flex items-center gap-2 rounded-xl bg-white px-3.5 py-2 text-[12.5px] font-semibold text-tide shadow-xs">
+                  <Glyph name="MessageCircle" size={14} className="shrink-0" />
+                  <span>{dict.hero.onRequestShort}</span>
+                </div>
+              ) : area.surchargeIdr > 0 ? (
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl bg-white px-3.5 py-2 text-[12.5px] font-semibold text-ink shadow-xs">
+                  <span className="font-normal text-ink-soft">{dict.hero.surcharge}</span>
+                  <span className="inline-flex items-baseline gap-1 whitespace-nowrap text-ink">
+                    <span>±</span>
+                    <Price amountIdr={area.surchargeIdr} currency={currency} size="sm" />
+                    <span className="font-normal text-ink-soft">{dict.hero.surchargeUnit}</span>
+                  </span>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2 rounded-xl bg-white px-3.5 py-2 text-[12.5px] font-semibold text-tide-deep shadow-xs">
+                  <Glyph name="Check" size={14} className="shrink-0" />
+                  <span>{dict.booking.pickupFreeChip}</span>
+                </div>
+              )}
             </div>
           ) : (
             <p className="text-sm text-ink-soft">{dict.hero.pickupIdle}</p>
