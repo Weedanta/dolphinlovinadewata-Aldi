@@ -8,6 +8,8 @@ export type TrackerStep = {
   title: string;
   /** What the traveller answered on that step, printed under its label. */
   answer?: string;
+  /** What the step asks for, printed until it has an answer. */
+  hint?: string;
   done: boolean;
 };
 
@@ -80,22 +82,26 @@ export function StepTracker({
             </div>
 
             {/*
-              The labels are the first thing to go on a narrow screen: four of
-              them across a phone wrap into four stacks of broken words. The
-              panel underneath is already titled, so nothing is lost.
+              The label stays on a phone as well, set smaller. The answer
+              replaces the hint once there is one, so each column says either
+              what the step wants or what you gave it, never both.
             */}
-            <span className="hidden min-w-0 flex-col items-center gap-0.5 px-1 text-center sm:flex">
+            <span className="flex min-w-0 flex-col items-center gap-0.5 px-0.5 text-center">
               <span
                 className={cn(
-                  "text-[13px] font-semibold leading-tight",
+                  "text-[11.5px] font-semibold leading-tight sm:text-[13px]",
                   isCurrent ? "text-ink" : "text-ink-soft",
                 )}
               >
                 {step.title}
               </span>
-              {step.answer ? (
-                <span className="line-clamp-2 text-[12px] leading-tight text-ink-soft/70">
+              {isDone && step.answer ? (
+                <span className="line-clamp-3 text-[10.5px] leading-tight text-ink-soft sm:text-[12px]">
                   {step.answer}
+                </span>
+              ) : step.hint ? (
+                <span className="line-clamp-2 text-[10.5px] leading-tight text-ink-soft sm:text-[12px]">
+                  {step.hint}
                 </span>
               ) : null}
             </span>

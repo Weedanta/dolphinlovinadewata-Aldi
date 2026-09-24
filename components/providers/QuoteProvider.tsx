@@ -8,6 +8,8 @@ import {
   useMemo,
   useState,
 } from "react";
+import { useCatalog } from "@/components/providers/CatalogProvider";
+import { packageById } from "@/lib/catalog/select";
 import { getTomorrowString } from "@/lib/date";
 import type { PickupMode, Selection } from "@/lib/pricing";
 
@@ -27,7 +29,8 @@ type QuoteValue = {
 
 const emptySelection: Selection = {
   date: null,
-  packageId: "private-all",
+  // Filled in from the catalog by QuoteProvider, which knows what is on sale.
+  packageId: "",
   pax: 1,
   freeChildren: 0,
   addOnIds: [],
@@ -38,8 +41,19 @@ const emptySelection: Selection = {
 const QuoteContext = createContext<QuoteValue | null>(null);
 
 /** Holds what the traveller has picked so far, shared by the hero and the booking page. */
-export function QuoteProvider({ children }: { children: React.ReactNode }) {
-  const [selection, setSelection] = useState<Selection>(emptySelection);
+export function QuoteProvider({
+  defaultPackageId,
+  children,
+}: {
+  /** The package the flow opens on, chosen from the catalog by the layout. */
+  defaultPackageId: string;
+  children: React.ReactNode;
+}) {
+  const catalog = useCatalog();
+  const [selection, setSelection] = useState<Selection>({
+    ...emptySelection,
+    packageId: defaultPackageId,
+  });
 
   /*
     The trip leaves at sunrise, so tomorrow is the answer almost everybody
@@ -63,6 +77,21 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
       prev.date ? prev : { ...prev, date: getTomorrowString() },
     );
   }, []);
+
+  /*
+    The operator can hide or delete a package while a visitor still has it
+    picked, and the catalog reaches this provider from the server, so a stale
+    tab can hold an id the catalog no longer lists. It is moved to the default
+    rather than left to price a trip that is not for sale.
+  */
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSelection((prev) =>
+      packageById(catalog, prev.packageId)
+        ? prev
+        : { ...prev, packageId: defaultPackageId, addOnIds: [] },
+    );
+  }, [catalog, defaultPackageId]);
 
   const setDate = useCallback((date: string | null) => {
     setSelection((prev) => ({ ...prev, date }));

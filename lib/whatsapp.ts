@@ -1,8 +1,13 @@
-import { addOnById } from "@/content/addons";
-import { packageById } from "@/content/packages";
-import { MEETING_MINUTES, pickupById, pickupMinutes } from "@/content/pickups";
 import { site } from "@/content/site";
-import type { Currency, Locale } from "@/content/types";
+import type { Catalog, Currency, Locale } from "@/content/types";
+import {
+  MEETING_MINUTES,
+  addOnById,
+  packageById,
+  pickupById,
+  pickupMinutes,
+} from "./catalog/select";
+import { pickText } from "./catalog/text";
 import { formatClock, formatUnits } from "./currency";
 import { formatDisplayDate } from "./date";
 import type { Dictionary } from "./i18n";
@@ -20,6 +25,7 @@ export function buildWhatsAppMessage(
   dict: Dictionary,
   locale: Locale,
   currency: Currency,
+  catalog: Catalog,
 ): string {
   const lines: string[] = [dict.whatsapp.greeting, ""];
 
@@ -27,9 +33,9 @@ export function buildWhatsAppMessage(
     lines.push(`${dict.whatsapp.dateLine}: ${formatDisplayDate(selection.date, locale)}`);
   }
 
-  const pkg = packageById(selection.packageId);
+  const pkg = packageById(catalog, selection.packageId);
   if (pkg) {
-    const name = dict.packageNames[pkg.id as keyof typeof dict.packageNames];
+    const name = pickText(pkg.name, locale);
     const boat = pkg.boat === "sharing" ? dict.packages.sharingTab : dict.packages.privateTab;
     lines.push(`${dict.whatsapp.packageLine}: ${name} (${boat})`);
   }
@@ -48,18 +54,18 @@ export function buildWhatsAppMessage(
     lines.push(`${dict.whatsapp.pickupLine}: ${dict.booking.pickupSelfAnswer}`);
     lines.push(`${dict.schedule.meeting}: ${formatClock(MEETING_MINUTES)}`);
   } else {
-    const pickup = selection.pickupId ? pickupById(selection.pickupId) : null;
+    const pickup = selection.pickupId ? pickupById(catalog, selection.pickupId) : null;
     if (pickup) {
-      const areaName = pickupAreaName(pickup.id, locale);
-      lines.push(`${dict.whatsapp.pickupLine}: ${areaName}`);
+      // Pickup areas are proper nouns, so they are not translated.
+      lines.push(`${dict.whatsapp.pickupLine}: ${pickup.name}`);
       lines.push(`${dict.whatsapp.pickupTimeLine}: ${formatClock(pickupMinutes(pickup))}`);
     }
   }
 
   const chosenAddOns = selection.addOnIds
-    .map((addOnId) => addOnById(addOnId))
+    .map((addOnId) => addOnById(catalog, addOnId))
     .filter((addOn) => addOn !== undefined)
-    .map((addOn) => dict.addOns.names[addOn.id as keyof typeof dict.addOns.names]);
+    .map((addOn) => pickText(addOn.name, locale));
 
   if (chosenAddOns.length > 0) {
     lines.push(`${dict.whatsapp.addOnsLine}: ${chosenAddOns.join(", ")}`);
@@ -76,23 +82,4 @@ export function buildWhatsAppMessage(
 export function whatsAppLink(message?: string): string {
   const base = `https://wa.me/${site.whatsappNumber}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
-}
-
-/** Pickup areas are proper nouns, so they are not translated, only listed. */
-const areaNames: Record<string, string> = {
-  lovina: "Lovina",
-  kalibukbuk: "Kalibukbuk",
-  singaraja: "Singaraja",
-  seririt: "Seririt",
-  munduk: "Munduk",
-  bedugul: "Bedugul",
-  ubud: "Ubud",
-  canggu: "Canggu and Seminyak",
-  kuta: "Kuta and the airport",
-};
-
-export function pickupAreaName(pickupId: string, locale: Locale): string {
-  if (pickupId === "canggu") return locale === "id" ? "Canggu & Seminyak" : areaNames.canggu;
-  if (pickupId === "kuta") return locale === "id" ? "Kuta & Bandara" : areaNames.kuta;
-  return areaNames[pickupId] ?? pickupId;
 }

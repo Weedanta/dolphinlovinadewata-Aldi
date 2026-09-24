@@ -22,3 +22,34 @@ export function addOnPriceLabel(
   const from = lowestRate(addOn.pricing.tiers);
   return `${dict.packages.from} ${formatMoney(from, currency, rate)} ${dict.addOns.perPerson}`;
 }
+
+/**
+ * The same price as `addOnPriceLabel`, split into the figure and its unit so a
+ * card can set the figure large and the unit small beneath it.
+ */
+export function addOnPriceParts(
+  addOn: AddOn,
+  dict: Dictionary,
+  currency: Currency,
+  rate?: number,
+): { from: boolean; amount: string; unit: string } {
+  if (addOn.pricing.kind === "flat") {
+    return {
+      from: false,
+      amount: formatMoney(addOn.pricing.priceIdr, currency, rate),
+      unit: dict.addOns.unitBooking,
+    };
+  }
+  if (addOn.pricing.kind === "perPerson") {
+    return {
+      from: false,
+      amount: formatMoney(addOn.pricing.priceIdr, currency, rate),
+      unit: dict.addOns.unitPerson,
+    };
+  }
+  return {
+    from: true,
+    amount: formatMoney(lowestRate(addOn.pricing.tiers), currency, rate),
+    unit: dict.addOns.unitPerson,
+  };
+}
