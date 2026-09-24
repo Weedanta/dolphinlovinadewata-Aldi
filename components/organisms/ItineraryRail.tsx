@@ -2,6 +2,8 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { Glyph, type GlyphName } from "@/components/atoms/Glyph";
 import { TimeStamp } from "@/components/atoms/TimeStamp";
 import { cn } from "@/lib/cn";
 
@@ -10,6 +12,8 @@ export type ItineraryBeatCard = {
   atMinutes: number;
   title: string;
   body: string;
+  icon: GlyphName;
+  photo?: string;
 };
 
 /*
@@ -136,37 +140,69 @@ export function ItineraryRail({
           */}
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-1.5 h-px bg-line"
+            className="pointer-events-none absolute inset-x-0 top-[1.375rem] h-px bg-line"
           />
           {pinned ? (
             <motion.span
               aria-hidden
               style={{ scaleX: beam }}
-              className="pointer-events-none absolute inset-x-0 top-1.5 h-px origin-left bg-tide"
+              className="pointer-events-none absolute inset-x-0 top-[1.375rem] h-px origin-left bg-tide"
             />
           ) : null}
 
           {beats.map((beat) => (
             <li
               key={beat.id}
-              className="w-[16.5rem] shrink-0 snap-start sm:w-[19rem]"
+              className="flex w-[16.5rem] shrink-0 snap-start flex-col sm:w-[17.5rem]"
             >
-              <span aria-hidden className="relative mb-5 block h-3">
-                <span className="absolute left-7 top-1/2 size-3 -translate-y-1/2 rounded-full bg-tide ring-4 ring-foam" />
+              {/*
+                The marker on the thread: a filled disc carrying the beat's
+                icon, centred over its card. The ring in the page colour cuts
+                the line so it runs behind the disc rather than through it.
+              */}
+              <span aria-hidden className="mb-4 flex h-11 justify-center">
+                <span className="flex size-11 items-center justify-center rounded-full bg-tide text-white shadow-float ring-[6px] ring-foam">
+                  <Glyph name={beat.icon} size={20} />
+                </span>
               </span>
 
-              <article className="flex h-full flex-col gap-2 rounded-shell bg-foam-warm p-6 shadow-float">
-                <TimeStamp
-                  minutes={beat.atMinutes}
-                  size="lg"
-                  className="font-semibold text-tide"
-                />
-                <h3 className="font-display text-[1.2rem] leading-snug">
+              <article className="flex flex-1 flex-col gap-3 rounded-shell bg-white p-4 shadow-float">
+                <span className="flex items-center gap-2 self-start rounded-full bg-tide/10 px-3 py-1.5 text-tide">
+                  <Glyph name="Clock" size={15} />
+                  <span className="font-mono text-sm font-semibold tabular-nums">
+                    ±
+                    <TimeStamp minutes={beat.atMinutes} className="font-semibold" />
+                  </span>
+                </span>
+
+                <h3 className="flex items-center gap-2.5 px-1 font-display text-[1.05rem] leading-snug">
+                  <Glyph name={beat.icon} size={20} className="text-abyss" />
                   {beat.title}
                 </h3>
-                <p className="text-[14px] leading-relaxed text-ink-soft">
+
+                <p className="flex-1 px-1 text-[14px] leading-relaxed text-ink-soft">
                   {beat.body}
                 </p>
+
+                {beat.photo ? (
+                  <span className="relative block aspect-[4/3] overflow-hidden rounded-soft">
+                    <Image
+                      src={beat.photo}
+                      alt=""
+                      fill
+                      sizes="(min-width: 640px) 17rem, 16rem"
+                      className="object-cover"
+                    />
+                  </span>
+                ) : (
+                  /*
+                    No photograph of this moment, so the icon stands in at the
+                    photo's size and the cards in the row still share a height.
+                  */
+                  <span className="flex aspect-[4/3] items-center justify-center rounded-soft bg-foam-warm text-tide">
+                    <Glyph name={beat.icon} size={48} />
+                  </span>
+                )}
               </article>
             </li>
           ))}

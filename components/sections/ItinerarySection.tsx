@@ -34,6 +34,8 @@ export function ItinerarySection({ dict }: { dict: Dictionary }) {
           beats={beats.map((beat) => ({
             id: beat.id,
             atMinutes: beat.atMinutes,
+            icon: beat.icon,
+            photo: beat.photo,
             title: beat.copy.title,
             body: beat.copy.body,
           }))}
