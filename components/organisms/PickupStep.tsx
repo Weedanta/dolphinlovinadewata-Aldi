@@ -156,10 +156,19 @@ export function PickupStep({
                       })}
                 </span>
                 {area.onRequest ? null : area.surchargeIdr > 0 ? (
-                  <span className="inline-flex items-baseline gap-1 rounded-full bg-white px-3 py-1 text-[12.5px] font-semibold text-ink">
-                    {dict.hero.surcharge} ±
-                    <Price amountIdr={area.surchargeIdr} currency={currency} size="sm" />
-                    <span className="font-normal text-ink-soft">{dict.hero.surchargeUnit}</span>
+                  /*
+                    Plain wrapping text rather than a flex row. As a flex pill
+                    the label, the price and the unit each became a column, so
+                    in the narrow card the label broke one word per line and
+                    the price ran out past the edge. The figure and its unit
+                    stay together on one line.
+                  */
+                  <span className="max-w-full rounded-2xl bg-white px-3 py-1.5 text-[12.5px] font-semibold leading-snug text-ink">
+                    {dict.hero.surcharge}{" "}
+                    <span className="whitespace-nowrap">
+                      ±<Price amountIdr={area.surchargeIdr} currency={currency} size="sm" />
+                      <span className="font-normal text-ink-soft">{dict.hero.surchargeUnit}</span>
+                    </span>
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[12.5px] font-semibold text-tide-deep">
