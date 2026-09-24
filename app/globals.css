@@ -189,19 +189,21 @@
   }
 
   /*
-    The inner page scrim. Heavier than the home hero's: a flat deep water
-    wash over the whole picture so the photograph reads as a tinted ground,
-    then a directional pass that darkens the left where the title sits.
+    The inner page scrim. Near solid deep water on the left, where the title
+    sits, thinning to almost nothing on the right so the photograph shows
+    through. A light tide tint runs over the whole picture so even the clear
+    side still reads as blue water rather than a raw photograph.
   */
   .bg-scrim-intro {
     background-image:
       linear-gradient(
         90deg,
-        rgba(4, 24, 46, 0.78) 0%,
-        rgba(4, 24, 46, 0.55) 45%,
-        rgba(4, 24, 46, 0.2) 100%
+        rgba(4, 24, 46, 0.95) 0%,
+        rgba(4, 24, 46, 0.86) 30%,
+        rgba(4, 24, 46, 0.5) 58%,
+        rgba(4, 24, 46, 0.12) 100%
       ),
-      linear-gradient(rgba(4, 24, 46, 0.45), rgba(4, 24, 46, 0.45));
+      linear-gradient(rgba(8, 80, 163, 0.26), rgba(8, 80, 163, 0.26));
   }
 
   /* A flat scrim for a picture used as a band rather than as a stage. */
