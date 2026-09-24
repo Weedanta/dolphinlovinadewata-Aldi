@@ -100,6 +100,16 @@ export function PackageForm({ initial, isNew }: { initial: PackageInput; isNew: 
               onChange={(durationMinutes) => change({ durationMinutes })}
             />
             <NumberField
+              label="Durasi terlama (menit)"
+              hint="Sama dengan durasi di atas bila tidak berupa rentang. 120 dan 180 tampil sebagai ±2–3 jam."
+              value={draft.durationMaxMinutes}
+              min={15}
+              max={600}
+              step={15}
+              error={errors.durationMaxMinutes}
+              onChange={(durationMaxMinutes) => change({ durationMaxMinutes })}
+            />
+            <NumberField
               label="Urutan"
               hint="Angka kecil tampil lebih dulu. Tombol panah di daftar mengaturnya juga."
               value={draft.sortOrder}

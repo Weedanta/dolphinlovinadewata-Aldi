@@ -109,6 +109,12 @@ export function PickupForm({ initial, isNew }: { initial: PickupInput; isNew: bo
             checked={draft.estimated}
             onChange={(estimated) => change({ estimated })}
           />
+          <Toggle
+            label="Konfirmasi via WhatsApp"
+            hint="Untuk area tanpa jam dan biaya tetap (misalnya Area Lainnya). Menit dan biaya di atas diabaikan."
+            checked={draft.onRequest}
+            onChange={(onRequest) => change({ onRequest })}
+          />
         </FormSection>
 
         <FormSection
