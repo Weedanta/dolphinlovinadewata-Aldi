@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { site } from "@/content/site";
-import { quote } from "./pricing";
+import { seedCatalog } from "./catalog/seed";
+import { quote as priceQuote, type Selection } from "./pricing";
 import { viewQuote } from "./quoteView";
+
+/** Every quote in this file is priced against the seeded catalog. */
+const quote = (selection: Selection) => priceQuote(selection, seedCatalog);
 
 describe("viewQuote", () => {
   it("leaves rupiah exactly as charged", () => {
@@ -42,7 +46,7 @@ describe("viewQuote", () => {
       packageId: "private-all",
       pax: 3,
       freeChildren: 1,
-      addOnIds: ["snorkeling", "underwaterCamera"],
+      addOnIds: ["snorkeling", "underwater-camera"],
       pickupId: "ubud",
       pickupMode: "pickup",
     });
