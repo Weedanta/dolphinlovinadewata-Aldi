@@ -53,8 +53,14 @@ export function formatClock(minutes: number): string {
   return `${String(h).padStart(2, "0")}.${String(m).padStart(2, "0")}`;
 }
 
-export function formatDuration(minutes: number, locale: "id" | "en"): string {
+const hoursLabel = (minutes: number) => {
   const hours = minutes / 60;
-  const value = Number.isInteger(hours) ? String(hours) : hours.toFixed(1);
+  return Number.isInteger(hours) ? String(hours) : hours.toFixed(1);
+};
+
+/** "±2 jam", or "±2–3 jam" when the trip is quoted as a range. */
+export function formatDuration(minutes: number, locale: "id" | "en", maxMinutes = minutes): string {
+  const value =
+    maxMinutes > minutes ? `${hoursLabel(minutes)}–${hoursLabel(maxMinutes)}` : hoursLabel(minutes);
   return locale === "id" ? `±${value} jam` : `±${value} hours`;
 }

@@ -59,7 +59,8 @@ export function PickupPicker({
   const self = withMode && selection.pickupMode === "self";
 
   const area = selection.pickupId ? pickupById(catalog, selection.pickupId) : null;
-  const departure = area ? pickupMinutes(area) : null;
+  // "Area Lainnya" has no set time, so it has no pickup card either.
+  const departure = area && !area.onRequest ? pickupMinutes(area) : null;
 
   /*
     The pickup card only appears once an area is chosen, and it is the only one
@@ -74,6 +75,7 @@ export function PickupPicker({
             atMinutes: departure,
             label: dict.schedule.pickup,
             emphasis: true,
+            approx: true,
           },
         ]
       : []),
@@ -161,13 +163,17 @@ export function PickupPicker({
             <PackagePhoto key={area.id} src={area.photoUrl} alt={area.name} ratio="compact" />
           ) : null}
 
-          {area && departure !== null ? (
+          {area?.onRequest ? (
+            <p className="text-sm">{dict.hero.pickupOnRequest}</p>
+          ) : area && departure !== null ? (
             <Stack gap="xs">
               <Cluster gap="xs" align="baseline">
                 <span className="text-sm opacity-70">
                   {dict.hero.pickupResultLead}
                 </span>
-                <TimeStamp minutes={departure} size="lg" className="font-medium" />
+                <span className="font-mono text-lg font-medium tracking-tight">
+                  ±<TimeStamp minutes={departure} size="lg" className="font-medium" />
+                </span>
                 <span className="text-sm opacity-70">
                   {dict.hero.pickupResultTrail}
                 </span>
@@ -186,6 +192,7 @@ export function PickupPicker({
                       so it reads as one price rather than a price and a note.
                     */}
                     <span className="inline-flex items-baseline">
+                      <span className="text-sm">±</span>
                       <Price
                         amountIdr={area.surchargeIdr}
                         currency={currency}
@@ -202,6 +209,7 @@ export function PickupPicker({
                   </span>
                 )}
               </Cluster>
+              <p className="text-xs italic leading-relaxed opacity-70">{dict.hero.pickupNote}</p>
             </Stack>
           ) : (
             <p className="text-sm opacity-60">{dict.hero.pickupIdle}</p>

@@ -8,6 +8,7 @@ export type TimeCardEntry = {
   atMinutes: number;
   label: string;
   emphasis?: boolean;
+  approx?: boolean;
 };
 
 /**
@@ -44,6 +45,7 @@ export function TimeCardRow({
               atMinutes={entry.atMinutes}
               label={entry.label}
               emphasis={entry.emphasis}
+              approx={entry.approx}
             />
           </Fragment>
         ))}

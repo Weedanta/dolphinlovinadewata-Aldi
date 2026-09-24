@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { seedCatalog } from "./catalog/seed";
 import { addOnsForPackage, packageById as byId } from "./catalog/select";
 import { chargeablePax, hasPickupAnswer, isFlatRate, lowestRate, quote as priceQuote, resolveTier } from "./pricing";
-import type { PriceTier } from "@/content/types";
+import type { Catalog, PriceTier } from "@/content/types";
 import type { Selection } from "./pricing";
 
 const pkg = (id: string) => byId(seedCatalog, id)!;
@@ -11,6 +11,37 @@ const quote = (selection: Selection) => priceQuote(selection, seedCatalog);
 
 const sharing = pkg("sharing-sunrise");
 const privateAll = pkg("private-all");
+
+/**
+ * The live sheet no longer sells snorkelling as an extra, but the rule that
+ * hides an extra the package already does still has to hold, so it is tested
+ * against a catalog with one reef add-on put back.
+ */
+const withReef: Catalog = {
+  ...seedCatalog,
+  addOns: [
+    {
+      id: "snorkeling",
+      name: { id: "Snorkeling", en: "Snorkelling" },
+      blurb: { id: "Satu jam di karang.", en: "One hour on the reef." },
+      photoUrl: null,
+      icon: "Fish",
+      pricing: {
+        kind: "tiered",
+        tiers: [
+          { minPax: 1, maxPax: 2, pricePerPersonIdr: 150_000 },
+          { minPax: 3, maxPax: null, pricePerPersonIdr: 100_000 },
+        ],
+      },
+      estimated: false,
+      boats: ["private"],
+      coversActivity: "snorkeling",
+      sortOrder: 10,
+      isActive: true,
+    },
+    ...seedCatalog.addOns,
+  ],
+};
 
 describe("resolveTier", () => {
   it("returns null below the first band", () => {
@@ -30,12 +61,12 @@ describe("resolveTier", () => {
 
   it.each([
     [1, 550_000],
-    [2, 400_000],
-    [3, 350_000],
-    [4, 300_000],
-    [5, 275_000],
-    [12, 275_000],
-  ])("private all activities, %i pax costs %i each", (pax, expected) => {
+    [2, 350_000],
+    [3, 300_000],
+    [4, 275_000],
+    [5, 250_000],
+    [10, 250_000],
+  ])("private full experience, %i pax costs %i each", (pax, expected) => {
     expect(resolveTier(pax, privateAll.tiers)?.pricePerPersonIdr).toBe(expected);
   });
 
@@ -79,7 +110,7 @@ describe("chargeablePax", () => {
 
 describe("quote", () => {
   it("prices a plain sharing trip for four", () => {
-    const q = quote({ packageId: "sharing-sunrise", pax: 4, freeChildren: 0, addOnIds: [], pickupId: "lovina", pickupMode: "pickup" });
+    const q = quote({ packageId: "sharing-sunrise", pax: 4, freeChildren: 0, addOnIds: [], pickupId: null, pickupMode: "pickup" });
     expect(q.chargeablePax).toBe(4);
     expect(q.totalIdr).toBe(300_000);
     expect(q.hasEstimates).toBe(false);
@@ -94,21 +125,21 @@ describe("quote", () => {
 
   it("drops free children out of the tier lookup, not just the headcount", () => {
     // Six people, two toddlers, on a private boat where bands still move.
-    // Four pay, so the 4 person band applies at 300k, not the 5-plus at 275k.
+    // Four pay, so the 4 person band applies at 275k, not the 5-plus at 250k.
     const q = quote({ packageId: "private-all", pax: 6, freeChildren: 2, addOnIds: [], pickupId: null, pickupMode: "pickup" });
     expect(q.chargeablePax).toBe(4);
-    expect(q.totalIdr).toBe(1_200_000);
+    expect(q.totalIdr).toBe(1_100_000);
   });
 
   it("adds a per-person add-on at its own tier", () => {
-    const q = quote({
+    const q = priceQuote({
       packageId: "private-sunrise",
       pax: 2,
       freeChildren: 0,
       addOnIds: ["snorkeling"],
       pickupId: null,
       pickupMode: "pickup",
-    });
+    }, withReef);
     // 2 x 250,000 package, plus 2 x 150,000 snorkeling.
     expect(q.totalIdr).toBe(800_000);
   });
@@ -124,7 +155,7 @@ describe("quote", () => {
     });
     const camera = q.lines.find((l) => l.id === "addon:underwater-camera");
     expect(camera?.units).toBe(1);
-    expect(camera?.totalIdr).toBe(150_000);
+    expect(camera?.totalIdr).toBe(250_000);
     expect(q.hasEstimates).toBe(true);
   });
 
@@ -146,7 +177,17 @@ describe("quote", () => {
 
   it("adds the pickup surcharge once per booking", () => {
     const q = quote({ packageId: "sharing-sunrise", pax: 4, freeChildren: 0, addOnIds: [], pickupId: "ubud", pickupMode: "pickup" });
-    expect(q.totalIdr).toBe(300_000 + 600_000);
+    expect(q.totalIdr).toBe(300_000 + 650_000);
+    // Every area on the client's table is quoted with a "±".
+    expect(q.hasEstimates).toBe(true);
+  });
+
+  // "Area Lainnya" has no fee to add, but the quote must not read as final.
+  it("adds nothing for an area confirmed on WhatsApp, and flags the estimate", () => {
+    const q = quote({ packageId: "sharing-sunrise", pax: 4, freeChildren: 0, addOnIds: [], pickupId: "lainnya", pickupMode: "pickup" });
+    expect(q.lines.some((l) => l.id.startsWith("pickup:"))).toBe(false);
+    expect(q.totalIdr).toBe(300_000);
+    expect(q.hasEstimates).toBe(true);
   });
 
   // A guest who makes their own way to the meeting point owes no transfer,
@@ -180,17 +221,17 @@ describe("the activity trips sold on their own", () => {
   const snorkel = pkg("private-snorkeling");
 
   it("follows the printed private boat sheet", () => {
-    expect(resolveTier(1, swim.tiers)?.pricePerPersonIdr).toBe(125_000);
-    expect(resolveTier(2, swim.tiers)?.pricePerPersonIdr).toBe(125_000);
-    expect(resolveTier(3, swim.tiers)?.pricePerPersonIdr).toBe(100_000);
+    expect(resolveTier(1, swim.tiers)?.pricePerPersonIdr).toBe(500_000);
+    expect(resolveTier(2, swim.tiers)?.pricePerPersonIdr).toBe(300_000);
+    expect(resolveTier(5, swim.tiers)?.pricePerPersonIdr).toBe(200_000);
     expect(resolveTier(1, snorkel.tiers)?.pricePerPersonIdr).toBe(150_000);
     expect(resolveTier(2, snorkel.tiers)?.pricePerPersonIdr).toBe(150_000);
-    expect(resolveTier(3, snorkel.tiers)?.pricePerPersonIdr).toBe(100_000);
+    expect(resolveTier(3, snorkel.tiers)?.pricePerPersonIdr).toBe(125_000);
   });
 
   it("prices a party of three on the reef", () => {
     const q = quote({ packageId: "private-snorkeling", pax: 3, freeChildren: 0, addOnIds: [], pickupId: null, pickupMode: "pickup" });
-    expect(q.totalIdr).toBe(300_000);
+    expect(q.totalIdr).toBe(375_000);
   });
 });
 
@@ -198,8 +239,8 @@ describe("addOnsForPackage", () => {
   // Every package the site sells must be nameable, or the card renders the
   // word "undefined" where its title goes. Both languages are checked because
   // the operator now writes them by hand.
-  it("keeps a name and a blurb in both languages for all five packages", () => {
-    expect(seedCatalog.packages).toHaveLength(5);
+  it("keeps a name and a blurb in both languages for all six packages", () => {
+    expect(seedCatalog.packages).toHaveLength(6);
     for (const p of seedCatalog.packages) {
       for (const text of [p.name, p.blurb]) {
         expect(text.id.trim()).not.toBe("");
@@ -210,11 +251,12 @@ describe("addOnsForPackage", () => {
 
   it("does not sell a trip the activity it already includes", () => {
     const ids = (pkgId: string) =>
-      addOnsForPackage(seedCatalog, pkg(pkgId)).map((a) => a.id);
+      addOnsForPackage(withReef, pkg(pkgId)).map((a) => a.id);
 
-    // The all-activities trip and snorkeling trip already snorkel.
+    // The full experience, the reef trip and the dolphin + reef trip already snorkel.
     expect(ids("private-all")).not.toContain("snorkeling");
     expect(ids("private-snorkeling")).not.toContain("snorkeling");
+    expect(ids("private-dolphin-snorkeling")).not.toContain("snorkeling");
 
     // A swim trip and sunrise trip can still add the reef.
     expect(ids("private-swim")).toContain("snorkeling");
@@ -243,6 +285,6 @@ describe("isFlatRate", () => {
 describe("lowestRate", () => {
   it("finds the cheapest band", () => {
     expect(lowestRate(sharing.tiers)).toBe(75_000);
-    expect(lowestRate(privateAll.tiers)).toBe(275_000);
+    expect(lowestRate(privateAll.tiers)).toBe(250_000);
   });
 });

@@ -96,6 +96,13 @@ export function validatePackage(input: PackageInput): Validation<PackageInput> {
   if (!isInt(input.durationMinutes) || input.durationMinutes < 15 || input.durationMinutes > 600) {
     errors.durationMinutes = "Durasi 15 sampai 600 menit.";
   }
+  if (
+    !isInt(input.durationMaxMinutes) ||
+    input.durationMaxMinutes < input.durationMinutes ||
+    input.durationMaxMinutes > 600
+  ) {
+    errors.durationMaxMinutes = "Durasi terlama tidak boleh di bawah durasi tersingkat (maks. 600).";
+  }
   checkText(errors, "name", input.name, "Nama");
   checkText(errors, "blurb", input.blurb, "Deskripsi");
   checkList(errors, "highlights", input.highlights, "Poin");

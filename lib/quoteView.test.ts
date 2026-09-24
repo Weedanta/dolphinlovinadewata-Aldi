@@ -18,16 +18,16 @@ describe("viewQuote", () => {
       pickupMode: "pickup",
     });
     const view = viewQuote(q, "IDR");
-    expect(view.displayTotal).toBe(800_000);
+    expect(view.displayTotal).toBe(700_000);
     expect(view.displayTotal).toBe(q.totalIdr);
   });
 
   it("keeps dollar rows adding up, which raw rounding does not", () => {
-    // Two people at Rp400.000 each. Rounding the unit and the total separately
-    // gives "2 x $25" beside a total of $49, which reads as an error.
+    // Three people at Rp200.000 each. Rounding the unit and the total separately
+    // gives "3 x $11" beside a total of $34, which reads as an error.
     const q = quote({
-      packageId: "private-all",
-      pax: 2,
+      packageId: "private-sunrise",
+      pax: 3,
       freeChildren: 0,
       addOnIds: [],
       pickupId: null,

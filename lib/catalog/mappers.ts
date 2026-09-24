@@ -93,6 +93,7 @@ export function mapPackageRow(row: PackageRow, baseUrl: string): TourPackage | n
     id: row.id,
     boat: row.boat as TourPackage["boat"],
     durationMinutes: row.duration_minutes,
+    durationMaxMinutes: Math.max(row.duration_max_minutes, row.duration_minutes),
     name: { id: row.name_id, en: row.name_en },
     blurb: { id: row.blurb_id, en: row.blurb_en },
     highlights,
@@ -137,6 +138,7 @@ export function mapPickupRow(row: PickupRow, baseUrl: string): PickupArea {
     leadMinutes: row.lead_minutes,
     surchargeIdr: row.surcharge_idr,
     estimated: row.estimated,
+    onRequest: row.on_request,
     sortOrder: row.sort_order,
     isActive: row.is_active,
   };
@@ -149,6 +151,7 @@ export function packageToRow(input: PackageInput): PackageInsert {
     id: input.id,
     boat: input.boat,
     duration_minutes: input.durationMinutes,
+    duration_max_minutes: input.durationMaxMinutes,
     name_id: input.name.id.trim(),
     name_en: input.name.en.trim(),
     blurb_id: input.blurb.id.trim(),
@@ -190,6 +193,7 @@ export function pickupToRow(input: PickupInput): PickupInsert {
     lead_minutes: input.leadMinutes,
     surcharge_idr: input.surchargeIdr,
     estimated: input.estimated,
+    on_request: input.onRequest,
     sort_order: input.sortOrder,
     is_active: input.isActive,
   };

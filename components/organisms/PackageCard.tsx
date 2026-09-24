@@ -91,7 +91,7 @@ export function PackageCard({
             <Glyph name="Clock" size={14} className="opacity-55" />
             <span className="text-xs font-normal opacity-70">
               {dict.packages.duration}:{" "}
-              {formatDuration(pkg.durationMinutes, locale)}
+              {formatDuration(pkg.durationMinutes, locale, pkg.durationMaxMinutes)}
             </span>
           </Cluster>
         </Stack>

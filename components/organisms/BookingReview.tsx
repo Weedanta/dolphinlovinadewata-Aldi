@@ -57,8 +57,10 @@ export function BookingReview({
   const pickupName = self ? b.pickupSelfAnswer : (area?.name ?? b.notChosen);
   const pickupDetail = self
     ? `${b.reviewSelfTime} ${formatClock(MEETING_MINUTES)} ${b.timeZone}`
-    : area
-      ? `${b.reviewPickedUp} · ±${formatClock(pickupMinutes(area))} ${b.timeZone}`
+    : area?.onRequest
+      ? dict.hero.onRequestShort
+      : area
+        ? `${b.reviewPickedUp} · ±${formatClock(pickupMinutes(area))} ${b.timeZone}`
       : undefined;
 
   const addOnLines = view.lines.filter((line) => line.id.startsWith("addon:"));
@@ -154,7 +156,7 @@ export function BookingReview({
           {freePickupRow ? (
             <PriceRow
               label={`${b.runningPickup} (${freePickupRow.name})`}
-              math={b.priceFree}
+              math={freePickupRow.onRequest ? dict.hero.onRequestShort : b.priceFree}
               total={formatUnits(0, currency)}
             />
           ) : null}

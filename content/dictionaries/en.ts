@@ -78,12 +78,16 @@ export const en: Dictionary = {
     pickupTitle: "What time do you need to be awake?",
     pickupLabel: "Where are you staying?",
     pickupPlaceholder: "Choose an area",
-    pickupResultLead: "Your driver arrives at",
+    pickupResultLead: "Estimated pickup:",
     pickupResultTrail: "from",
     pickupIdle: "Choose an area to see your pickup time.",
-    surcharge: "Transfer charge",
+    surcharge: "Estimated transfer charge:",
     surchargeUnit: "/vehicle",
     surchargeFree: "No transfer charge",
+    pickupNote:
+      "Pickup times and transfer charges are estimates and may shift with the exact location of your hotel or villa.",
+    pickupOnRequest: "For this area we confirm the pickup time and transfer charge with you on WhatsApp.",
+    onRequestShort: "Confirmed on WhatsApp",
     slideLabel: "Slide",
     factFrom: "From",
     highlights: {

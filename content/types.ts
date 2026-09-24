@@ -26,6 +26,11 @@ export type TourPackage = {
   boat: BoatType;
   /** Minutes on the water, used by the duration bar on the package card. */
   durationMinutes: number;
+  /**
+   * The long end of the trip, for sheets that quote a range ("±2–3 jam").
+   * Equal to durationMinutes when the trip has one length.
+   */
+  durationMaxMinutes: number;
   name: LocalizedText;
   blurb: LocalizedText;
   /** Two or three short points the package card lists under its blurb. */
@@ -97,6 +102,11 @@ export type PickupArea = {
   /** Extra transport charge for the whole booking, not per person. */
   surchargeIdr: number;
   estimated: boolean;
+  /**
+   * An area with no set time or fee ("Area Lainnya"): the guest is told we
+   * confirm both on WhatsApp, and leadMinutes and surchargeIdr are ignored.
+   */
+  onRequest: boolean;
 };
 
 /** Everything an operator edits from the admin panel, as the site reads it. */

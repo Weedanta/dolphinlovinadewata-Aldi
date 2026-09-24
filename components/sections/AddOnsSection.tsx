@@ -25,8 +25,9 @@ const addOnFrom = (addOn: AddOn): number =>
 export async function AddOnsSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { addOns, pickups } = await getCatalog();
 
-  const cheapestPickup = pickups.length
-    ? Math.min(...pickups.map((area) => area.surchargeIdr))
+  const priced = pickups.filter((area) => !area.onRequest);
+  const cheapestPickup = priced.length
+    ? Math.min(...priced.map((area) => area.surchargeIdr))
     : null;
   const pickupPhoto = pickups.find((area) => area.photoUrl)?.photoUrl ?? null;
   const bookHref = bookingHref(locale);

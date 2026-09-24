@@ -91,6 +91,7 @@ export type Database = {
           blurb_id: string
           boat: string
           created_at: string
+          duration_max_minutes: number
           duration_minutes: number
           excludes: Json
           highlights: Json
@@ -110,6 +111,7 @@ export type Database = {
           blurb_id: string
           boat: string
           created_at?: string
+          duration_max_minutes: number
           duration_minutes: number
           excludes?: Json
           highlights?: Json
@@ -129,6 +131,7 @@ export type Database = {
           blurb_id?: string
           boat?: string
           created_at?: string
+          duration_max_minutes?: number
           duration_minutes?: number
           excludes?: Json
           highlights?: Json
@@ -151,6 +154,7 @@ export type Database = {
           id: string
           is_active: boolean
           lead_minutes: number
+          on_request: boolean
           name: string
           photo_path: string | null
           sort_order: number
@@ -163,6 +167,7 @@ export type Database = {
           id: string
           is_active?: boolean
           lead_minutes: number
+          on_request?: boolean
           name: string
           photo_path?: string | null
           sort_order?: number
@@ -175,6 +180,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           lead_minutes?: number
+          on_request?: boolean
           name?: string
           photo_path?: string | null
           sort_order?: number

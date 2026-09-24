@@ -104,7 +104,7 @@ export function PackageChoiceCard({
           <span className="flex items-center justify-between gap-3">
             <span className={cn("inline-flex items-center gap-1.5 text-[13px]", soft)}>
               <Glyph name="Clock" size={14} className={selected ? "text-shallow" : undefined} />
-              {formatDuration(pkg.durationMinutes, locale)}
+              {formatDuration(pkg.durationMinutes, locale, pkg.durationMaxMinutes)}
             </span>
             <Radio on={selected} className="hidden sm:flex" />
           </span>
