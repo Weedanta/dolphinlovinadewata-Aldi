@@ -18,11 +18,14 @@ describe("lookups", () => {
     expect(packageById(c, "private-all")?.boat).toBe("private");
     expect(packageById(c, "nope")).toBeUndefined();
     expect(packagesForBoat(c, "sharing").map((p) => p.id)).toEqual(["sharing-sunrise"]);
-    expect(packagesForBoat(c, "private")).toHaveLength(4);
+    expect(packagesForBoat(c, "private")).toHaveLength(5);
   });
 
   it("does not sell an add-on for an activity the package already includes", () => {
-    const ids = (id: string) => addOnsForPackage(c, packageById(c, id)!).map((a) => a.id);
+    // The live sheet has no reef extra, so one is put back for this rule.
+    const reef = { ...c.addOns[0], id: "snorkeling", boats: ["private" as const], coversActivity: "snorkeling" as const };
+    const withReef = { ...c, addOns: [reef, ...c.addOns] };
+    const ids = (id: string) => addOnsForPackage(withReef, packageById(c, id)!).map((a) => a.id);
     expect(ids("private-all")).toEqual(["underwater-camera", "breakfast"]);
     expect(ids("private-snorkeling")).not.toContain("snorkeling");
     expect(ids("private-sunrise")).toContain("snorkeling");

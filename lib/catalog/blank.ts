@@ -16,6 +16,7 @@ export function blankPackage(sortOrder: number): PackageInput {
     id: "",
     boat: "private",
     durationMinutes: 120,
+    durationMaxMinutes: 120,
     name: { id: "", en: "" },
     blurb: { id: "", en: "" },
     highlights: [],
@@ -52,6 +53,7 @@ export function blankPickup(sortOrder: number): PickupInput {
     leadMinutes: 30,
     surchargeIdr: 0,
     estimated: false,
+    onRequest: false,
     sortOrder,
     isActive: true,
   };

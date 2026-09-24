@@ -58,7 +58,11 @@ export function buildWhatsAppMessage(
     if (pickup) {
       // Pickup areas are proper nouns, so they are not translated.
       lines.push(`${dict.whatsapp.pickupLine}: ${pickup.name}`);
-      lines.push(`${dict.whatsapp.pickupTimeLine}: ${formatClock(pickupMinutes(pickup))}`);
+      lines.push(
+        `${dict.whatsapp.pickupTimeLine}: ${
+          pickup.onRequest ? dict.hero.onRequestShort : `±${formatClock(pickupMinutes(pickup))}`
+        }`,
+      );
     }
   }
 

@@ -138,7 +138,7 @@ export function quote(selection: Selection, catalog: Catalog): Quote {
     lines,
     chargeablePax: pax,
     totalIdr: lines.reduce((sum, line) => sum + line.totalIdr, 0),
-    hasEstimates: lines.some((line) => line.estimated),
+    hasEstimates: lines.some((line) => line.estimated) || Boolean(pickup?.onRequest),
   };
 }
 

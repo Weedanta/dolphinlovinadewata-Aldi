@@ -32,7 +32,7 @@ export const id = {
     documentation: {
       title: "Foto Trip Lumba-Lumba di Lovina",
       description:
-        "Foto asli dari perjalanan kami di perairan Lovina: kawanan lumba-lumba, terumbu karang, dan kapal yang akan kamu naiki. Bukan foto stok.",
+        "Foto asli dari perjalanan kami di perairan Lovina: kawanan lumba-lumba, terumbu karang, dan kapal yang akan Anda naiki. Bukan foto stok.",
     },
     booking: {
       title: "Pesan Tour Lumba-Lumba Lovina",
@@ -71,7 +71,7 @@ export const id = {
   },
   hero: {
     heading: "Empat jam pertama di laut Lovina.",
-    lede: "Kapal berangkat pukul 06.00. Pilih area penginapanmu, dan kami akan menghitung perkiraan waktu penjemputan agar kamu tidak perlu menebak kapan harus bangun.",
+    lede: "Kapal berangkat pukul 06.00. Pilih area penginapan Anda, dan kami akan menghitung perkiraan waktu penjemputan agar Anda tidak perlu menebak kapan harus bangun.",
     /*
       Tiga babak, masing-masing menjawab pertanyaan yang berbeda: seperti apa
       pengalamannya, bagaimana paginya berjalan, dan apa yang membedakan kami
@@ -82,40 +82,45 @@ export const id = {
       Tidak ada label di atas judul: yang pertama dibaca di layar pertama adalah
       judulnya sendiri.
 
-      Sapaannya "kamu", sama seperti seluruh isi situs. Naskah revisi dari klien
-      memakai "Anda", tapi mencampur keduanya membuat halaman ini terdengar
-      seperti ditulis dua orang yang berbeda.
+      Sapaannya "Anda", sama seperti seluruh isi situs, dan kalimatnya mengikuti
+      naskah revisi klien kata demi kata, termasuk huruf kapitalnya.
     */
     slides: [
       {
-        heading: "Nikmati pesona laut Lovina.",
-        lede: "Jelajahi perairan Lovina dengan perahu lokal, saksikan kehidupan laut dari dekat, lanjut snorkeling, lalu sarapan setelah kembali ke darat.",
+        heading: "Nikmati Pesona Laut Lovina.",
+        lede: "Jelajahi perairan Lovina dengan perahu lokal, saksikan kehidupan laut dari dekat, lanjutkan dengan snorkeling, lalu nikmati sarapan setelah kembali ke darat.",
         primaryCta: "Hitung Harga Trip",
         secondaryCta: "Lihat Semua Paket",
       },
       {
-        heading: "Pagi dimulai lebih awal di laut.",
-        lede: "Perjalanan dimulai pukul 06.00. Kamu tiba di titik kumpul pukul 05.45, naik ke perahu, dan pagimu dimulai dari sana.",
+        heading: "Pagi Dimulai Lebih Awal di Laut.",
+        lede: "Perjalanan dimulai pukul 06.00. Tiba di titik kumpul pukul 05.45, naik ke perahu, dan biarkan perjalanan pagi Anda dimulai.",
         primaryCta: "Lihat Semua Paket",
         secondaryCta: "Lihat Itinerary",
       },
       {
-        heading: "Kami tidak mengejar, kami menunggu.",
-        lede: "Begitu lumba-lumba muncul, mesin kapal kami matikan dan kami menjaga jarak. Kamu bisa menikmati momen yang alami tanpa perlu mengganggu mereka.",
+        heading: "Kami Tidak Mengejar, Kami Menunggu.",
+        lede: "Saat lumba-lumba muncul, mesin kapal kami matikan dan kami menjaga jarak. Anda dapat menikmati momen alami tanpa perlu mengganggu mereka.",
         primaryCta: "Kenali Pengalaman Kami",
         secondaryCta: "Pesan Sekarang",
       },
     ],
-    pickupTitle: "Jam Berapa Kamu Harus Bangun? Kami Hitungkan.",
-    pickupLabel: "Kamu menginap di area mana?",
+    pickupTitle: "Jam Berapa Anda Harus Bangun? Kami Hitungkan.",
+    pickupLabel: "ANDA MENGINAP DI AREA MANA?",
     pickupPlaceholder: "Pilih area penginapan",
-    pickupResultLead: "Sopir menjemput pukul",
+    pickupResultLead: "Perkiraan penjemputan:",
     pickupResultTrail: "dari",
-    pickupIdle: "Pilih area penginapan untuk melihat perkiraan waktu penjemputanmu.",
-    surcharge: "Biaya antar-jemput",
+    pickupIdle: "Pilih area penginapan untuk melihat perkiraan waktu penjemputan Anda.",
+    surcharge: "Estimasi biaya antar-jemput:",
     /* Dikenakan sekali per kendaraan, bukan per orang. */
     surchargeUnit: "/kendaraan",
     surchargeFree: "Tanpa biaya antar-jemput",
+    /* Catatan di bawah hasil penjemputan, kata demi kata dari revisi klien. */
+    pickupNote:
+      "Waktu penjemputan dan biaya antar-jemput merupakan perkiraan dan dapat menyesuaikan dengan lokasi hotel/villa Anda.",
+    /* Untuk "Area Lainnya", yang tidak punya jam dan biaya tetap. */
+    pickupOnRequest: "Waktu penjemputan dan biaya antar-jemput untuk area ini kami konfirmasi via WhatsApp.",
+    onRequestShort: "Konfirmasi via WhatsApp",
     slideLabel: "Gambar",
     factFrom: "Mulai dari",
     /*
@@ -144,19 +149,19 @@ export const id = {
   trust: {
     heading: "Yang sudah pasti",
     items: [
-      { value: "05.45", label: "Waktu Tiba di Titik Kumpul" },
-      { value: "10 orang", label: "Kapasitas Maksimal per Kapal" },
-      { value: "Gratis", label: "Untuk Anak 0–5 Tahun" },
+      { value: "05.45", label: "Waktu tiba di titik kumpul" },
+      { value: "10 orang", label: "Kapasitas maksimal per kapal" },
+      { value: "0–5 tahun", label: "Gratis untuk anak" },
     ],
   },
   packages: {
-    title: "Pilih Pengalamanmu",
-    lede: "Pilih pengalaman yang paling sesuai untuk perjalananmu. Nikmati open trip bersama wisatawan lain atau pilih private trip untuk pengalaman yang lebih leluasa bersama rombonganmu.",
+    title: "Pilih Pengalaman Anda",
+    lede: "Pilih pengalaman yang paling sesuai untuk perjalanan Anda. Nikmati open trip bersama wisatawan lain atau pilih private trip untuk pengalaman yang lebih leluasa bersama rombongan Anda.",
     boatFilterLabel: "Pilih jenis kapal",
     sharingTab: "Open Trip",
     privateTab: "Private Trip",
-    sharingNote: "Semua tamu membayar harga yang sama, jadi datang sendiri pun tetap tanpa biaya tambahan. Kamu akan berbagi kapal dengan tamu lain (total 8 sampai 10 orang), berangkat dan selesai bersama dengan durasi ±2 jam.",
-    privateNote: "Kapal khusus untuk rombonganmu, dan harga per orang makin hemat seiring bertambahnya jumlah rombongan. Kamu bebas memilih jam berangkat antara pukul 06.00 hingga 08.00, begitu juga durasi tripnya.",
+    sharingNote: "Semua tamu membayar harga yang sama, jadi datang sendiri pun tetap tanpa biaya tambahan. Anda akan berbagi kapal dengan tamu lain (total 8 sampai 10 orang), berangkat dan selesai bersama dengan durasi ±2 jam.",
+    privateNote: "Kapal khusus untuk rombongan Anda, dan harga per orang makin hemat seiring bertambahnya jumlah rombongan. Anda bebas memilih jam berangkat antara pukul 06.00 hingga 08.00, begitu juga durasi tripnya.",
     perPerson: "/orang",
     from: "Mulai dari",
     flatRate: "Harga tetap, berapa pun jumlah peserta",
@@ -180,7 +185,7 @@ export const id = {
       "Berangkat bersama wisatawan lain",
     ],
     privatePerks: [
-      "Kapal pribadi untuk rombonganmu",
+      "Kapal pribadi untuk rombongan Anda",
       "Kapten lokal berpengalaman",
       "Perjalanan lebih nyaman dan fleksibel",
     ],
@@ -201,15 +206,15 @@ export const id = {
   },
   addOns: {
     title: "Tambahan",
-    lede: "Centang yang kamu perlukan. Harganya langsung masuk ke ringkasan.",
+    lede: "Centang yang Anda perlukan. Harganya langsung masuk ke ringkasan.",
     perBooking: "per rombongan",
     perPerson: "per orang",
     estimated: "Harga perkiraan, kami konfirmasi lewat WhatsApp",
     unavailable: "Tidak tersedia di open trip",
-    sectionTitle: "Tambahan untuk Perjalananmu",
-    sectionLede: "Lengkapi trip kamu dengan layanan tambahan berikut. Harganya langsung masuk ke ringkasan.",
+    sectionTitle: "Tambahan untuk Perjalanan Anda",
+    sectionLede: "Lengkapi trip Anda dengan layanan tambahan berikut. Harganya langsung masuk ke ringkasan.",
     pickupTitle: "Penjemputan Hotel",
-    pickupBlurb: "Layanan antar-jemput dari hotel atau villa kamu ke titik keberangkatan di Lovina.",
+    pickupBlurb: "Layanan antar-jemput dari hotel atau villa Anda ke titik keberangkatan di Lovina.",
     pickupFree: "Gratis di sekitar Lovina",
     unitPerson: "/orang",
     unitBooking: "/rombongan",
@@ -218,8 +223,8 @@ export const id = {
     contact: "Hubungi Kami",
   },
   itinerary: {
-    title: "Rangkaian Trip Pagimu",
-    lede: "Waktu di bawah merupakan perkiraan untuk rombongan empat orang, dan dapat menyesuaikan dengan kondisi di laut.",
+    title: "Rangkaian Trip Pagi Anda",
+    lede: "Waktu di bawah merupakan perkiraan untuk rombongan empat orang dan dapat menyesuaikan dengan kondisi di laut.",
     /*
       Judul tiap tahap memakai Title Case atas permintaan klien, jadi kolom jam
       dan kolom judulnya terbaca sebagai satu daftar acara, bukan sebagai tujuh
@@ -232,7 +237,7 @@ export const id = {
       swim: { title: "Berenang Bersama Lumba-Lumba", body: "Rasakan sensasi berenang lebih dekat bersama lumba-lumba di perairan Lovina." },
       snorkel: { title: "Snorkeling di Terumbu Karang", body: "Jelajahi keindahan bawah laut Lovina dengan kedalaman sekitar 3–5 meter." },
       /* Sarapan tidak termasuk paket, jadi statusnya dibawa di barisnya sendiri. */
-      meal: { title: "Kembali ke Darat", body: "Sarapan atau makan siang di restoran, sebagai tambahan." },
+      meal: { title: "Kembali ke Darat", body: "Sarapan atau makan siang di restoran - Add-on" },
       hotel: { title: "Kembali ke Hotel", body: "Mandi, berganti pakaian, lalu kembali ke hotel." },
     },
     footnote: "Jamnya bisa bergeser mengikuti cuaca dan ramainya kapal di laut. Kapten yang memutuskan.",
@@ -241,7 +246,7 @@ export const id = {
     title: "Fasilitas Trip Anda",
     lede: "Nikmati perjalanan dengan fasilitas yang telah kami siapkan untuk kenyamanan Anda.",
     safetyTitle: "Keamanan & Kenyamanan",
-    safetyLede: "Kami mengutamakan keamanan dan kenyamananmu selama menikmati perjalanan di laut Lovina.",
+    safetyLede: "Kami mengutamakan keamanan dan kenyamanan Anda selama menikmati perjalanan di laut Lovina.",
     /*
       Delapan kartu, bukan enam. Kamar mandi dan makan di restoran sudah lama
       jadi bagian dari paginya, tapi selama ini hanya muncul di daftar isi
@@ -260,8 +265,8 @@ export const id = {
     safetyItems: {
       jacketEveryone: { title: "Pelampung untuk Semua", body: "Pelampung tersedia untuk setiap penumpang selama perjalanan." },
       capacityLimit: { title: "Kapasitas Dibatasi", body: "Kapasitas kapal dibatasi hingga 10 orang untuk perjalanan yang lebih nyaman." },
-      weatherCall: { title: "Cuaca yang Menentukan", body: "Jika kondisi laut tidak memungkinkan, jadwal trip dapat disesuaikan demi keamananmu." },
-      distanceRule: { title: "Kami Menjaga Jarak", body: "Kami menjaga jarak dan tidak mengejar lumba-lumba agar kamu dapat menikmati momen dengan lebih nyaman." },
+      weatherCall: { title: "Cuaca yang Menentukan", body: "Jika kondisi laut tidak memungkinkan, jadwal trip dapat disesuaikan demi keamanan Anda." },
+      distanceRule: { title: "Kami Menjaga Jarak", body: "Kami menjaga jarak dan tidak mengejar lumba-lumba agar Anda dapat menikmati momen dengan lebih nyaman." },
     },
   },
   policies: {
@@ -275,7 +280,7 @@ export const id = {
   },
   gallery: {
     title: "Dokumentasi Perjalanan",
-    lede: "Abadikan momen bersama lumba-lumba, keindahan laut, dan pengalamanmu selama trip di Lovina.",
+    lede: "Abadikan momen bersama lumba-lumba, keindahan laut, dan pengalaman Anda selama trip di Lovina.",
     cta: "Lihat Dokumentasi",
     filters: {
       all: "Semua",
@@ -315,13 +320,13 @@ export const id = {
   },
   links: {
     title: "Semua Tautan Kami",
-    lede: "Satu halaman berisi semua cara menghubungi dan memesan. Simpan halaman ini kalau kamu ingin membukanya lagi nanti.",
+    lede: "Satu halaman berisi semua cara menghubungi dan memesan. Simpan halaman ini kalau Anda ingin membukanya lagi nanti.",
     whatsapp: "Chat WhatsApp",
     whatsappSub: "Balasan paling cepat, biasanya kurang dari satu jam",
     recommended: "Rekomendasi",
     exploreMore: "Lihat lainnya",
     booking: "Pesan Sekarang / Tanya",
-    bookingSub: "Ceritakan rencanamu, kami bantu atur semuanya",
+    bookingSub: "Ceritakan rencana Anda, kami bantu atur semuanya",
     packages: "Lihat Daftar Harga di Website",
     packagesSub: "Semua paket, detail, dan info terbaru",
     gallery: "Foto Trip",
@@ -333,12 +338,11 @@ export const id = {
     tiktok: "TikTok",
     tiktokSub: "Video pendek dari trip pagi kami",
     reviewUs: "Tulis Ulasan di Google",
-    reviewUsSub: "Kalau pagimu menyenangkan, ulasanmu sangat membantu kami",
+    reviewUsSub: "Kalau pagi Anda menyenangkan, ulasan Anda sangat membantu kami",
   },
   /*
-    Halaman Tentang Kami mengikuti mockup dari klien baris demi baris. Klien
-    menulisnya dengan "Anda"; di sini diganti "kamu" supaya sama dengan
-    seluruh isi situs.
+    Halaman Tentang Kami mengikuti mockup dari klien baris demi baris,
+    termasuk sapaan "Anda".
   */
   about: {
     title: "Tentang Kami",
@@ -346,7 +350,7 @@ export const id = {
     storyTitle: "Kapten Lokal & Perahu Kami",
     story: [
       "Dolphin Lovina Dewata dijalankan oleh keluarga nelayan lokal Lovina yang telah lama mengenal perairan Bali Utara. Setiap perjalanan ditemani kapten lokal berpengalaman yang memahami kondisi laut dan area yang biasa dilalui lumba-lumba.",
-      "Kami menggunakan perahu lokal untuk membawa kamu menikmati laut Lovina dari dekat. Dengan jumlah penumpang yang dibatasi, perjalanan terasa lebih nyaman dan memberikan ruang untuk menikmati setiap momen di laut.",
+      "Kami menggunakan perahu lokal untuk membawa Anda menikmati laut Lovina dari dekat. Dengan jumlah penumpang yang dibatasi, perjalanan terasa lebih nyaman dan memberikan ruang untuk menikmati setiap momen di laut.",
     ],
     storyCta: "Tentang Perjalanan Kami",
     storyCaption: "Perairan Lovina, Bali",
@@ -358,7 +362,7 @@ export const id = {
     whyTitle: "Mengapa Lovina?",
     why: [
       "Lovina menawarkan suasana pagi yang berbeda dari kawasan Bali lainnya. Perairan Bali Utara yang tenang, pemandangan matahari terbit, dan kesempatan melihat lumba-lumba di habitat alaminya menjadikan perjalanan pagi di Lovina sebagai pengalaman yang khas.",
-      "Perjalanan tidak berhenti setelah melihat lumba-lumba. Kamu juga dapat memilih pengalaman berenang bersama lumba-lumba, snorkeling di terumbu karang, atau menikmati semuanya dalam satu perjalanan sesuai paket yang dipilih.",
+      "Perjalanan tidak berhenti setelah melihat lumba-lumba. Anda juga dapat memilih pengalaman berenang bersama lumba-lumba, snorkeling di terumbu karang, atau menikmati semuanya dalam satu perjalanan sesuai paket yang dipilih.",
     ],
     whyPoints: [
       "Suasana laut yang tenang",
@@ -367,17 +371,17 @@ export const id = {
     ],
     whyCaption: "Lumba-lumba di Lovina",
     ctaTitle: "Siap Menjelajahi Lovina?",
-    ctaLede: "Pilih pengalaman yang sesuai dengan perjalananmu dan nikmati pagi yang berbeda di perairan Lovina.",
+    ctaLede: "Pilih pengalaman yang sesuai dengan perjalanan Anda dan nikmati pagi yang berbeda di perairan Lovina.",
     ctaPrimary: "Lihat Paket Trip",
     ctaSecondary: "Pesan Sekarang",
   },
   booking: {
-    title: "Hitung Harga Tripmu",
-    lede: "Tidak ada pembayaran di halaman ini. Kamu tinggal menyusun rinciannya, lalu mengirimkannya ke WhatsApp kami.",
-    pickupModeQuestion: "Cara Kamu Menuju Titik Kumpul",
+    title: "Hitung Harga Trip Anda",
+    lede: "Tidak ada pembayaran di halaman ini. Anda tinggal menyusun rinciannya, lalu mengirimkannya ke WhatsApp kami.",
+    pickupModeQuestion: "Cara Anda Menuju Titik Kumpul",
     pickupModePickup: "Dijemput di Penginapan",
     pickupModeSelf: "Datang Sendiri",
-    pickupSelfNote: "Kamu datang sendiri ke Pantai Kalibukbuk, Lovina, paling lambat pukul 05.45. Tidak ada biaya penjemputan.",
+    pickupSelfNote: "Anda datang sendiri ke Pantai Kalibukbuk, Lovina, paling lambat pukul 05.45. Tidak ada biaya penjemputan.",
     pickupSelfAnswer: "Datang Sendiri ke Titik Kumpul",
     stepDate: "Pilih Tanggal",
     stepPickup: "Daerah Penjemputan",
@@ -399,15 +403,15 @@ export const id = {
       chip cukup menyebut berapa banyak. Ditulis untuk didahului angka.
     */
     chosenCount: "dipilih",
-    stepDateHint: "Pilih tanggal keberangkatan pagimu. Tur lumba-lumba berangkat setiap pagi saat matahari terbit.",
-    stepPickupHint: "Pilih area penginapanmu untuk melihat perkiraan jam jemput dan biaya antar-jemput.",
-    stepPackageHint: "Pilih paket yang sesuai dengan rencana liburanmu. Semua paket berangkat setiap pagi saat matahari terbit.",
+    stepDateHint: "Pilih tanggal keberangkatan pagi Anda. Tur lumba-lumba berangkat setiap pagi saat matahari terbit.",
+    stepPickupHint: "Pilih area penginapan Anda untuk melihat perkiraan jam jemput dan biaya antar-jemput.",
+    stepPackageHint: "Pilih paket yang sesuai dengan rencana liburan Anda. Semua paket berangkat setiap pagi saat matahari terbit.",
     stepReview: "Konfirmasi Pesanan",
-    stepReviewHint: "Berikut rincian pesananmu. Jika sudah sesuai, kirimkan ke WhatsApp kami untuk melanjutkan pemesanan.",
+    stepReviewHint: "Berikut rincian pesanan Anda. Jika sudah sesuai, kirimkan ke WhatsApp kami untuk melanjutkan pemesanan.",
     /* Baris kecil di bawah nomor langkah pada rel, selama langkah itu belum dijawab. */
     trackDate: "Pilih hari keberangkatan",
-    trackPackage: "Pilih paket yang kamu inginkan",
-    trackPickup: "Pilih lokasimu",
+    trackPackage: "Pilih paket yang Anda inginkan",
+    trackPickup: "Pilih lokasi Anda",
     trackAddOns: "Pilih jika ada",
     boatNoteSharing: "Semua paket di sini berbagi kapal dengan tamu lain (open trip).",
     boatNotePrivate: "Semua paket di sini memakai kapal pribadi (private trip).",
@@ -419,7 +423,7 @@ export const id = {
     pickupAreaNote: "Sopir menjemput sekitar pukul {time} dari {area}.",
     pickupFreeChip: "Antar-jemput gratis",
     travelTitle: "Perkiraan Waktu Perjalanan",
-    travelPickup: "Dijemput di penginapanmu",
+    travelPickup: "Dijemput di penginapan Anda",
     travelMeeting: "Tiba di titik kumpul Pantai Kalibukbuk, Lovina",
     travelDeparture: "Kapal berangkat menuju area lumba-lumba",
     moreInfoTitle: "Informasi Tambahan",
@@ -441,17 +445,17 @@ export const id = {
     priceFree: "Gratis",
     reviewNotes: [
       "Rincian ini akan terkirim ke WhatsApp dalam format yang rapi.",
-      "Kamu masih bisa menambahkan catatan atau pertanyaan sebelum mengirim.",
+      "Anda masih bisa menambahkan catatan atau pertanyaan sebelum mengirim.",
     ],
     noPayment: "Tidak ada pembayaran di halaman ini.",
     afterSend: "Setelah pesan terkirim, tim kami segera membalas lewat WhatsApp.",
     stepPaxHint: "Harga per orang makin hemat seiring bertambahnya jumlah rombongan.",
     stepPaxHintFlat: "Harga per orangnya tetap sama, jadi datang sendiri pun tidak ada biaya tambahan.",
-    stepAddOnsHint: "Centang jika ada yang kamu perlukan. Semuanya opsional, dan harganya otomatis masuk ke total.",
+    stepAddOnsHint: "Centang jika ada yang Anda perlukan. Semuanya opsional, dan harganya otomatis masuk ke total.",
     summaryTitle: "Ringkasan",
     summaryEmpty: "Pilih paket dulu untuk melihat perhitungannya.",
     total: "Total",
-    estimatedNote: "Ada beberapa harga perkiraan di rincian ini. Angka pastinya kami konfirmasi lewat WhatsApp sebelum kamu menyetujui apa pun.",
+    estimatedNote: "Ada beberapa harga perkiraan di rincian ini. Angka pastinya kami konfirmasi lewat WhatsApp sebelum Anda menyetujui apa pun.",
     usdNote: "Kurs indikatif. Pembayaran tetap dalam rupiah.",
     adults: "Usia 6 tahun ke atas",
     children: "Anak usia 0 sampai 5 tahun",
@@ -465,7 +469,7 @@ export const id = {
     prevMonth: "Bulan Sebelumnya",
     nextMonth: "Bulan Berikutnya",
     whatsappCta: "Kirim Rincian Ini ke WhatsApp",
-    whatsappHint: "WhatsApp akan terbuka dengan pesan yang sudah tersusun. Kamu masih bisa menyesuaikannya sebelum mengirim.",
+    whatsappHint: "WhatsApp akan terbuka dengan pesan yang sudah tersusun. Anda masih bisa menyesuaikannya sebelum mengirim.",
     meetingTitle: "Titik Kumpul",
     meetingBody: "Harap tiba paling lambat pukul 05.45.",
     openMaps: "Buka di Google Maps",
@@ -477,7 +481,7 @@ export const id = {
     */
     errorTitle: "Masih ada satu langkah yang belum diisi",
     errorDate: "Pilih tanggal tur terlebih dahulu.",
-    errorPickup: "Pilih daerah penginapanmu terlebih dahulu agar perkiraan jam jemput di pesan WhatsApp sudah sesuai.",
+    errorPickup: "Pilih daerah penginapan Anda terlebih dahulu agar perkiraan jam jemput di pesan WhatsApp sudah sesuai.",
   },
   whatsapp: {
     greeting: "Halo Dolphin Lovina Dewata, saya mau tanya soal trip berikut.",
@@ -493,12 +497,11 @@ export const id = {
   },
   /*
     Plat penutup di bawah setiap halaman. Naskahnya dipisahkan dari `booking`
-    supaya judul halaman /booking tidak ikut berubah. Sapaannya tetap "kamu"
-    seperti seluruh isi situs, walau naskah revisi klien menulis "Anda".
+    supaya judul halaman /booking tidak ikut berubah.
   */
   closingCta: {
     title: "Siap Menikmati Trip di Lovina?",
-    lede: "Pilih paket dan jumlah peserta, lalu kirim detail perjalananmu melalui WhatsApp.",
+    lede: "Pilih paket dan jumlah peserta, lalu kirim detail perjalanan Anda melalui WhatsApp.",
     primaryCta: "Hitung Harga Trip",
   },
   footer: {
@@ -523,7 +526,7 @@ export const id = {
     notFoundCode: "404",
     notFoundTitle: "Halaman ini tidak ada",
     notFoundBody:
-      "Tautan yang kamu buka mungkin salah ketik, atau sudah kami pindahkan. Tiga tautan di bawah ini masih berfungsi.",
+      "Tautan yang Anda buka mungkin salah ketik, atau sudah kami pindahkan. Tiga tautan di bawah ini masih berfungsi.",
     notFoundDeparture: "Kapal berikutnya tetap berangkat pukul",
   },
 } as const;

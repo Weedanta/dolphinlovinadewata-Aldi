@@ -14,7 +14,7 @@ export function packageRow(pkg: TourPackage): TableRow {
   return {
     id: pkg.id,
     title: pkg.name.id,
-    subtitle: `${pkg.boat === "sharing" ? "Open trip" : "Kapal pribadi"} · ${formatDuration(pkg.durationMinutes, "id")} · ${price}`,
+    subtitle: `${pkg.boat === "sharing" ? "Open trip" : "Kapal pribadi"} · ${formatDuration(pkg.durationMinutes, "id", pkg.durationMaxMinutes)} · ${price}`,
     isActive: pkg.isActive,
     photoUrl: pkg.photoUrl,
     icon: "Sailboat",
@@ -44,7 +44,9 @@ export function pickupRow(area: PickupArea): TableRow {
   return {
     id: area.id,
     title: area.name,
-    subtitle: `Dijemput pukul ${formatClock(pickupMinutes(area))} · ${fee}`,
+    subtitle: area.onRequest
+      ? "Jam & biaya dikonfirmasi via WhatsApp"
+      : `Dijemput pukul ${formatClock(pickupMinutes(area))} · ${fee}`,
     isActive: area.isActive,
     photoUrl: area.photoUrl,
     icon: "MapPin",
