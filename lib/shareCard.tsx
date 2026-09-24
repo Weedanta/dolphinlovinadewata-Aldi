@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { sharePhotos } from "@/content/gallery";
 import { site } from "@/content/site";
-import type { Locale } from "@/content/types";
+import type { Catalog, Locale } from "@/content/types";
 import { getDictionary } from "@/lib/i18n";
 import type { RouteKey } from "@/lib/routes";
 import { fillPrice, shareCardSize } from "@/lib/seo";
@@ -63,7 +63,7 @@ function loadDisplayFont(): Promise<ArrayBuffer | null> {
   card is drawn outside the page and cannot read the custom properties in
   globals.css.
 */
-async function drawOverlay(locale: Locale, key: RouteKey): Promise<Buffer> {
+async function drawOverlay(locale: Locale, key: RouteKey, catalog: Catalog): Promise<Buffer> {
   const dict = getDictionary(locale);
   const [mark, font] = await Promise.all([
     readFile(path.join(process.cwd(), "public/brand/logo-mark.png")),
@@ -128,7 +128,7 @@ async function drawOverlay(locale: Locale, key: RouteKey): Promise<Buffer> {
               color: "rgba(245,242,234,0.84)",
             }}
           >
-            {fillPrice(dict.share.tagline)}
+            {fillPrice(dict.share.tagline, catalog)}
           </div>
         </div>
       </div>
@@ -145,7 +145,11 @@ async function drawOverlay(locale: Locale, key: RouteKey): Promise<Buffer> {
 }
 
 /** One page's share card in one language, as JPEG bytes. */
-export async function renderShareCard(locale: Locale, key: RouteKey): Promise<Buffer> {
+export async function renderShareCard(
+  locale: Locale,
+  key: RouteKey,
+  catalog: Catalog,
+): Promise<Buffer> {
   const photo = path.join(process.cwd(), "public", sharePhotos[key].src);
-  return composeShareCard(photo, await drawOverlay(locale, key));
+  return composeShareCard(photo, await drawOverlay(locale, key, catalog));
 }

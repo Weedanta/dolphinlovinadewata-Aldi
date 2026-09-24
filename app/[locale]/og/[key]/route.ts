@@ -1,3 +1,4 @@
+import { getCatalog } from "@/lib/catalog";
 import { isLocale, locales } from "@/lib/i18n";
 import { routes, type RouteKey } from "@/lib/routes";
 import { renderShareCard } from "@/lib/shareCard";
@@ -29,7 +30,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/[locale]
     return new Response(null, { status: 404 });
   }
 
-  const card = await renderShareCard(locale, key);
+  const card = await renderShareCard(locale, key, await getCatalog());
   return new Response(new Uint8Array(card), {
     headers: { "Content-Type": "image/jpeg" },
   });

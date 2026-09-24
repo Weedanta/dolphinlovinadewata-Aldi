@@ -1,8 +1,9 @@
 import { photos, sharePhotos } from "@/content/gallery";
-import { packages } from "@/content/packages";
 import { site } from "@/content/site";
-import type { Locale, TourPackage } from "@/content/types";
+import type { Catalog, Locale, TourPackage } from "@/content/types";
 import { photoAlt } from "./altText";
+import { rateRangeIdr } from "./catalog/select";
+import { pickText } from "./catalog/text";
 import { formatMoney } from "./currency";
 import { getDictionary, type Dictionary } from "./i18n";
 import { bookingHref, navLabel, type RouteKey } from "./routes";
@@ -22,9 +23,9 @@ const absolute = (src: string) => `${site.url}${src}`;
 const ref = (id: string) => ({ "@id": id });
 
 /** The spread of every per-person rate on the price list. */
-function priceRange(): string {
-  const rates = packages.flatMap((pkg) => pkg.tiers.map((tier) => tier.pricePerPersonIdr));
-  return `${formatMoney(Math.min(...rates), "IDR")}–${formatMoney(Math.max(...rates), "IDR")}`;
+function priceRange(catalog: Catalog): string {
+  const { low, high } = rateRangeIdr(catalog);
+  return `${formatMoney(low, "IDR")}–${formatMoney(high, "IDR")}`;
 }
 
 /*
@@ -37,7 +38,7 @@ function priceRange(): string {
   domain. A business rating itself is never shown with stars anyway; the
   Google Business Profile is where those stars already count.
 */
-function business(locale: Locale, dict: Dictionary): Node {
+function business(locale: Locale, dict: Dictionary, catalog: Catalog): Node {
   return {
     "@type": "TravelAgency",
     "@id": businessId,
@@ -53,7 +54,7 @@ function business(locale: Locale, dict: Dictionary): Node {
     },
     image: [sharePhotos.home.src, sharePhotos.about.src, sharePhotos.packages.src].map(absolute),
     telephone: `+${site.whatsappNumber}`,
-    priceRange: priceRange(),
+    priceRange: priceRange(catalog),
     currenciesAccepted: "IDR",
     address: {
       "@type": "PostalAddress",
@@ -90,14 +91,14 @@ const pageTypes: Record<RouteKey, string> = {
   links: "WebPage",
 };
 
-function webPage(locale: Locale, dict: Dictionary, key: RouteKey): Node {
+function webPage(locale: Locale, dict: Dictionary, key: RouteKey, catalog: Catalog): Node {
   const url = pageUrl(locale, key);
   const node: Node = {
     "@type": pageTypes[key],
     "@id": `${url}#webpage`,
     url,
     name: pageTitle(locale, key),
-    description: pageDescription(locale, key),
+    description: pageDescription(locale, key, catalog),
     inLanguage: locale,
     isPartOf: ref(websiteId),
     about: ref(businessId),
@@ -138,8 +139,8 @@ function breadcrumb(locale: Locale, dict: Dictionary, key: RouteKey): Node {
   the honest summary of a table where the row you land in depends on how many
   of you come.
 
-  Two packages share the name "Dolphin Watching & Sunrise", so the boat is part
-  of every name.
+  Two packages can share a name ("Dolphin Watching & Sunrise" is sold on both
+  boats), so the boat is part of every name.
 */
 function trip(locale: Locale, dict: Dictionary, pkg: TourPackage): Node {
   const rates = pkg.tiers.map((tier) => tier.pricePerPersonIdr);
@@ -155,8 +156,8 @@ function trip(locale: Locale, dict: Dictionary, pkg: TourPackage): Node {
   return {
     "@type": "TouristTrip",
     "@id": `${site.url}/#trip-${pkg.id}`,
-    name: `${dict.packageNames[pkg.id as keyof Dictionary["packageNames"]]} (${boat})`,
-    description: dict.packageBlurbs[pkg.id as keyof Dictionary["packageBlurbs"]],
+    name: `${pickText(pkg.name, locale)} (${boat})`,
+    description: pickText(pkg.blurb, locale),
     provider: ref(businessId),
     offers:
       low === high
@@ -173,13 +174,13 @@ function trip(locale: Locale, dict: Dictionary, pkg: TourPackage): Node {
  * pages add their breadcrumb. The trips are listed where the packages are
  * shown: the home page and the packages page.
  */
-export function pageStructuredData(locale: Locale, key: RouteKey): Node {
+export function pageStructuredData(locale: Locale, key: RouteKey, catalog: Catalog): Node {
   const dict = getDictionary(locale);
-  const graph: Node[] = [website(), business(locale, dict), webPage(locale, dict, key)];
+  const graph: Node[] = [website(), business(locale, dict, catalog), webPage(locale, dict, key, catalog)];
 
   if (key !== "home") graph.push(breadcrumb(locale, dict, key));
   if (key === "home" || key === "packages") {
-    graph.push(...packages.map((pkg) => trip(locale, dict, pkg)));
+    graph.push(...catalog.packages.map((pkg) => trip(locale, dict, pkg)));
   }
 
   return { "@context": "https://schema.org", "@graph": graph };
