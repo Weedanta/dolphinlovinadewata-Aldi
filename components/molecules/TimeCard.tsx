@@ -32,9 +32,14 @@ export function TimeCard({
         emphasis ? "bg-tide text-foam" : "bg-foam-warm text-ink",
       )}
     >
-      <span className="font-mono text-lg font-bold tracking-tight">
+      {/*
+        Three cards across a phone leave each figure about 56px, so "AM"
+        drops under the digits there. Tight leading keeps it tucked under
+        them rather than floating a full line below.
+      */}
+      <span className="font-mono text-lg font-bold leading-tight tracking-tight">
         {approx ? "±" : null}
-        <TimeStamp minutes={atMinutes} size="lg" className="font-bold" />
+        <TimeStamp minutes={atMinutes} size="lg" className="font-bold leading-tight" />
       </span>
       <span
         className={cn(

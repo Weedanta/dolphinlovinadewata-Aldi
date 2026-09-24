@@ -45,12 +45,29 @@ export function formatMoney(
   return formatUnits(toDisplayUnits(amountIdr, currency, rate), currency);
 }
 
-/** Clock label from minutes after midnight, wrapping past midnight backwards. */
-export function formatClock(minutes: number): string {
+/**
+ * A twelve hour clock reading from minutes after midnight, wrapping past
+ * midnight backwards. The figure and its meridiem come apart so `<TimeStamp>`
+ * can set the "AM" smaller than the digits it follows.
+ */
+export function clockParts(minutes: number): { time: string; meridiem: "AM" | "PM" } {
   const wrapped = ((minutes % 1440) + 1440) % 1440;
   const h = Math.floor(wrapped / 60);
   const m = wrapped % 60;
-  return `${String(h).padStart(2, "0")}.${String(m).padStart(2, "0")}`;
+  return {
+    time: `${String(h % 12 || 12).padStart(2, "0")}.${String(m).padStart(2, "0")}`,
+    meridiem: h < 12 ? "AM" : "PM",
+  };
+}
+
+/**
+ * "05.45 AM". Client revision: every time on the site carries its meridiem,
+ * so a visitor on a twenty-four hour clock and one on a twelve hour clock both
+ * read the same morning.
+ */
+export function formatClock(minutes: number): string {
+  const { time, meridiem } = clockParts(minutes);
+  return `${time} ${meridiem}`;
 }
 
 const hoursLabel = (minutes: number) => {
