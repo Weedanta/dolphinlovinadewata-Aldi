@@ -55,15 +55,15 @@ export function FacilityCard({
       )}
     >
       {/*
-        The flood. Anchored at 3.5rem from each edge, which is the centre of
-        the disc below: 1.75rem of card padding plus half of the 3.5rem disc.
+        The flood. Anchored at 3.125rem from each edge, which is the centre of
+        the tile below: 1.75rem of card padding plus half of the 2.75rem tile.
         240% of the card's width is wide enough that the circle still clears
         the far corner from that off-centre origin.
       */}
       <span
         aria-hidden
         className={cn(
-          "pointer-events-none absolute left-14 top-14 -z-10 aspect-square w-[240%]",
+          "pointer-events-none absolute left-[3.125rem] top-[3.125rem] -z-10 aspect-square w-[240%]",
           "-translate-x-1/2 -translate-y-1/2 scale-0 rounded-full opacity-0",
           "transition-[scale,opacity] duration-700 ease-[var(--ease-spring)]",
           "group-hover:scale-100 group-hover:opacity-100",
@@ -73,7 +73,7 @@ export function FacilityCard({
 
       <span
         className={cn(
-          "flex size-14 items-center justify-center rounded-2xl",
+          "flex size-11 items-center justify-center rounded-xl",
           "transition-[background-color,color,rotate,scale] duration-500 ease-[var(--ease-spring)]",
           "group-hover:-rotate-6 group-hover:scale-110",
           dark
@@ -81,14 +81,14 @@ export function FacilityCard({
             : "bg-tide text-white group-hover:bg-abyss",
         )}
       >
-        <Glyph name={icon} size={24} />
+        <Glyph name={icon} size={21} />
       </span>
 
       <span className="flex flex-col gap-2">
-        <h3 className="font-display text-[1.3rem] leading-snug">{title}</h3>
+        <h3 className="font-display text-[1.15rem] leading-snug">{title}</h3>
         <p
           className={cn(
-            "text-[15px] leading-relaxed transition-colors duration-500 ease-[var(--ease-spring)]",
+            "text-[14px] leading-relaxed transition-colors duration-500 ease-[var(--ease-spring)]",
             dark
               ? "text-foam/70 group-hover:text-foam/90"
               : "text-ink-soft group-hover:text-ink",

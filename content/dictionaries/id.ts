@@ -71,7 +71,7 @@ export const id = {
   },
   hero: {
     heading: "Empat jam pertama di laut Lovina.",
-    lede: "Kapal berangkat pukul 06.00. Pilih area penginapan Anda, dan kami akan menghitung perkiraan waktu penjemputan agar Anda tidak perlu menebak kapan harus bangun.",
+    lede: "Kapal berangkat pukul 06.00 AM. Pilih area penginapan Anda, dan kami akan menghitung perkiraan waktu penjemputan agar Anda tidak perlu menebak kapan harus bangun.",
     /*
       Tiga babak, masing-masing menjawab pertanyaan yang berbeda: seperti apa
       pengalamannya, bagaimana paginya berjalan, dan apa yang membedakan kami
@@ -94,7 +94,7 @@ export const id = {
       },
       {
         heading: "Pagi Dimulai Lebih Awal di Laut.",
-        lede: "Perjalanan dimulai pukul 06.00. Tiba di titik kumpul pukul 05.45, naik ke perahu, dan biarkan perjalanan pagi Anda dimulai.",
+        lede: "Perjalanan dimulai pukul 06.00 AM. Tiba di titik kumpul pukul 05.45 AM, naik ke perahu, dan biarkan perjalanan pagi Anda dimulai.",
         primaryCta: "Lihat Semua Paket",
         secondaryCta: "Lihat Itinerary",
       },
@@ -149,9 +149,9 @@ export const id = {
   trust: {
     heading: "Yang sudah pasti",
     items: [
-      { value: "05.45", label: "Waktu tiba di titik kumpul" },
-      { value: "10 orang", label: "Kapasitas maksimal per kapal" },
-      { value: "0–5 tahun", label: "Gratis untuk anak" },
+      { label: "Tiba di Titik Kumpul", value: "05.45 AM", note: "Kapal berangkat pukul 06.00 AM" },
+      { label: "Kapasitas Maksimal", value: "10 Orang", note: "Per kapal" },
+      { label: "Anak Usia 0–5 Tahun", value: "Gratis", note: "Mulai usia 6 tahun harga normal" },
     ],
   },
   packages: {
@@ -161,7 +161,7 @@ export const id = {
     sharingTab: "Open Trip",
     privateTab: "Private Trip",
     sharingNote: "Semua tamu membayar harga yang sama, jadi datang sendiri pun tetap tanpa biaya tambahan. Anda akan berbagi kapal dengan tamu lain (total 8 sampai 10 orang), berangkat dan selesai bersama dengan durasi ±2 jam.",
-    privateNote: "Kapal khusus untuk rombongan Anda, dan harga per orang makin hemat seiring bertambahnya jumlah rombongan. Anda bebas memilih jam berangkat antara pukul 06.00 hingga 08.00, begitu juga durasi tripnya.",
+    privateNote: "Kapal khusus untuk rombongan Anda, dan harga per orang makin hemat seiring bertambahnya jumlah rombongan. Anda bebas memilih jam berangkat antara pukul 06.00 AM hingga 08.00 AM, begitu juga durasi tripnya.",
     perPerson: "/orang",
     from: "Mulai dari",
     flatRate: "Harga tetap, berapa pun jumlah peserta",
@@ -257,7 +257,7 @@ export const id = {
       captain: { title: "Kapten Lokal", body: "Kapten lokal berpengalaman yang mengenal perairan Lovina." },
       lifeJacket: { title: "Pelampung", body: "Tersedia untuk setiap penumpang dan diperiksa sebelum keberangkatan." },
       snorkelGear: { title: "Alat Snorkeling", body: "Masker, snorkel, dan fin untuk pengalaman snorkeling yang nyaman." },
-      hammock: { title: "Hammock", body: "Tempat bersantai sambil menikmati suasana laut Lovina." },
+      parking: { title: "Parkir Luas", body: "Area parkir luas dan aman untuk kendaraan Anda." },
       coffeeBreak: { title: "Kopi dan Teh", body: "Disediakan sebelum dan setelah trip." },
       shower: { title: "Kamar Mandi & Shower", body: "Tersedia untuk membersihkan diri dan berganti pakaian." },
       meal: { title: "Sarapan / Makan Siang", body: "Nikmati hidangan sebelum/setelah perjalanan di restoran." },
@@ -272,10 +272,10 @@ export const id = {
   policies: {
     title: "Yang Perlu Diketahui Sebelum Memesan",
     items: [
-      { title: "Pembayaran di Hari Keberangkatan", body: "Pembayaran dilakukan pada hari keberangkatan melalui metode yang tersedia." },
-      { title: "Anak Usia 0 sampai 5 Tahun Gratis", body: "Anak usia 0–5 tahun gratis. Mulai usia 6 tahun dikenakan harga normal." },
-      { title: "Titik Kumpul Kami Kirim lewat WhatsApp", body: "Lokasi titik kumpul akan dikirim melalui WhatsApp sehari sebelum keberangkatan." },
-      { title: "Cuaca Bisa Menggeser Jadwal", body: "Jika kondisi cuaca atau laut tidak memungkinkan, jadwal dapat disesuaikan demi keamanan." },
+      { title: "Pembayaran di Hari Keberangkatan", body: "Pembayaran dilakukan pada hari keberangkatan melalui metode pembayaran yang tersedia." },
+      { title: "Anak Usia 0–5 Tahun Gratis", body: "Anak usia 0–5 tahun gratis. Mulai usia 6 tahun dikenakan harga normal." },
+      { title: "Titik Kumpul Mudah Ditemukan", body: "Lokasi titik kumpul tersedia di Google Maps dan dapat diakses langsung melalui website." },
+      { title: "Jadwal Menyesuaikan Kondisi Laut", body: "Jika kondisi cuaca atau laut tidak memungkinkan, jadwal dapat disesuaikan demi keamanan." },
     ],
   },
   gallery: {
@@ -381,7 +381,7 @@ export const id = {
     pickupModeQuestion: "Cara Anda Menuju Titik Kumpul",
     pickupModePickup: "Dijemput di Penginapan",
     pickupModeSelf: "Datang Sendiri",
-    pickupSelfNote: "Anda datang sendiri ke Pantai Kalibukbuk, Lovina, paling lambat pukul 05.45. Tidak ada biaya penjemputan.",
+    pickupSelfNote: "Anda datang sendiri ke Pantai Kalibukbuk, Lovina, paling lambat pukul 05.45 AM. Tidak ada biaya penjemputan.",
     pickupSelfAnswer: "Datang Sendiri ke Titik Kumpul",
     stepDate: "Pilih Tanggal",
     stepPickup: "Daerah Penjemputan",
@@ -464,14 +464,14 @@ export const id = {
     datePresetTomorrow: "Besok",
     datePresetInTwoDays: "Lusa",
     datePresetWeekend: "Akhir Pekan",
-    dateDepartureNote: "Keberangkatan Pagi Hari (05.30–06.00 WITA)",
+    dateDepartureNote: "Keberangkatan Pagi Hari (05.30 AM–06.00 AM WITA)",
     dateSelected: "Tanggal Tur",
     prevMonth: "Bulan Sebelumnya",
     nextMonth: "Bulan Berikutnya",
     whatsappCta: "Kirim Rincian Ini ke WhatsApp",
     whatsappHint: "WhatsApp akan terbuka dengan pesan yang sudah tersusun. Anda masih bisa menyesuaikannya sebelum mengirim.",
     meetingTitle: "Titik Kumpul",
-    meetingBody: "Harap tiba paling lambat pukul 05.45.",
+    meetingBody: "Harap tiba paling lambat pukul 05.45 AM.",
     openMaps: "Buka di Google Maps",
     pickupTimeNote: "Sopir menjemput pukul",
     /*
@@ -507,13 +507,13 @@ export const id = {
   footer: {
     tagline:
       "Trip lumba-lumba dan aktivitas laut saat matahari terbit di Lovina, Bali Utara.",
-    contactTitle: "Hubungi Kami",
-    exploreTitle: "Jelajahi",
+    contactTitle: "HUBUNGI KAMI",
+    exploreTitle: "JELAJAHI",
     whatsapp: "Chat WhatsApp",
     linktree: "Semua Tautan Kami",
     instagram: "Instagram",
     tiktok: "TikTok",
-    meetingPointTitle: "Titik Kumpul",
+    meetingPointTitle: "TITIK KUMPUL",
     rights: "Semua hak dilindungi.",
   },
   common: {

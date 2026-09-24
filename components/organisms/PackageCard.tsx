@@ -138,6 +138,10 @@ export function PackageCard({
         )}
 
         <Stack gap="xs">
+          {/* Bold and in capitals, as the client revision sets it. */}
+          <p className="text-[12.5px] font-bold tracking-[0.06em] text-ink">
+            {dict.packages.includesTitle}
+          </p>
           <Stack gap="xs" as="ul">
             {pkg.includes.map((item, index) => (
               <IncludeItem key={`${index}-${item.id}`} variant="include">
@@ -149,6 +153,9 @@ export function PackageCard({
 
         {pkg.excludes && pkg.excludes.length > 0 ? (
           <Stack gap="xs">
+            <p className="text-[12.5px] font-bold tracking-[0.06em] text-ink">
+              {dict.packages.excludesTitle}
+            </p>
             <Stack gap="xs" as="ul">
               {pkg.excludes.map((item, index) => (
                 <IncludeItem key={`${index}-${item.id}`} variant="exclude">

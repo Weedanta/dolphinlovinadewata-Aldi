@@ -54,7 +54,7 @@ export const en: Dictionary = {
   },
   hero: {
     heading: "The first four hours over the Bali Sea.",
-    lede: "Boats leave at 06.00 and you need to be standing at the meeting point by 05.45. Tell us where you are staying and we will work out what time the driver knocks.",
+    lede: "Boats leave at 06.00 AM and you need to be standing at the meeting point by 05.45 AM. Tell us where you are staying and we will work out what time the driver knocks.",
     slides: [
       {
         heading: "The Lovina sea, up close.",
@@ -64,7 +64,7 @@ export const en: Dictionary = {
       },
       {
         heading: "The morning starts early out here.",
-        lede: "The boat leaves at 06.00. You are at the meeting point by 05.45, you step aboard, and your morning starts from there.",
+        lede: "The boat leaves at 06.00 AM. You are at the meeting point by 05.45 AM, you step aboard, and your morning starts from there.",
         primaryCta: "See All Packages",
         secondaryCta: "See Itinerary",
       },
@@ -107,9 +107,9 @@ export const en: Dictionary = {
   trust: {
     heading: "What is fixed",
     items: [
-      { value: "05.45", label: "Arrival Time at the Meeting Point" },
-      { value: "10 people", label: "Maximum Capacity per Boat" },
-      { value: "Free", label: "For Children 0–5 Years" },
+      { label: "Arrive at the Meeting Point", value: "05.45 AM", note: "The boat leaves at 06.00 AM" },
+      { label: "Maximum Capacity", value: "10 People", note: "Per boat" },
+      { label: "Children Aged 0–5", value: "Free", note: "Full price from age 6" },
     ],
   },
   packages: {
@@ -119,7 +119,7 @@ export const en: Dictionary = {
     sharingTab: "Open Trip",
     privateTab: "Private Trip",
     sharingNote: "Everyone pays the same rate, and travelling alone costs you nothing extra. You share the boat with other guests, 8 to 10 people in all, leaving and returning together on a fixed 2 hour trip.",
-    privateNote: "The boat carries your group only, and the price per person drops as the group grows. You pick the departure between 06.00 and 08.00, and you decide how long to stay out.",
+    privateNote: "The boat carries your group only, and the price per person drops as the group grows. You pick the departure between 06.00 AM and 08.00 AM, and you decide how long to stay out.",
     perPerson: "/person",
     from: "From",
     flatRate: "Fixed rate, regardless of participant count",
@@ -205,7 +205,7 @@ export const en: Dictionary = {
       captain: { title: "Local Captain", body: "An experienced local captain who knows the Lovina water." },
       lifeJacket: { title: "Life Jackets", body: "One for every passenger, checked before we leave the beach." },
       snorkelGear: { title: "Snorkelling Gear", body: "Mask, snorkel and fins, so the reef stop is comfortable." },
-      hammock: { title: "Hammock", body: "Somewhere to sit back and take in the Lovina water." },
+      parking: { title: "Ample Parking", body: "A large, safe parking area for your vehicle." },
       coffeeBreak: { title: "Coffee and Tea", body: "Served before the trip and again afterwards." },
       shower: { title: "Bathroom and Shower", body: "Available for rinsing off and changing after the water." },
       meal: { title: "Breakfast or Lunch", body: "A meal at the restaurant before or after the trip." },
@@ -220,10 +220,10 @@ export const en: Dictionary = {
   policies: {
     title: "Worth Knowing Before You Book",
     items: [
-      { title: "You Pay on the Day", body: "Payment is made on the day of departure using the methods available." },
-      { title: "Children 0 to 5 Travel Free", body: "Children aged 0–5 travel free. From age 6 the normal price applies." },
-      { title: "We Send the Meeting Point on WhatsApp", body: "The meeting point is sent on WhatsApp the day before departure." },
-      { title: "Weather Can Move the Schedule", body: "If the weather or sea conditions do not allow it, the schedule can be adjusted for your safety." },
+      { title: "Payment on the Day of Departure", body: "Payment is made on the day of departure using one of the available payment methods." },
+      { title: "Children Aged 0–5 Travel Free", body: "Children aged 0–5 travel free. From age 6 the normal price applies." },
+      { title: "An Easy Meeting Point to Find", body: "The meeting point is on Google Maps and can be opened straight from this website." },
+      { title: "The Sea Sets the Schedule", body: "If the weather or sea conditions do not allow it, the schedule can be adjusted for your safety." },
     ],
   },
   gallery: {
@@ -325,7 +325,7 @@ export const en: Dictionary = {
     pickupModeQuestion: "How You Will Get to the Meeting Point",
     pickupModePickup: "Hotel Pickup",
     pickupModeSelf: "Come on Your Own",
-    pickupSelfNote: "You make your own way to Pantai Kalibukbuk, Lovina by 05.45. No pickup surcharge applies.",
+    pickupSelfNote: "You make your own way to Pantai Kalibukbuk, Lovina by 05.45 AM. No pickup surcharge applies.",
     pickupSelfAnswer: "Making Own Way to Meeting Point",
     stepDate: "Choose Date",
     stepPickup: "Pickup Area",
@@ -396,14 +396,14 @@ export const en: Dictionary = {
     datePresetTomorrow: "Tomorrow",
     datePresetInTwoDays: "In 2 Days",
     datePresetWeekend: "This Weekend",
-    dateDepartureNote: "Sunrise Departure (05:30–06:00 WITA)",
+    dateDepartureNote: "Sunrise Departure (05:30 AM–06:00 AM WITA)",
     dateSelected: "Tour Date",
     prevMonth: "Previous Month",
     nextMonth: "Next Month",
     whatsappCta: "Send These Details to WhatsApp",
     whatsappHint: "Opens WhatsApp with the message already written. You can still edit it before sending.",
     meetingTitle: "Meeting Point",
-    meetingBody: "You need to arrive by 05.45 at the latest.",
+    meetingBody: "You need to arrive by 05.45 AM at the latest.",
     openMaps: "Open in Google Maps",
     pickupTimeNote: "Your driver arrives at",
     errorTitle: "One step is still empty",
@@ -430,13 +430,13 @@ export const en: Dictionary = {
   footer: {
     tagline:
       "Sunrise dolphin trips and sea activities from Lovina, North Bali.",
-    contactTitle: "Contact",
-    exploreTitle: "Explore",
+    contactTitle: "CONTACT US",
+    exploreTitle: "EXPLORE",
     whatsapp: "Chat on WhatsApp",
     linktree: "All Our Links",
     instagram: "Instagram",
     tiktok: "TikTok",
-    meetingPointTitle: "Meeting Point",
+    meetingPointTitle: "MEETING POINT",
     rights: "All rights reserved.",
   },
   common: {

@@ -56,6 +56,9 @@ export function SiteFooter({
             </Stack>
 
             <Stack gap="sm">
+              <h2 className="text-[12.5px] font-bold tracking-[0.12em] text-foam">
+                {dict.footer.exploreTitle}
+              </h2>
               <Stack gap="xs" as="ul">
                 {[...navKeys, "links" as const].map((key) => (
                   <li key={key}>
@@ -71,6 +74,9 @@ export function SiteFooter({
             </Stack>
 
             <Stack gap="sm">
+              <h2 className="text-[12.5px] font-bold tracking-[0.12em] text-foam">
+                {dict.footer.contactTitle}
+              </h2>
               <Stack gap="xs" as="ul">
                 <li>
                   <a
@@ -118,7 +124,10 @@ export function SiteFooter({
                 </li>
               </Stack>
 
-              <Stack gap="xs" className="pt-2">
+              <Stack gap="xs" className="pt-4">
+                <h2 className="text-[12.5px] font-bold tracking-[0.12em] text-foam">
+                  {dict.footer.meetingPointTitle}
+                </h2>
                 <a
                   href={site.meetingPointMapsUrl}
                   target="_blank"
