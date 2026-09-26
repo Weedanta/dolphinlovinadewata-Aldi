@@ -18,8 +18,8 @@ export function WhyLovina({ dict }: { dict: Dictionary }) {
         <Columns align="center" ratio="wideRight">
           <Reveal from="left">
             <PhotoFrame
-              src="/photos/watching/w1.jpg"
-              alt={photoAlt(dict, "leap")}
+              src="/photos/dokumentasi/07-dolphin.webp"
+              alt={photoAlt(dict, "dolphin")}
               ratio="landscape"
               scrim={false}
               caption={dict.about.whyCaption}

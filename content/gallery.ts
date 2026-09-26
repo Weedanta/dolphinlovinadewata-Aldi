@@ -17,17 +17,28 @@ export type Photo = {
  * space and keep cumulative layout shift at zero.
  */
 export const photos: Photo[] = [
-  { src: "/photos/watching/w2.jpg", width: 1170, height: 1560, category: "watching", altKey: "pod" },
-  { src: "/photos/swimming/s2.jpg", width: 1170, height: 1560, category: "swimming", altKey: "towed" },
-  { src: "/photos/watching/w4.jpeg", width: 736, height: 1349, category: "watching", altKey: "sunriseBoat" },
-  { src: "/photos/snorkeling/sn4.jpeg", width: 736, height: 1104, category: "snorkeling", altKey: "reef" },
-  { src: "/photos/swimming/s1.jpg", width: 780, height: 1040, category: "swimming", altKey: "swimmer" },
-  { src: "/photos/snorkeling/sn2.jpeg", width: 736, height: 920, category: "snorkeling", altKey: "fish" },
-  { src: "/photos/watching/w3.jpeg", width: 735, height: 958, category: "watching", altKey: "horizon" },
-  { src: "/photos/swimming/s3.jpeg", width: 667, height: 1000, category: "swimming", altKey: "surface" },
-  { src: "/photos/snorkeling/sn3.jpeg", width: 735, height: 840, category: "snorkeling", altKey: "coral" },
-  { src: "/photos/swimming/s4.jpg", width: 780, height: 585, category: "swimming", altKey: "hammock" },
-  { src: "/photos/snorkeling/sn1.jpg", width: 669, height: 446, category: "snorkeling", altKey: "shallows" },
+  { src: "/photos/dokumentasi/01-dolphin-watching-swimming.webp", width: 1082, height: 1454, category: "swimming", altKey: "dolphinWatchingSwimming" },
+  { src: "/photos/dokumentasi/02-snorkeling.webp", width: 1169, height: 1345, category: "snorkeling", altKey: "snorkelingShallow" },
+  { src: "/photos/dokumentasi/03-snorkeling-coral-reef.webp", width: 1121, height: 1403, category: "snorkeling", altKey: "snorkelingReef" },
+  { src: "/photos/dokumentasi/04-dolphin-watching-sunrise.webp", width: 1448, height: 1086, category: "watching", altKey: "watchingSunrise" },
+  { src: "/photos/dokumentasi/05-swimming.webp", width: 1084, height: 1451, category: "swimming", altKey: "swimmingOpenSea" },
+  { src: "/photos/dokumentasi/06-swimming-with-dolphin.webp", width: 1100, height: 1430, category: "swimming", altKey: "swimmingWithDolphin" },
+  { src: "/photos/dokumentasi/07-dolphin.webp", width: 1609, height: 978, category: "watching", altKey: "dolphin" },
+  { src: "/photos/dokumentasi/08-snorkeling-at-coral.webp", width: 1448, height: 1086, category: "snorkeling", altKey: "snorkelingAtCoral" },
+  { src: "/photos/dokumentasi/09-swimming-with-dolphins.webp", width: 1047, height: 1503, category: "swimming", altKey: "swimmingDolphinsPod" },
+  { src: "/photos/dokumentasi/10-bintang-laut.webp", width: 1447, height: 1087, category: "snorkeling", altKey: "starfish" },
+  { src: "/photos/dokumentasi/11-suasana-di-atas-kapal.webp", width: 1454, height: 1082, category: "watching", altKey: "boatAtmosphere" },
+  { src: "/photos/dokumentasi/12-snorkeling.webp", width: 736, height: 1104, category: "snorkeling", altKey: "snorkelingTropical" },
+  { src: "/photos/dokumentasi/13-sunrise-dolphins.webp", width: 736, height: 1349, category: "watching", altKey: "sunriseDolphinsView" },
+  { src: "/photos/dokumentasi/14-foto-dengan-teman.webp", width: 1254, height: 1254, category: "watching", altKey: "photoWithFriends" },
+  { src: "/photos/dokumentasi/15-sunrise-dolphins-pagi.webp", width: 1115, height: 1411, category: "watching", altKey: "sunriseDolphinsMorning" },
+  { src: "/photos/dokumentasi/16-sunrise-1.webp", width: 1469, height: 1071, category: "watching", altKey: "sunriseSky" },
+  { src: "/photos/dokumentasi/17-sunrise-2.webp", width: 1104, height: 1425, category: "watching", altKey: "sunriseCoast" },
+  { src: "/photos/dokumentasi/18-ikan-badut-anemon.webp", width: 1254, height: 1254, category: "snorkeling", altKey: "clownfishAnemone" },
+  { src: "/photos/dokumentasi/19-suasana-pagi-hari.webp", width: 1777, height: 885, category: "watching", altKey: "morningCalm" },
+  { src: "/photos/dokumentasi/20-foto-sendiri-di-perahu.webp", width: 1153, height: 1364, category: "watching", altKey: "soloOnBoat" },
+  { src: "/photos/dokumentasi/21-perahu-jukung.webp", width: 1104, height: 1424, category: "watching", altKey: "jukungBoat" },
+  { src: "/photos/dokumentasi/22-foto-keluarga.webp", width: 1786, height: 881, category: "watching", altKey: "familyPhoto" },
 ];
 
 /** The four prints the home page teases the gallery with. */
@@ -46,14 +57,14 @@ export const portraitPhoto = {
  * so the same photograph does not appear twice on one screen.
  */
 export const storyPhoto = {
-  src: "/photos/swimming/s2.jpg",
-  width: 1170,
-  height: 1560,
-  altKey: "towed",
+  src: "/photos/dokumentasi/11-suasana-di-atas-kapal.webp",
+  width: 1454,
+  height: 1082,
+  altKey: "boatAtmosphere",
 } as const;
 
 export type SharePhoto = {
-  /** A JPEG: the card is re-encoded as JPEG, and the hero WebPs are the same pictures. */
+  /** A JPEG or WebP: the card is re-encoded as JPEG, and the hero WebPs are the same pictures. */
   src: string;
   altKey: string;
 };
@@ -73,7 +84,7 @@ export const sharePhotos: Record<RouteKey, SharePhoto> = {
   home: { src: "/photos/hero/slide-1-experience.jpg", altKey: "leap" },
   about: { src: "/photos/hero/slide-3-unique.jpg", altKey: "pod" },
   packages: { src: "/photos/hero/slide-2-journey.jpg", altKey: "morningBoat" },
-  documentation: { src: "/photos/watching/w2.jpg", altKey: "pod" },
+  documentation: { src: "/photos/dokumentasi/04-dolphin-watching-sunrise.webp", altKey: "watchingSunrise" },
   booking: { src: "/photos/hero/slide-1-experience.jpg", altKey: "leap" },
   links: { src: "/photos/background.jpg", altKey: "portrait" },
 };
