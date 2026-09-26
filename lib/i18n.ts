@@ -15,9 +15,9 @@ export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
 
-/** Indonesian visitors default to rupiah, everyone else to dollars. */
-export function defaultCurrency(locale: Locale): Currency {
-  return locale === "id" ? "IDR" : "USD";
+/** Use rupiah for all locales including English. */
+export function defaultCurrency(locale?: Locale): Currency {
+  return locale ? "IDR" : "IDR";
 }
 
 /** Swaps the locale segment of a path, keeping the rest of the route intact. */
