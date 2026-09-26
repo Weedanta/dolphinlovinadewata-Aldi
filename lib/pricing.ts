@@ -9,6 +9,8 @@ export type Selection = {
   /** Children aged 0 to 5 travel free and are excluded from every tier. */
   freeChildren: number;
   addOnIds: string[];
+  /** Custom units per add-on (e.g. breakfast portions). Defaults to pax when omitted. */
+  addOnUnits?: Record<string, number>;
   pickupId: string | null;
   /**
    * Whether we are collecting the guest, or they are making their own way to
@@ -102,17 +104,20 @@ export function quote(selection: Selection, catalog: Catalog): Quote {
 
     if (pax < 1) continue;
 
+    const customUnits = selection.addOnUnits?.[addOn.id];
+    const units = typeof customUnits === "number" && customUnits > 0 ? customUnits : pax;
+
     const unitPrice =
       addOn.pricing.kind === "perPerson"
         ? addOn.pricing.priceIdr
-        : (resolveTier(pax, addOn.pricing.tiers)?.pricePerPersonIdr ?? 0);
+        : (resolveTier(units, addOn.pricing.tiers)?.pricePerPersonIdr ?? 0);
 
     if (unitPrice > 0) {
       lines.push({
         id: `addon:${addOn.id}`,
-        units: pax,
+        units,
         unitPriceIdr: unitPrice,
-        totalIdr: unitPrice * pax,
+        totalIdr: unitPrice * units,
         estimated: addOn.estimated,
       });
     }

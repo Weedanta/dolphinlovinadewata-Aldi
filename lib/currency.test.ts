@@ -13,6 +13,21 @@ describe("toDisplayUnits", () => {
     }
   });
 
+  it("applies a 7% markup when converting to USD", () => {
+    // 100_000 IDR / 17_700 = 5.65. With 7% markup: (100_000 * 1.07) / 17_700 = 6.045 -> Math.ceil = 7
+    expect(toDisplayUnits(100_000, "USD", RATE)).toBe(7);
+    expect(Math.ceil(100_000 / RATE)).toBe(6);
+  });
+
+  it("always rounds fractional dollars up to the next integer (e.g. 3.2 becomes 4)", () => {
+    // Exactly 3.2 USD equivalent
+    const idrEquiv3Point2 = (3.2 * RATE) / 1.07;
+    expect(toDisplayUnits(idrEquiv3Point2, "USD", RATE)).toBe(4);
+    // 3.01 becomes 4
+    const idrEquiv3Point01 = (3.01 * RATE) / 1.07;
+    expect(toDisplayUnits(idrEquiv3Point01, "USD", RATE)).toBe(4);
+  });
+
   it("leaves rupiah exactly as charged", () => {
     expect(toDisplayUnits(25_000, "IDR", RATE)).toBe(25_000);
   });

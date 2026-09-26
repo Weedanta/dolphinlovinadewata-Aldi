@@ -18,12 +18,16 @@ import type { Currency } from "@/content/types";
  * fetched in lib/rates.ts can reach every price on the page. The fallback keeps
  * the pure functions usable from a test without a network.
  */
+/** 7% markup applied when converting IDR to USD. */
+export const USD_MARKUP_FACTOR = 1.07;
+
 export function toDisplayUnits(
   amountIdr: number,
   currency: Currency,
   rate: number = site.usdRate,
 ): number {
-  return currency === "USD" ? Math.ceil(amountIdr / rate) : amountIdr;
+  if (amountIdr <= 0) return 0;
+  return currency === "USD" ? Math.ceil((amountIdr * USD_MARKUP_FACTOR) / rate) : amountIdr;
 }
 
 /** Formats a value that is already in display units. */

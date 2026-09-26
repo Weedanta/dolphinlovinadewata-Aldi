@@ -86,8 +86,14 @@ export function BookingBuilder({
 }) {
   const { locale, currency, usdRate } = usePreferences();
   const catalog = useCatalog();
-  const { selection, setDate, setPackage, setParty, toggleAddOn } =
-    useQuoteSelection();
+  const {
+    selection,
+    setDate,
+    setPackage,
+    setParty,
+    toggleAddOn,
+    setAddOnUnits,
+  } = useQuoteSelection();
 
   /*
     The selection is shared with the rest of the site and lives above this
@@ -513,6 +519,8 @@ export function BookingBuilder({
                       currency={currency}
                       selected={active.addOnIds.includes(addOn.id)}
                       onToggle={() => toggleAddOn(addOn.id)}
+                      units={active.addOnUnits?.[addOn.id] ?? active.pax}
+                      onUnitsChange={(units) => setAddOnUnits(addOn.id, units)}
                     />
                   ))}
                 </ul>

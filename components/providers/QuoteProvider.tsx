@@ -24,6 +24,7 @@ type QuoteValue = {
   /** Sets both halves of the party at once, keeping pax and children in step. */
   setParty: (adults: number, children: number) => void;
   toggleAddOn: (addOnId: string) => void;
+  setAddOnUnits: (addOnId: string, units: number) => void;
   clearAddOns: () => void;
 };
 
@@ -34,6 +35,7 @@ const emptySelection: Selection = {
   pax: 1,
   freeChildren: 0,
   addOnIds: [],
+  addOnUnits: {},
   pickupId: null,
   pickupMode: "pickup",
 };
@@ -151,16 +153,35 @@ export function QuoteProvider({
   }, []);
 
   const toggleAddOn = useCallback((addOnId: string) => {
+    setSelection((prev) => {
+      const isSelected = prev.addOnIds.includes(addOnId);
+      const nextAddOnIds = isSelected
+        ? prev.addOnIds.filter((id) => id !== addOnId)
+        : [...prev.addOnIds, addOnId];
+      const nextUnits = { ...prev.addOnUnits };
+      if (isSelected) {
+        delete nextUnits[addOnId];
+      }
+      return {
+        ...prev,
+        addOnIds: nextAddOnIds,
+        addOnUnits: nextUnits,
+      };
+    });
+  }, []);
+
+  const setAddOnUnits = useCallback((addOnId: string, units: number) => {
     setSelection((prev) => ({
       ...prev,
-      addOnIds: prev.addOnIds.includes(addOnId)
-        ? prev.addOnIds.filter((id) => id !== addOnId)
-        : [...prev.addOnIds, addOnId],
+      addOnUnits: {
+        ...prev.addOnUnits,
+        [addOnId]: Math.max(1, units),
+      },
     }));
   }, []);
 
   const clearAddOns = useCallback(() => {
-    setSelection((prev) => ({ ...prev, addOnIds: [] }));
+    setSelection((prev) => ({ ...prev, addOnIds: [], addOnUnits: {} }));
   }, []);
 
   const value = useMemo(
@@ -174,6 +195,7 @@ export function QuoteProvider({
       setFreeChildren,
       setParty,
       toggleAddOn,
+      setAddOnUnits,
       clearAddOns,
     }),
     [
@@ -186,6 +208,7 @@ export function QuoteProvider({
       setFreeChildren,
       setParty,
       toggleAddOn,
+      setAddOnUnits,
       clearAddOns,
     ],
   );

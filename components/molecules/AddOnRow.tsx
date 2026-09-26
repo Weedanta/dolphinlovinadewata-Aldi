@@ -6,6 +6,7 @@ import type { AddOn, Currency } from "@/content/types";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
 import { addOnPriceLabel, addOnPriceParts } from "@/lib/addonDisplay";
 import { pickText } from "@/lib/catalog/text";
+import { formatMoney } from "@/lib/currency";
 import type { Dictionary } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
@@ -16,6 +17,8 @@ type AddOnRowProps = {
   /** Omit both to render a read only card, as used on the packages page. */
   selected?: boolean;
   onToggle?: () => void;
+  units?: number;
+  onUnitsChange?: (units: number) => void;
 };
 
 /**
@@ -29,6 +32,8 @@ export function AddOnRow({
   currency,
   selected,
   onToggle,
+  units,
+  onUnitsChange,
 }: AddOnRowProps) {
   const { locale, usdRate } = usePreferences();
   const name = pickText(addOn.name, locale);
@@ -78,6 +83,13 @@ export function AddOnRow({
   const parts = addOnPriceParts(addOn, dict, currency, usdRate);
   const soft = on ? "text-foam/75" : "text-ink-soft";
 
+  const currentUnits = units ?? 1;
+  const isPerPerson = addOn.id === "breakfast" || addOn.pricing.kind === "perPerson";
+  const isMultiUnit = on && isPerPerson && currentUnits > 1;
+  const totalPriceIdr = isMultiUnit
+    ? (addOn.pricing.kind === "perPerson" ? addOn.pricing.priceIdr * currentUnits : 0)
+    : 0;
+
   /*
     On the booking page the figure is the thing being decided, so it gets a
     column of its own, large, with its unit under it. On a phone the column
@@ -89,15 +101,31 @@ export function AddOnRow({
         <span className={cn("text-[12px] leading-tight", soft)}>{dict.packages.from}</span>
       ) : null}
       <span className="font-display text-[1.05rem] font-bold leading-tight tabular-nums">
-        {parts.amount}
+        {isMultiUnit ? formatMoney(totalPriceIdr, currency, usdRate) : parts.amount}
       </span>
-      <span className={cn("text-[12px]", soft)}>{parts.unit}</span>
+      <span className={cn("text-[12px]", soft)}>
+        {isMultiUnit ? `${currentUnits} × ${parts.amount}` : parts.unit}
+      </span>
     </span>
   );
 
   return (
     <li>
-      <label
+      <div
+        role="checkbox"
+        aria-checked={on}
+        tabIndex={0}
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest("button")) return;
+          onToggle();
+        }}
+        onKeyDown={(e) => {
+          if ((e.target as HTMLElement).closest("button")) return;
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            onToggle();
+          }
+        }}
         className={cn(
           "flex cursor-pointer items-center gap-3 rounded-[var(--radius-soft)] p-3 sm:gap-4 sm:p-3.5",
           "transition-[background-color,color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
@@ -106,12 +134,6 @@ export function AddOnRow({
             : "bg-foam-warm text-ink hover:-translate-y-0.5 hover:bg-line",
         )}
       >
-        <input
-          type="checkbox"
-          checked={on}
-          onChange={onToggle}
-          className="sr-only"
-        />
         <span
           aria-hidden
           className={cn(
@@ -141,6 +163,50 @@ export function AddOnRow({
               {dict.addOns.estimated}
             </span>
           ) : null}
+
+          {on && onUnitsChange && isPerPerson ? (
+            <div
+              className="mt-2.5 flex flex-wrap items-center gap-2"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span className={cn("text-[12.5px] font-medium", on ? "text-foam/80" : "text-ink-soft")}>
+                {dict.addOns.portions}:
+              </span>
+              <div className="inline-flex items-center rounded-lg border border-line-dark/60 bg-abyss-soft/90 p-0.5 shadow-inner">
+                <button
+                  type="button"
+                  disabled={currentUnits <= 1}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onUnitsChange(Math.max(1, currentUnits - 1));
+                  }}
+                  aria-label="Kurangi porsi"
+                  className="flex size-7 items-center justify-center rounded-md text-foam transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
+                >
+                  <Glyph name="Minus" size={13} />
+                </button>
+                <span className="min-w-8 px-1 text-center font-mono text-[13px] font-bold text-foam tabular-nums">
+                  {currentUnits}
+                </span>
+                <button
+                  type="button"
+                  disabled={currentUnits >= 20}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onUnitsChange(Math.min(20, currentUnits + 1));
+                  }}
+                  aria-label="Tambah porsi"
+                  className="flex size-7 items-center justify-center rounded-md text-foam transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
+                >
+                  <Glyph name="Plus" size={13} />
+                </button>
+              </div>
+              <span className={cn("text-[12.5px]", on ? "text-shallow font-medium" : "text-ink-soft")}>
+                ({currentUnits} {dict.common.people})
+              </span>
+            </div>
+          ) : null}
+
           <span className="mt-1 sm:hidden">{priceBlock}</span>
         </span>
 
@@ -152,7 +218,7 @@ export function AddOnRow({
         >
           {priceBlock}
         </span>
-      </label>
+      </div>
     </li>
   );
 }
