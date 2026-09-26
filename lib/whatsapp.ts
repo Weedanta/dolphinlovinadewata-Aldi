@@ -67,9 +67,17 @@ export function buildWhatsAppMessage(
   }
 
   const chosenAddOns = selection.addOnIds
-    .map((addOnId) => addOnById(catalog, addOnId))
-    .filter((addOn) => addOn !== undefined)
-    .map((addOn) => pickText(addOn.name, locale));
+    .map((addOnId) => {
+      const addOn = addOnById(catalog, addOnId);
+      if (!addOn) return null;
+      const name = pickText(addOn.name, locale);
+      if (addOn.pricing.kind === "perPerson") {
+        const units = selection.addOnUnits?.[addOnId] ?? selection.pax;
+        return `${name} (${units} ${dict.common.people})`;
+      }
+      return name;
+    })
+    .filter((name): name is string => Boolean(name));
 
   if (chosenAddOns.length > 0) {
     lines.push(`${dict.whatsapp.addOnsLine}: ${chosenAddOns.join(", ")}`);

@@ -204,6 +204,28 @@ describe("quote", () => {
     expect(q.totalIdr).toBe(0);
   });
 
+  it("defaults perPerson add-ons like breakfast to pax count", () => {
+    const q = quote({ packageId: "sharing-sunrise", pax: 3, freeChildren: 0, addOnIds: ["breakfast"], pickupId: null, pickupMode: "pickup" });
+    expect(q.lines.find((l) => l.id === "addon:breakfast")?.units).toBe(3);
+    expect(q.totalIdr).toBe(300_000);
+  });
+
+  it("allows configurable individual unit count for breakfast", () => {
+    const q = quote({
+      packageId: "sharing-sunrise",
+      pax: 4,
+      freeChildren: 0,
+      addOnIds: ["breakfast"],
+      addOnUnits: { breakfast: 2 },
+      pickupId: null,
+      pickupMode: "pickup",
+    });
+    const breakfastLine = q.lines.find((l) => l.id === "addon:breakfast");
+    expect(breakfastLine?.units).toBe(2);
+    expect(breakfastLine?.totalIdr).toBe(50_000);
+    expect(q.totalIdr).toBe(350_000);
+  });
+
   it("ignores an unknown add-on rather than throwing", () => {
     const q = quote({ packageId: "sharing-sunrise", pax: 2, freeChildren: 0, addOnIds: ["nope"], pickupId: null, pickupMode: "pickup" });
     expect(q.totalIdr).toBe(150_000);

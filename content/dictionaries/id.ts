@@ -211,6 +211,7 @@ export const id = {
     perPerson: "per orang",
     estimated: "Harga perkiraan, kami konfirmasi lewat WhatsApp",
     unavailable: "Tidak tersedia di open trip",
+    portions: "Jumlah porsi",
     sectionTitle: "Tambahan untuk Perjalanan Anda",
     sectionLede: "Lengkapi trip Anda dengan layanan tambahan berikut. Harganya langsung masuk ke ringkasan.",
     pickupTitle: "Penjemputan Hotel",

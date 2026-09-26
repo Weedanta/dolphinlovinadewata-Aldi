@@ -169,6 +169,7 @@ export const en: Dictionary = {
     perPerson: "per person",
     estimated: "Estimated price, we confirm it on WhatsApp",
     unavailable: "Not available on the open trip",
+    portions: "Portions",
     sectionTitle: "Extras for Your Trip",
     sectionLede: "Round out your trip with these extras. Their price drops straight into your summary.",
     pickupTitle: "Hotel Pickup",
