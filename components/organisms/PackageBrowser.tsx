@@ -89,13 +89,23 @@ export function PackageBrowser({
               </p>
             </Stack>
 
-            <Grid cols={cols} gap="sm" as="div">
-              {shown.map((pkg, index) => (
-                <Reveal key={pkg.id} order={index} className="h-full">
-                  <PackageTile pkg={pkg} dict={dict} locale={locale} currency={currency} />
-                </Reveal>
-              ))}
-            </Grid>
+            {shown.length === 1 ? (
+              <Cluster justify="center" className="w-full">
+                <div className="w-full max-w-sm sm:max-w-md">
+                  <Reveal order={0} className="h-full">
+                    <PackageTile pkg={shown[0]} dict={dict} locale={locale} currency={currency} />
+                  </Reveal>
+                </div>
+              </Cluster>
+            ) : (
+              <Grid cols={cols} gap="sm" as="div">
+                {shown.map((pkg, index) => (
+                  <Reveal key={pkg.id} order={index} className="h-full">
+                    <PackageTile pkg={pkg} dict={dict} locale={locale} currency={currency} />
+                  </Reveal>
+                ))}
+              </Grid>
+            )}
           </Stack>
         </motion.div>
       </AnimatePresence>
