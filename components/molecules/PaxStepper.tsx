@@ -32,7 +32,7 @@ export function PaxStepper({
     >
       <Stack gap="none">
         <span className="text-[15px]">{label}</span>
-        {hint ? <span className="text-xs opacity-55">{hint}</span> : null}
+        {hint ? <span className="text-xs text-ink-soft">{hint}</span> : null}
       </Stack>
 
       <Cluster gap="xs" wrap={false}>

@@ -126,6 +126,11 @@ export type HeroSlide = {
  *
  * Only the first is fetched eagerly. The other two are ordinary lazy images
  * and have ten seconds to arrive before anyone sees them.
+ *
+ * The sources are the JPEG masters, not the WebP copies beside them. next/image
+ * re-encodes whatever it is given, and starting from a file that had already
+ * been through a lossy WebP pass compressed the photograph twice, which is
+ * where most of the softness on the first screen came from.
  */
 /**
  * The ground of the closing call to action on every page: the bow of a jukung
@@ -141,7 +146,7 @@ export const heroSlides = [
       Lovina saat matahari terbit, lumba-lumba melompat lincah di perairan tenang
       dengan latar perbukitan Bali Utara.
     */
-    src: "/photos/hero/slide-1-experience.webp",
+    src: "/photos/hero/slide-1-experience.jpg",
     width: 1920,
     height: 1080,
     altKey: "leap",
@@ -155,7 +160,7 @@ export const heroSlides = [
       Lovina yang tenang pada pukul 06.00 pagi, dengan latar siluet pegunungan
       dan fajar keemasan yang jernih tanpa blur.
     */
-    src: "/photos/hero/slide-2-journey.webp",
+    src: "/photos/hero/slide-2-journey.jpg",
     width: 1920,
     height: 1080,
     altKey: "morningBoat",
@@ -169,7 +174,7 @@ export const heroSlides = [
       permukaan laut di pagi hari, dengan kapal menunggu di kejauhan dengan mesin
       mati ("kami tidak mengejar, kami menunggu").
     */
-    src: "/photos/hero/slide-3-unique.webp",
+    src: "/photos/hero/slide-3-unique.jpg",
     width: 1920,
     height: 1080,
     altKey: "pod",

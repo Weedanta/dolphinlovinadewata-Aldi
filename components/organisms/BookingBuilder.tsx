@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { ActionButton } from "@/components/atoms/ActionButton";
 import { ActionLink } from "@/components/atoms/ActionLink";
@@ -380,7 +380,7 @@ export function BookingBuilder({
         full opacity and only moving means the worst a starved frame can do is
         leave the panel fourteen pixels low.
       */}
-      <motion.div
+      <m.div
         key={stepId}
         initial={{ y: 14 }}
         animate={{ y: 0 }}
@@ -543,7 +543,7 @@ export function BookingBuilder({
             />
           ) : null}
         </BookingStep>
-      </motion.div>
+      </m.div>
 
       {/*
         The running total rides the pickup step only. The package step prices

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "motion/react";
+import { m, type Variants } from "motion/react";
 import { cn } from "@/lib/cn";
 
 type RevealProps = {
@@ -39,7 +39,7 @@ export function Reveal({
   as = "div",
   className,
 }: RevealProps) {
-  const Component = motion[as];
+  const Component = m[as];
   const offset = offsets[from];
 
   const variants: Variants = {

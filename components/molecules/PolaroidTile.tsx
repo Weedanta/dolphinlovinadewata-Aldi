@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type { Photo } from "@/content/gallery";
 import type { Dictionary } from "@/lib/i18n";
 
@@ -33,7 +33,7 @@ export function PolaroidTile({
   const tilt = tilts[index % tilts.length];
 
   return (
-    <motion.figure
+    <m.figure
       initial={false}
       whileHover={{ rotate: 0, y: -10, scale: 1.02, zIndex: 10 }}
       whileFocus={{ rotate: 0, y: -10, scale: 1.02, zIndex: 10 }}
@@ -60,6 +60,6 @@ export function PolaroidTile({
       <figcaption className="px-1 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-soft">
         {caption}
       </figcaption>
-    </motion.figure>
+    </m.figure>
   );
 }

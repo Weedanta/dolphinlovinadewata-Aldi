@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Container } from "@/components/atoms/Container";
-import { Reveal } from "@/components/atoms/Reveal";
 
 /**
  * The opening of an inner page: a photograph under a deep water wash, the
@@ -36,8 +35,14 @@ export function PhotoIntroStage({
       />
       <span aria-hidden className="absolute inset-0 -z-10 bg-scrim-intro" />
 
+      {/*
+        No entrance on the title. It is the page's largest paint, and a Reveal
+        ships it from the server at opacity 0, so the browser could not paint it
+        until the script had hydrated and the spring had played. Lighthouse
+        counted all of that as LCP render delay.
+      */}
       <Container width="wide">
-        <Reveal className="pb-28 pt-32 sm:pb-36 sm:pt-40 lg:pb-40">
+        <div className="pb-28 pt-32 sm:pb-36 sm:pt-40 lg:pb-40">
           <div className="flex max-w-2xl flex-col gap-4">
             <h1 className="font-display text-[clamp(2.75rem,6vw,4.75rem)] leading-[0.96] text-balance">
               {title}
@@ -46,7 +51,7 @@ export function PhotoIntroStage({
               {lede}
             </p>
           </div>
-        </Reveal>
+        </div>
       </Container>
 
       {/* The shoreline: the photograph runs out into the paper of the page. */}

@@ -36,7 +36,8 @@
   --color-foam: #f5f2ea;
   --color-foam-warm: #e8e1d1;
   --color-ink: #0b2038;
-  --color-ink-soft: #46617a;
+  /* #46617a measured 4.46:1 on the sand chips, just under AA; this clears 5:1. */
+  --color-ink-soft: #3f5870;
 
   /*
     Solid rules. Every edge on the site is one of these two, an actual colour
@@ -365,13 +366,19 @@
     The slow drift a hero photograph makes while its slide is on screen. It is
     a transform on the image alone, so nothing around it is laid out again, and
     the scale never returns to 1, which would show the frame edge.
+
+    Kept small on purpose. The photographs are 1920 wide, so every step of zoom
+    is an enlargement of real pixels: the earlier 1.08 to 1.17 blew a full HD
+    frame up past 2200 pixels on a 1920 screen and was a large part of why the
+    hero looked soft. 1.02 to 1.07 still reads as movement and leaves 3.5% of
+    overhang a side, more than the pan ever uses.
   */
   @keyframes hero-drift {
     from {
-      transform: scale(1.08) translate3d(0, 0, 0);
+      transform: scale(1.02) translate3d(0, 0, 0);
     }
     to {
-      transform: scale(1.17) translate3d(-1.4%, -1.6%, 0);
+      transform: scale(1.07) translate3d(-1.2%, -1.4%, 0);
     }
   }
 
