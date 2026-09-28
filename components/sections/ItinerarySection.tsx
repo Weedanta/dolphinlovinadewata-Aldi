@@ -43,7 +43,7 @@ export function ItinerarySection({ dict }: { dict: Dictionary }) {
         />
 
         <Container>
-          <p className="max-w-xl text-[14px] leading-relaxed opacity-55">
+          <p className="max-w-xl text-[14px] leading-relaxed text-ink-soft">
             {dict.itinerary.footnote}
           </p>
         </Container>

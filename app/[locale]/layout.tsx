@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { CatalogProvider } from "@/components/providers/CatalogProvider";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 import { PreferencesProvider } from "@/components/providers/PreferencesProvider";
 import { QuoteProvider } from "@/components/providers/QuoteProvider";
 import { site } from "@/content/site";
@@ -141,7 +142,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <PreferencesProvider locale={locale} usdRate={usdRate}>
           <CatalogProvider catalog={catalog}>
             <QuoteProvider defaultPackageId={defaultPackageId(catalog)}>
-              {children}
+              <MotionProvider>{children}</MotionProvider>
             </QuoteProvider>
           </CatalogProvider>
         </PreferencesProvider>

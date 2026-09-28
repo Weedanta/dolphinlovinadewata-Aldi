@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type { Locale } from "@/content/types";
 import { Flag } from "@/components/atoms/Flag";
 import { cn } from "@/lib/cn";
@@ -54,7 +54,7 @@ export function LocaleToggle({
             )}
           >
             {active ? (
-              <motion.span
+              <m.span
                 layoutId={`locale-pill-${onDark ? "dark" : "light"}`}
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
                 className={cn(

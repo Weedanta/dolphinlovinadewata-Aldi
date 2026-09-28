@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Glyph, type GlyphName } from "@/components/atoms/Glyph";
@@ -124,7 +124,7 @@ export function ItineraryRail({
                [&::-webkit-scrollbar]:hidden`,
         )}
       >
-        <motion.ol
+        <m.ol
           ref={trackRef}
           style={pinned ? { x } : undefined}
           className={cn(
@@ -143,7 +143,7 @@ export function ItineraryRail({
             className="pointer-events-none absolute inset-x-0 top-[1.375rem] h-px bg-line"
           />
           {pinned ? (
-            <motion.span
+            <m.span
               aria-hidden
               style={{ scaleX: beam }}
               className="pointer-events-none absolute inset-x-0 top-[1.375rem] h-px origin-left bg-tide"
@@ -167,7 +167,7 @@ export function ItineraryRail({
               </span>
 
               <article className="flex flex-1 flex-col gap-3 rounded-shell bg-white p-4 shadow-float">
-                <span className="flex items-center gap-2 self-start rounded-full bg-tide/10 px-3 py-1.5 text-tide">
+                <span className="flex items-center gap-2 self-start rounded-full bg-tide/10 px-3 py-1.5 text-tide-deep">
                   <Glyph name="Clock" size={15} />
                   <span className="font-mono text-sm font-semibold tabular-nums">
                     ±
@@ -206,7 +206,7 @@ export function ItineraryRail({
               </article>
             </li>
           ))}
-        </motion.ol>
+        </m.ol>
       </div>
     </div>
   );

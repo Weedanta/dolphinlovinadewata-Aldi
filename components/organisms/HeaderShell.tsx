@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { m, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
 
 /**
@@ -32,7 +32,7 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
   });
 
   return (
-    <motion.div
+    <m.div
       initial={{ y: -24, opacity: 0 }}
       animate={{
         y: 0,
@@ -50,6 +50,6 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
         data-lifted:shadow-lift sm:pl-5"
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

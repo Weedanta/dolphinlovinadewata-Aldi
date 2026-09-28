@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { Glyph } from "@/components/atoms/Glyph";
 import { PackageCard } from "@/components/organisms/PackageCard";
 import type { Currency, Locale, TourPackage } from "@/content/types";
@@ -61,7 +61,7 @@ export function PackageDetailDialog({
       className="m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto overscroll-contain bg-transparent p-0 backdrop:bg-abyss/75"
     >
       {open ? (
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
@@ -76,7 +76,7 @@ export function PackageDetailDialog({
             <Glyph name="X" size={20} />
           </button>
           <PackageCard pkg={pkg} dict={dict} locale={locale} currency={currency} />
-        </motion.div>
+        </m.div>
       ) : null}
     </dialog>
   );

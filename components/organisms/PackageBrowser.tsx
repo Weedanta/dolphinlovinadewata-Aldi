@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { Cluster } from "@/components/atoms/Cluster";
 import { Glyph, type GlyphName } from "@/components/atoms/Glyph";
 import { Grid } from "@/components/atoms/Grid";
@@ -71,7 +71,7 @@ export function PackageBrowser({
       </Cluster>
 
       <AnimatePresence mode="wait">
-        <motion.div
+        <m.div
           key={boat}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -107,7 +107,7 @@ export function PackageBrowser({
               </Grid>
             )}
           </Stack>
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </Stack>
   );

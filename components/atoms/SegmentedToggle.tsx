@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { Glyph, type GlyphName } from "@/components/atoms/Glyph";
 import { cn } from "@/lib/cn";
 
@@ -73,7 +73,7 @@ export function SegmentedToggle<T extends string>({
             )}
           >
             {selected ? (
-              <motion.span
+              <m.span
                 layoutId={`segmented-active-${toggleId}`}
                 className="absolute inset-0 rounded-full bg-abyss"
                 transition={{

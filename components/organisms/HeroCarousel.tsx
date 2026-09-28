@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { motion, type Variants } from "motion/react";
+import { m, type Variants } from "motion/react";
 import { ActionLink } from "@/components/atoms/ActionLink";
 import { Glyph } from "@/components/atoms/Glyph";
 import { Price } from "@/components/atoms/Price";
@@ -103,17 +103,44 @@ export function HeroCarousel({
   dict: Dictionary;
 }) {
   const [index, setIndex] = useState(0);
+  /*
+    Whether the stage has turned over at least once. Until it has, the copy on
+    screen is the copy the server sent, and it is painted as it arrives rather
+    than parked under its masks. The headline is the page's largest paint, so
+    an entrance on the first slide held LCP back until hydration had run and
+    the spring had played: 1.6 s on a phone, measured, for words that were
+    already in the HTML. Every later slide still makes its entrance.
+  */
+  const [turned, setTurned] = useState(false);
+  /*
+    Slides two and three are mounted a beat after the first paint, not with it.
+    Mounted at once they are in the viewport at opacity 0, so the browser
+    fetches them straight away and they compete with the first photograph and
+    the page's scripts for the connection. A timer rather than a frame, for the
+    background tab reason given below; either way they have ten seconds.
+  */
+  const [warm, setWarm] = useState(false);
 
   const slides = dict.hero.slides;
   const count = Math.min(slides.length, heroSlides.length);
 
+  const show = (position: number) => {
+    setTurned(true);
+    setIndex(position);
+  };
+
   useEffect(() => {
-    const timer = window.setTimeout(
-      () => setIndex((current) => (current + 1) % count),
-      HOLD_MS,
-    );
+    const timer = window.setTimeout(() => {
+      setTurned(true);
+      setIndex((current) => (current + 1) % count);
+    }, HOLD_MS);
     return () => window.clearTimeout(timer);
   }, [index, count]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setWarm(true), 2500);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const slide = slides[index];
   const chapter = heroSlides[index];
@@ -136,13 +163,15 @@ export function HeroCarousel({
         justify-end overflow-hidden bg-abyss text-foam"
     >
       {/*
-        All three photographs are mounted at once and cross-faded. The active
+        All three photographs are mounted (the first at once, the other two a
+        beat later -- see `warm`) and cross-faded. The active
         one also drifts: the class is added when the slide becomes current and
         removed when it leaves, which is what restarts the animation on the
         next pass without remounting the image.
       */}
       {heroSlides.slice(0, count).map((photo, position) => {
         const current = position === index;
+        if (!current && !warm && position !== 0) return null;
         return (
           <span
             key={photo.src}
@@ -160,7 +189,7 @@ export function HeroCarousel({
           >
             <span
               className={cn(
-                "absolute inset-0 block scale-[1.08]",
+                "absolute inset-0 block scale-[1.02]",
                 current && "animate-hero-drift",
               )}
             >
@@ -169,7 +198,20 @@ export function HeroCarousel({
                 alt={current ? photoAlt(dict, photo.altKey) : ""}
                 fill
                 priority={position === 0}
-                sizes="100vw"
+                /*
+                  Quality 90 rather than the default 75: this is the one
+                  photograph on the site shown edge to edge, and AVIF keeps it
+                  lighter than the old 75 WebP was.
+
+                  The sizes are for object-cover, not for the width. On any
+                  window taller than 16:9 -- every phone held upright -- the
+                  photograph is cropped to the height, so it is drawn at
+                  177.78vh wide, not 100vw. Asking for 100vw handed an upright
+                  phone a 1200 by 675 file stretched to fill an 800 pixel tall
+                  screen, which is the blur the client saw.
+                */
+                quality={90}
+                sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
                 draggable={false}
                 className="object-cover object-center"
               />
@@ -189,6 +231,7 @@ export function HeroCarousel({
         */}
         <HeroCopy
           key={index}
+          instant={!turned}
           heading={slide.heading}
           lede={slide.lede}
           showPrice={chapter.price}
@@ -314,7 +357,7 @@ export function HeroCarousel({
             <li key={entry.heading}>
               <button
                 type="button"
-                onClick={() => setIndex(position)}
+                onClick={() => show(position)}
                 aria-label={`${dict.hero.slideLabel} ${position + 1}`}
                 aria-current={position === index ? "true" : undefined}
                 className="group flex h-11 w-6 cursor-pointer items-center justify-center"
@@ -352,6 +395,7 @@ export function HeroCarousel({
  * this fresh for every slide, so nothing has to reset it.
  */
 function HeroCopy({
+  instant,
   heading,
   lede,
   showPrice,
@@ -360,6 +404,8 @@ function HeroCopy({
   cheapest,
   locale,
 }: {
+  /** Paint settled from the start: the first slide of a fresh load. */
+  instant: boolean;
   heading: string;
   lede: string;
   showPrice: boolean;
@@ -368,12 +414,13 @@ function HeroCopy({
   cheapest: number;
   locale: Locale;
 }) {
-  const [settled, setSettled] = useState(false);
+  const [settled, setSettled] = useState(instant);
 
   useEffect(() => {
+    if (instant) return;
     const timer = window.setTimeout(() => setSettled(true), 1400);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [instant]);
 
   const words = heading.split(" ");
 
@@ -400,7 +447,7 @@ function HeroCopy({
 
   return (
     <div className="max-w-3xl">
-      <motion.h1
+      <m.h1
         initial="hidden"
         animate="shown"
         variants={line}
@@ -431,26 +478,26 @@ function HeroCopy({
               {settled ? (
                 <span className="inline-block">{body}</span>
               ) : (
-                <motion.span variants={word} className="js-anim inline-block">
+                <m.span variants={word} className="js-anim inline-block">
                   {body}
-                </motion.span>
+                </m.span>
               )}
             </span>
           );
         })}
-      </motion.h1>
+      </m.h1>
 
       {settled ? (
         <p className={ledeClass}>{lede}</p>
       ) : (
-        <motion.p
+        <m.p
           initial="hidden"
           animate="shown"
           variants={fadeLede}
           className={ledeClass}
         >
           {lede}
-        </motion.p>
+        </m.p>
       )}
 
       {/*
@@ -468,14 +515,14 @@ function HeroCopy({
         settled ? (
           <p className={priceClass}>{priceLine}</p>
         ) : (
-          <motion.p
+          <m.p
             initial="hidden"
             animate="shown"
             variants={fadePrice}
             className={priceClass}
           >
             {priceLine}
-          </motion.p>
+          </m.p>
         )
       ) : null}
     </div>

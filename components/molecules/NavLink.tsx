@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { cn } from "@/lib/cn";
 
 /**
@@ -52,7 +52,7 @@ export function NavLink({
       )}
     >
       {active ? (
-        <motion.span
+        <m.span
           layoutId={`nav-capsule-${onDark ? "dark" : "light"}`}
           transition={{ type: "spring", stiffness: 380, damping: 32 }}
           className={cn(

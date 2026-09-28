@@ -38,7 +38,7 @@ export function ReviewCard({
       <Cluster gap="sm" justify="between" className="mt-auto pt-1">
         <Stack gap="none">
           <span className="text-sm font-medium">{review.name}</span>
-          <time dateTime={review.date} className="text-xs opacity-55">
+          <time dateTime={review.date} className="text-xs text-ink-soft">
             {label}
           </time>
         </Stack>
