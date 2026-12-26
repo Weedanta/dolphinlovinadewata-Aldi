@@ -61,17 +61,18 @@ export function QuoteProvider({
     The trip leaves at sunrise, so tomorrow is the answer almost everybody
     wants and the flow opens on it rather than on an empty field.
 
-    It is filled in on mount, not while rendering. Tomorrow can only be worked
-    out from the visitor's own clock, so a `typeof window` branch in the state
-    initialiser -- which is what this was -- hands the server one date and the
-    client another, and React tears the whole tree down when the two disagree.
+    It is filled in on mount, not while rendering. Tomorrow is counted from the
+    day in Lovina, but this provider also wraps prerendered pages, whose HTML
+    can be days old, so a `typeof window` branch in the state initialiser --
+    which is what this was -- hands the server one date and the client another,
+    and React tears the whole tree down when the two disagree.
     That is not a cosmetic warning: the booking flow renders a tick on the date
     step once it is answered and a number before, so the mismatch swapped an
     element for a text node, hydration gave up, and every button on the page
     stopped responding. A mount effect is a frame later and always agrees.
   */
   useEffect(() => {
-    // Seeding state from the client clock is the whole point of this effect,
+    // Seeding state from the live clock is the whole point of this effect,
     // and it runs once. The rule is guarding against render loops, which the
     // empty dependency list and the identity return above both rule out.
     // eslint-disable-next-line react-hooks/set-state-in-effect

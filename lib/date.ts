@@ -23,14 +23,35 @@ export function parseISODate(dateStr: string): {
   return { year: y, month: m, day: d };
 }
 
+/*
+  The boats leave from Lovina, so "today" is the day it is there, whoever is
+  asking. The server runs on UTC and a visitor may be anywhere: read off their
+  own clocks, the two disagree about the date for part of every day.
+*/
+const lovinaDay = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Asia/Makassar",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+/** Today in Lovina. */
 export function getTodayString(): string {
-  return toISODateString(new Date());
+  const parts = Object.fromEntries(
+    lovinaDay.formatToParts(new Date()).map(({ type, value }) => [type, value]),
+  );
+  return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
+/** Moves a calendar day. Worked in UTC, where no day is ever 23 or 25 hours. */
+export function addDays(dateStr: string, days: number): string {
+  const { year, month, day } = parseISODate(dateStr);
+  return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
+}
+
+/** Tomorrow in Lovina. */
 export function getTomorrowString(): string {
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
-  return toISODateString(d);
+  return addDays(getTodayString(), 1);
 }
 
 export function isPastDate(dateStr: string, referenceDateStr = getTodayString()): boolean {
@@ -222,30 +243,29 @@ export type DatePreset = {
   dateString: string;
 };
 
-export function getQuickPresets(locale: Locale): DatePreset[] {
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
+export function getQuickPresets(
+  locale: Locale,
+  todayStr = getTodayString(),
+): DatePreset[] {
+  const tomorrow = addDays(todayStr, 1);
+  const inTwoDays = addDays(todayStr, 2);
 
-  const inTwoDays = new Date();
-  inTwoDays.setDate(inTwoDays.getDate() + 2);
-
-  // Next upcoming Saturday or Sunday
-  const weekend = new Date();
-  const currentDay = weekend.getDay(); // 0 is Sun, 6 is Sat
-  const daysUntilSaturday = (6 - currentDay + 7) % 7 || 7;
-  weekend.setDate(weekend.getDate() + daysUntilSaturday);
+  // The coming Saturday; on a Saturday, the one after.
+  const { year, month, day } = parseISODate(todayStr);
+  const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay(); // 0 is Sun, 6 is Sat
+  const weekend = addDays(todayStr, (6 - weekday + 7) % 7 || 7);
 
   if (locale === "id") {
     return [
-      { id: "tomorrow", label: "Besok", dateString: toISODateString(tomorrow) },
-      { id: "inTwoDays", label: "Lusa", dateString: toISODateString(inTwoDays) },
-      { id: "weekend", label: "Akhir Pekan", dateString: toISODateString(weekend) },
+      { id: "tomorrow", label: "Besok", dateString: tomorrow },
+      { id: "inTwoDays", label: "Lusa", dateString: inTwoDays },
+      { id: "weekend", label: "Akhir Pekan", dateString: weekend },
     ];
   }
 
   return [
-    { id: "tomorrow", label: "Tomorrow", dateString: toISODateString(tomorrow) },
-    { id: "inTwoDays", label: "In 2 days", dateString: toISODateString(inTwoDays) },
-    { id: "weekend", label: "This weekend", dateString: toISODateString(weekend) },
+    { id: "tomorrow", label: "Tomorrow", dateString: tomorrow },
+    { id: "inTwoDays", label: "In 2 days", dateString: inTwoDays },
+    { id: "weekend", label: "This weekend", dateString: weekend },
   ];
 }
