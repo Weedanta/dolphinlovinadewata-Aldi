@@ -1,252 +1,132 @@
 <div align="center">
 
-<img src="public/brand/logo.png" alt="Dolphin Lovina Dewata" width="120" />
+<img src="public/brand/logo.png" alt="Dolphin Lovina Dewata logo" width="110" />
 
 # Dolphin Lovina Dewata
 
-**Website resmi tur lumba-lumba saat matahari terbit di Pantai Lovina, Bali Utara.**
+The website of a sunrise dolphin tour operator in Lovina, North Bali.<br />
+Visitors price their own trip and send the booking over WhatsApp. The operator edits packages and prices without a developer.
 
-Pengunjung bisa melihat paket, menghitung harga sendiri, lalu mengirim pesanan langsung lewat WhatsApp, dalam Bahasa Indonesia maupun Inggris.
+**[Visit the live site →](https://dolphinlovinadewata.com/en)**
 
-[🌐 dolphinlovinadewata.com](https://dolphinlovinadewata.com) ·
-[📸 Instagram](https://www.instagram.com/dolphinlovinadewata/) ·
-[🎵 TikTok](https://www.tiktok.com/@dolphinlovinadewata)
-
-![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-catalog-3ECF8E?logo=supabase&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-tested-6E9F18?logo=vitest&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres_+_RLS-3ECF8E?logo=supabase&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-4-6E9F18?logo=vitest&logoColor=white)
+
+<img src=".github/screenshots/home.webp" alt="Home page: a traditional Balinese boat and dolphins at sunrise, with the starting price and booking buttons" width="100%" />
 
 </div>
 
----
+## About the project
 
-## Daftar Isi
+The operator takes bookings on WhatsApp, and the price of a trip depends on several things at once: open or private boat, group size, extras, and where the guest is staying. The site does that arithmetic. A visitor answers four short steps, sees every line of the total, and opens WhatsApp with the whole order already written out. There is no account to create and nothing is charged online.
 
-- [Fitur Utama](#-fitur-utama)
-- [Halaman](#️-halaman)
-- [Teknologi](#-teknologi)
-- [Mulai Cepat](#-mulai-cepat)
-- [Variabel Lingkungan](#-variabel-lingkungan)
-- [Perintah](#-perintah)
-- [Struktur Proyek](#️-struktur-proyek)
-- [Panel Admin & Katalog](#️-panel-admin--katalog)
-- [Aturan Desain](#-aturan-desain)
-- [Performa](#-performa)
-- [Deploy](#️-deploy)
-- [Dokumentasi Lanjutan](#-dokumentasi-lanjutan)
+Behind it is a small admin panel where the operator changes packages, price tiers, add-ons, pickup areas and photos. A saved change goes live without a redeploy.
 
----
-
-## ✨ Fitur Utama
-
-| | Fitur | Keterangan |
+| Packages | Booking | Gallery |
 |---|---|---|
-| 🌅 | **Hero carousel** | Tiga bab cerita (pengalaman, perjalanan, keunikan), masing-masing dengan foto, judul, dan tombol sendiri. Slide berganti setiap 10 detik. |
-| 🧮 | **Kalkulator harga** | Pilih paket, jumlah orang, add-on, dan area jemput. Total dihitung langsung di browser. |
-| 💬 | **Booking via WhatsApp** | Ringkasan pesanan lengkap langsung terkirim ke WhatsApp operator, tanpa form atau akun. |
-| 🌏 | **Dua bahasa, dua mata uang** | Bahasa Indonesia dan Inggris. Harga dolar memakai kurs live yang diperbarui tiap 12 jam, dengan kurs cadangan kalau sumbernya gagal. |
-| 🛠️ | **Panel admin** | Pemilik bisa mengubah paket, harga, add-on, area jemput, dan foto sendiri di `/admin`, tanpa perlu developer. |
-| 🔍 | **SEO lengkap** | Metadata per halaman, hreflang, sitemap, robots, data terstruktur (JSON-LD), dan gambar OG dinamis. |
-| ♿ | **Aksesibel** | Kontras warna lolos WCAG AA, skip link, label ARIA, dan animasi yang menghormati `prefers-reduced-motion`. |
+| <img src=".github/screenshots/packages.webp" alt="Packages page showing a shared boat trip with its price" /> | <img src=".github/screenshots/booking.webp" alt="Trip builder on its first step, with the date picker open" /> | <img src=".github/screenshots/gallery.webp" alt="Photo gallery with activity filters" /> |
 
----
+## Features
 
-## 🗺️ Halaman
+- **Trip builder.** Date, package and group size, pickup area, then add-ons. Prices follow the group-size tiers, and children aged five and under are free.
+- **WhatsApp handoff.** The finished order becomes a readable message that the guest can still edit before sending.
+- **Indonesian and English.** Every public page exists in both languages. The first visit is matched to the browser's language.
+- **Admin panel.** Email and password login, bilingual fields, a price tier editor, and photo uploads that are compressed in the browser to 2 MB or less.
+- **Search and sharing.** Per-page metadata, hreflang, an image sitemap, JSON-LD for the business and its trips, and a generated share image for each page.
+- **Accessibility.** Skip link, labelled controls, and reduced-motion support.
 
-Semua halaman publik ada di bawah prefix bahasa: `/id/...` atau `/en/...`.
+## Engineering notes
 
-| Rute | Isi |
-|---|---|
-| `/[locale]` | Beranda: hero, jemput, paket, itinerary, fasilitas & keselamatan, galeri, ulasan, kebijakan |
-| `/[locale]/package` | Semua paket (open trip & private) beserta detailnya |
-| `/[locale]/booking` | Pembuat pesanan dan ringkasan harga, lalu kirim ke WhatsApp |
-| `/[locale]/about` | Cerita dan cara kerja operator |
-| `/[locale]/documentation` | Galeri foto perjalanan |
-| `/[locale]/links` | Halaman tautan untuk bio media sosial |
-| `/admin` | Panel admin (Bahasa Indonesia saja, `noindex`, login email + password) |
+**Prices are data, and they stay in sync.** The catalog is read from Supabase through a tagged cache. Saving in the admin panel expires that tag, so the next visit gets the new price in the cards, the trip builder, the page metadata and the structured data together.
 
-Pengalihan bahasa diatur di [`proxy.ts`](proxy.ts) (pengganti middleware di Next.js 16).
-
----
-
-## 🧰 Teknologi
-
-| Lapisan | Pilihan |
-|---|---|
-| Framework | **Next.js 16** (App Router, halaman statis / SSG) |
-| UI | **React 19**, TypeScript mode strict |
-| Styling | **Tailwind CSS v4**: token di `@theme` dalam [`app/globals.css`](app/globals.css), tanpa `tailwind.config.js` |
-| Animasi | **Motion** (Framer Motion) lewat `LazyMotion` + komponen `m` |
-| Ikon | `lucide-react` |
-| Data & auth | **Supabase** (Postgres + Row Level Security + Storage) |
-| Gambar | `next/image` dengan AVIF/WebP, `sharp` |
-| Tes | **Vitest** |
-| Hosting | Vercel |
-
----
-
-## 🚀 Mulai Cepat
-
-**Prasyarat:** Node.js 20+ dan npm.
-
-```bash
-# 1. Clone repositori
-git clone https://github.com/Weedanta/dolphinlovinadewata-Aldi.git
-cd dolphinlovinadewata-Aldi
-
-# 2. Pasang dependensi
-npm install
-
-# 3. Siapkan variabel lingkungan
-cp .env.example .env.local   # lalu isi nilainya
-
-# 4. Jalankan server pengembangan
-npm run dev
+```mermaid
+flowchart LR
+  A[Admin saves] --> B[Server Action<br/>checks admin, validates input]
+  B --> C[(Supabase<br/>Row Level Security)]
+  C --> D[Expire the catalog cache]
+  D --> E[Next visit reads<br/>the new prices]
 ```
 
-Buka [http://localhost:3000](http://localhost:3000). Kamu akan diarahkan ke `/id` atau `/en`.
+**The database decides who can write.** Admin writes run with the signed-in user's own session, and Row Level Security checks that user against an `admins` table. The app contains no service-role key, so a bug in the UI cannot get around the policies.
 
-> **Tanpa Supabase pun situs tetap jalan.** Kalau katalog tidak bisa dibaca, situs memakai [`lib/catalog/seed.ts`](lib/catalog/seed.ts) sebagai cadangan dan mencatat `[catalog] Supabase read failed` di log.
+**An outage does not take the site down.** If Supabase cannot be reached and nothing is cached, the site serves a bundled copy of the catalog and logs a warning.
 
----
+**Pricing is pure and tested.** [`lib/pricing.ts`](lib/pricing.ts) takes a selection and a catalog and returns line items, with no React or network involved. Vitest covers it along with validation, database row mapping, dates, currency formatting and the image compression search.
 
-## 🔐 Variabel Lingkungan
+**The first paint is kept light.** The animation engine loads after hydration, which moved about 130 KB of JavaScript out of the critical path. The stylesheet is inlined, images are served as AVIF or WebP, and nothing above the fold waits for an animation to become visible.
 
-| Variabel | Wajib | Kegunaan |
-|---|:---:|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | ✅ | URL proyek Supabase |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | ✅ | Kunci publik (anon). Aman di browser karena akses diatur oleh RLS |
-| `NEXT_PUBLIC_SITE_URL` | ➖ | Origin kanonik untuk metadata, hreflang, dan sitemap |
-| `NEXT_PUBLIC_USD_RATE` | ➖ | Kurs IDR→USD cadangan kalau kurs live gagal diambil |
-| `GOOGLE_SITE_VERIFICATION` | ➖ | Token verifikasi Google Search Console |
+**Layout lives in components.** Pages and sections are composed from small layout atoms such as `Stack`, `Grid` and `Container`, so spacing rules are defined once instead of being repeated in every page.
 
-Proyek ini **tidak** memakai service-role key. Semua penulisan dari admin berjalan sebagai admin yang sedang login, jadi Row Level Security yang menentukan izinnya.
+## Tech stack
 
----
-
-## 📜 Perintah
-
-| Perintah | Fungsi |
+| Area | Tools |
 |---|---|
-| `npm run dev` | Server pengembangan |
-| `npm run build` | Build produksi |
-| `npm start` | Menjalankan hasil build |
-| `npm test` | Menjalankan seluruh tes Vitest |
-| `npm run test:watch` | Tes dalam mode watch |
-| `npm run lint` | ESLint |
-| `npx tsc --noEmit` | Cek tipe TypeScript |
+| Framework | Next.js 16 (App Router, Server Components, Server Actions), React 19 |
+| Language | TypeScript in strict mode |
+| Styling and motion | Tailwind CSS 4, Motion |
+| Data, auth, storage | Supabase (Postgres, Row Level Security, Auth, Storage) |
+| Testing and linting | Vitest, ESLint |
+| Hosting | Vercel |
 
----
-
-## 🗂️ Struktur Proyek
+## Project structure
 
 ```
 app/
-├── [locale]/            # Situs publik (id / en)
-│   ├── (site)/          # Beranda, package, booking, about, documentation
-│   ├── links/           # Halaman link-in-bio
-│   └── og/              # Gambar Open Graph dinamis
-├── admin/               # Panel admin (root layout sendiri)
-└── globals.css          # Token desain & utilitas
-
-components/              # Arsitektur atomic, 5 lapis
-├── ui/                  # Primitif dasar
-├── atoms/               # Stack, Cluster, Container, Section, Price, Reveal, …
-├── molecules/           # NavLink, PriceTierRow, FacilityCard, PolicyItem, …
-├── organisms/           # HeroCarousel, PickupPicker, PackageCard, QuoteSummary, …
-├── sections/            # Satu bagian halaman utuh
-└── providers/           # Preferences, Catalog, Quote, Motion
-
-content/                 # Konten statis: itinerary, galeri, fasilitas, ulasan, kamus id/en
-lib/                     # Logika murni: pricing, catalog, rates, i18n, seo, whatsapp
-supabase/migrations/     # Skema database & kebijakan RLS
-docs/                    # Arsitektur, sistem desain, panduan admin
+  [locale]/           public site, in /id and /en
+  admin/              admin panel
+components/
+  atoms/              layout and text primitives
+  molecules/          small composed elements
+  organisms/          stateful features such as the trip builder
+  sections/           full page sections
+  admin/              admin forms and tables
+  providers/          locale, catalog, quote and motion context
+content/              dictionaries, gallery, itinerary, reviews
+lib/                  pricing, catalog, SEO, i18n, Supabase clients
+supabase/migrations/  schema, policies and starting data
 ```
 
-> **Aturan penting:** file halaman (`app/**/page.tsx`) dan section (`components/sections/*`) tidak boleh berisi `<div>` mentah atau `className` layout mentah. Semuanya disusun dari atom dan komponen yang sudah ada.
+## Running it locally
 
----
+You need Node.js 20.9 or newer.
 
-## 🛠️ Panel Admin & Katalog
-
-Harga dan paket adalah **data, bukan kode**. Tabel `packages`, `add_ons`, dan `pickup_areas` di Supabase menyimpan nama dan deskripsi dalam dua bahasa, tingkatan harga, daftar yang termasuk dan tidak termasuk, foto, urutan, dan status tampil.
-
-```
-Admin menyimpan  →  Server Action (sebagai admin)  →  RLS mengizinkan
-                 →  updateTag("catalog")  →  cache katalog kedaluwarsa
-                 →  kunjungan berikutnya membaca data baru dari Supabase
+```bash
+git clone https://github.com/Weedanta/dolphinlovinadewata-Aldi.git
+cd dolphinlovinadewata-Aldi
+npm install
+npm run dev
 ```
 
-- Foto paket dikompres di browser sampai **maksimal 2 MB**, lalu diunggah ke bucket `package-photos`.
-- Logika harga (`resolveTier`, `quote`, `chargeablePax`) ada di [`lib/pricing.ts`](lib/pricing.ts) dan diuji dengan Vitest.
-- Panduan lengkap: [docs/ADMIN.md](docs/ADMIN.md).
+Open [http://localhost:3000](http://localhost:3000). The public site runs without any setup, using the bundled catalog.
 
----
+To use the admin panel, connect a Supabase project:
 
-## 🎨 Aturan Desain
+1. Apply the files in [`supabase/migrations`](supabase/migrations) in order.
+2. Copy `.env.example` to `.env.local` and fill in the two values.
+3. Add a user in Supabase Auth, then insert that user's id into the `admins` table.
+4. Sign in at `/admin`.
 
-Palet diambil dari laut, dengan warna yang tegas (tidak pastel):
-
-| Warna | Hex | Dipakai untuk |
+| Variable | Needed for | Purpose |
 |---|---|---|
-| 🟦 Midnight | `#04182E` | Bagian gelap, footer, kartu terpilih |
-| 🔵 Current | `#0B6BD4` | Satu-satunya warna isi, artinya "aksi" |
-| 🩵 Aqua | `#12B5C9` | Centang, tanda, dan aksen di latar gelap |
-| ⬜ Paper | `#F5F2EA` | Latar halaman (dengan `#E8E1D1` sand sebagai latar kedua) |
+| `NEXT_PUBLIC_SUPABASE_URL` | Admin, live catalog | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Admin, live catalog | Public key, limited by Row Level Security |
+| `NEXT_PUBLIC_SITE_URL` | Production | Base address for canonical links and the sitemap |
+| `GOOGLE_SITE_VERIFICATION` | Optional | Google Search Console token |
 
-- Font **Plus Jakarta Sans** untuk semua teks. **Geist Mono** hanya untuk jam dan kode mata uang.
-- Tanpa efek kaca (glassy) dan tanpa tepi putih transparan. Panel dibedakan dengan warna solid dan bayangan.
-- Hanya **satu hero** (di beranda). Halaman lain dibuka dengan `PageIntro`.
-- Animasi hanya pada `transform` dan `opacity`. Konten di atas lipatan (above the fold) tidak boleh disembunyikan saat halaman pertama dimuat.
-
-Detail lengkap: [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md).
-
----
-
-## ⚡ Performa
-
-Beberapa keputusan untuk menjaga Lighthouse tetap tinggi:
-
-- **Halaman statis (SSG)** untuk semua rute publik, tanpa skeleton loading yang menggeser layout.
-- **Gambar AVIF → WebP** lewat `next/image`. Foto hero memakai kualitas 90 tapi tetap lebih ringan dari WebP kualitas 75.
-- **`sizes` yang sadar `object-cover`**, supaya ponsel tegak mendapat resolusi yang cukup tajam.
-- **CSS inline** (`experimental.inlineCss`), jadi tidak ada request CSS yang menahan render.
-- **Mesin animasi dimuat setelah hidrasi** (`LazyMotion`), sehingga sekitar 130 KB JavaScript keluar dari jalur kritis.
-- **Kurs live di-cache 12 jam** oleh Next, jadi hanya satu request per periode.
-
-> Saat menguji dengan Lighthouse, gunakan jendela **Incognito** atau [PageSpeed Insights](https://pagespeed.web.dev). Ekstensi browser ikut terhitung dan bisa menurunkan skor.
-
----
-
-## ☁️ Deploy
-
-Proyek ini dirancang untuk **Vercel**:
-
-1. Impor repositori ke Vercel.
-2. Isi variabel lingkungan dari tabel di atas pada **Project Settings → Environment Variables**.
-3. Jalankan migrasi di [`supabase/migrations/`](supabase/migrations) pada proyek Supabase.
-4. Deploy. Setiap push ke branch produksi akan membangun ulang situs.
-
----
-
-## 📚 Dokumentasi Lanjutan
-
-| Dokumen | Isi |
+| Command | What it does |
 |---|---|
-| [docs/README.md](docs/README.md) | Indeks dokumentasi |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Arsitektur sistem |
-| [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md) | Sistem desain "The Dawn Window" |
-| [docs/ADMIN.md](docs/ADMIN.md) | Panel admin & katalog Supabase |
-| [docs/IMPLEMENTATION-PLAN.md](docs/IMPLEMENTATION-PLAN.md) | Rencana implementasi |
-| [CLAUDE.md](CLAUDE.md) · [AGENTS.md](AGENTS.md) | Aturan untuk AI agent & konvensi Next.js 16 |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm test` | Run the unit tests |
+| `npm run lint` | Run ESLint |
+| `npx tsc --noEmit` | Check types |
 
----
+## Usage
 
-<div align="center">
+This repository is public so the work can be read and reviewed. It has no open source licence, and the brand and photographs are not available for reuse.
 
-Dibuat dengan 🐬 untuk pagi yang tenang di Lovina, Buleleng, Bali.
-
-</div>
+Built by [Weedanta](https://github.com/Weedanta).
