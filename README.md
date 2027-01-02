@@ -34,6 +34,7 @@ Behind it is a small admin panel where the operator changes packages, price tier
 
 - **Trip builder.** Date, package and group size, pickup area, then add-ons. Prices follow the group-size tiers, and children aged five and under are free.
 - **WhatsApp handoff.** The finished order becomes a readable message that the guest can still edit before sending.
+- **Rooms.** A page for the operator's four beachfront rooms, with a filterable photo gallery. Room questions open WhatsApp with the dates and guest count ready to fill in, and the trip builder can ask for a room for the night before or the day of the trip.
 - **Indonesian and English.** Every public page exists in both languages. The first visit is matched to the browser's language.
 - **Admin panel.** Email and password login, bilingual fields, a price tier editor, and photo uploads that are compressed in the browser to 2 MB or less.
 - **Search and sharing.** Per-page metadata, hreflang, an image sitemap, JSON-LD for the business and its trips, and a generated share image for each page.

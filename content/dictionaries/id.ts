@@ -39,6 +39,11 @@ export const id = {
       description:
         "Pesan tour lumba-lumba Lovina: pilih tanggal, paket, dan jumlah orang, lalu kirim rinciannya ke WhatsApp. Pembayaran di hari keberangkatan.",
     },
+    stay: {
+      title: "Penginapan Tepi Pantai Lovina, Bali",
+      description:
+        "Penginapan 4 kamar di pinggir Pantai Lovina, langsung di basecamp Dolphin Lovina Dewata. Kamar ber-AC dengan teras dan taman tepi laut. Tanya via WhatsApp.",
+    },
     links: {
       title: "Semua Tautan Kami",
       description:
@@ -52,11 +57,14 @@ export const id = {
   */
   share: {
     tagline: "Mulai {from}/orang · Pantai Lovina, Bali Utara",
+    /* Halaman penginapan punya baris sendiri, supaya harga trip tidak terbaca sebagai harga kamar. */
+    stayTagline: "4 kamar di basecamp Dolphin Lovina Dewata",
   },
   nav: {
     home: "Beranda",
     about: "Tentang Kami",
     packages: "Paket",
+    stay: "Penginapan",
     documentation: "Dokumentasi",
     booking: "Pesan",
     cta: "Hitung Harga",
@@ -73,9 +81,9 @@ export const id = {
     heading: "Empat jam pertama di laut Lovina.",
     lede: "Kapal berangkat pukul 06.00 AM. Pilih area penginapan Anda, dan kami akan menghitung perkiraan waktu penjemputan agar Anda tidak perlu menebak kapan harus bangun.",
     /*
-      Tiga babak, masing-masing menjawab pertanyaan yang berbeda: seperti apa
-      pengalamannya, bagaimana paginya berjalan, dan apa yang membedakan kami
-      dari kapal lain di pantai yang sama. Judul, foto dan kedua tombolnya
+      Empat babak, masing-masing menjawab pertanyaan yang berbeda: seperti apa
+      pengalamannya, bagaimana paginya berjalan, apa yang membedakan kami dari
+      kapal lain di pantai yang sama, dan di mana Anda bisa menginap. Judul, foto dan kedua tombolnya
       berganti bersama setiap sepuluh detik, jadi tombol di babak perjalanan
       mengantar ke itinerary, bukan ke halaman pemesanan.
 
@@ -103,6 +111,12 @@ export const id = {
         lede: "Saat lumba-lumba muncul, mesin kapal kami matikan dan kami menjaga jarak. Anda dapat menikmati momen alami tanpa perlu mengganggu mereka.",
         primaryCta: "Kenali Pengalaman Kami",
         secondaryCta: "Pesan Sekarang",
+      },
+      {
+        heading: "Menginap di Tepi Laut Lovina.",
+        lede: "Kami juga punya empat kamar di pinggir pantai, langsung di basecamp kami. Titik kumpul trip ada di tempat Anda menginap, jadi tidak perlu berangkat dini hari.",
+        primaryCta: "Lihat Kamar",
+        secondaryCta: "Tanya Kamar via WhatsApp",
       },
     ],
     pickupTitle: "Jam Berapa Anda Harus Bangun? Kami Hitungkan.",
@@ -137,6 +151,10 @@ export const id = {
       coffeeBreak: "Coffee Break Sebelum & Sesudah Trip",
       meal: "Breakfast / Lunch Tersedia",
       shower: "Kamar Mandi & Shower",
+      stayRooms: "4 Kamar di Pinggir Pantai",
+      stayBasecamp: "Langsung di Basecamp Trip",
+      stayAc: "Kamar Ber-AC",
+      stayBathroom: "Kamar Mandi Dalam & Shower",
     },
   },
   schedule: {
@@ -210,7 +228,6 @@ export const id = {
     perBooking: "per rombongan",
     perPerson: "per orang",
     estimated: "Harga perkiraan, kami konfirmasi lewat WhatsApp",
-    unavailable: "Tidak tersedia di open trip",
     portions: "Jumlah porsi",
     sectionTitle: "Tambahan untuk Perjalanan Anda",
     sectionLede: "Lengkapi trip Anda dengan layanan tambahan berikut. Harganya langsung masuk ke ringkasan.",
@@ -288,6 +305,9 @@ export const id = {
       watching: "Melihat Lumba-Lumba",
       swimming: "Berenang",
       snorkeling: "Snorkeling",
+      room: "Kamar",
+      bathroom: "Kamar Mandi",
+      garden: "Teras & Taman",
     },
     empty: "Belum ada foto untuk kategori ini.",
     open: "Perbesar foto",
@@ -333,6 +353,19 @@ export const id = {
       soloOnBoat: "Tamu berpose di haluan perahu jukung dengan latar laut",
       jukungBoat: "Perahu jukung tradisional Bali bersiap di perairan",
       familyPhoto: "Momen liburan keluarga di atas perahu di Lovina",
+      staySeaView: "Pintu kamar terbuka ke taman dan laut Lovina",
+      stayBed: "Tempat tidur besar dengan kepala ranjang kayu ukir",
+      stayTerrace: "Teras kamar dengan dua kursi dan meja kayu",
+      staySeaGarden: "Pohon kamboja dan gapura di taman yang menghadap laut",
+      stayShower: "Kamar mandi dengan shower dan sekat kaca",
+      stayTv: "TV, lemari laci, dan lemari pakaian kayu di dalam kamar",
+      stayDoor: "Kamar terlihat dari teras lewat pintu yang terbuka",
+      stayGarden: "Jalan setapak dan taman di depan deretan kamar",
+      stayBasin: "Wastafel, cermin, dan pengering rambut di kamar mandi",
+      stayGate: "Gapura masuk ke taman penginapan",
+      stayWardrobe: "Lemari pakaian kayu dan AC di dalam kamar",
+      stayFrangipani: "Pohon kamboja di taman dengan laut di belakangnya",
+      stayBathroom: "Wastafel dan toilet duduk di kamar mandi",
     },
   },
   reviews: {
@@ -352,6 +385,8 @@ export const id = {
     bookingSub: "Ceritakan rencana Anda, kami bantu atur semuanya",
     packages: "Lihat Daftar Harga di Website",
     packagesSub: "Semua paket, detail, dan info terbaru",
+    stay: "Penginapan Tepi Pantai",
+    staySub: "4 kamar, langsung di basecamp kami",
     gallery: "Foto Trip",
     gallerySub: "Momen asli dari trip kami",
     maps: "Titik Kumpul di Google Maps",
@@ -367,6 +402,66 @@ export const id = {
     Halaman Tentang Kami mengikuti mockup dari klien baris demi baris,
     termasuk sapaan "Anda".
   */
+  /*
+    Penginapan. Faktanya dari klien: di pinggir pantai, langsung di basecamp
+    Dolphin Lovina Dewata, tersedia 4 kamar. Selebihnya hanya yang terlihat di
+    foto. Harganya sengaja tidak ditulis, karena klien menjawabnya lewat
+    WhatsApp.
+  */
+  stay: {
+    title: "Penginapan di Tepi Laut Lovina",
+    lede: "Empat kamar di pinggir pantai, langsung di basecamp Dolphin Lovina Dewata. Buka pintu kamar, dan laut sudah ada di depan Anda.",
+    storyTitle: "Bangun Pagi Tanpa Perjalanan Jauh",
+    story: [
+      "Trip lumba-lumba kumpul pukul 05.45 AM. Dari Ubud atau Bali Selatan, itu berarti berangkat saat hari masih gelap. Kalau menginap di sini, Anda sudah berada di titik kumpulnya.",
+      "Setelah kembali dari laut, Anda bisa langsung ke kamar untuk mandi dan beristirahat. Sorenya, duduk santai di teras atau berjalan di taman yang menghadap laut.",
+    ],
+    features: [
+      { title: "Di Pinggir Pantai", body: "Laut terlihat langsung dari kamar dan teras Anda." },
+      { title: "Langsung di Basecamp", body: "Trip lumba-lumba berkumpul di tempat yang sama." },
+      { title: "Tersedia 4 Kamar", body: "Jumlahnya terbatas, jadi tanyakan dulu tanggal yang Anda mau." },
+    ],
+    facilitiesTitle: "Fasilitas Kamar",
+    facilitiesLede: "Semuanya sudah tersedia saat Anda datang.",
+    facilities: {
+      terrace: { title: "Teras di Depan Kamar", body: "Ada dua kursi dan satu meja untuk duduk santai." },
+      bed: { title: "Tempat Tidur Besar", body: "Cukup untuk dua orang, dengan lampu tidur di kedua sisi." },
+      ac: { title: "AC", body: "Kamar tetap sejuk, siang maupun malam." },
+      tv: { title: "TV", body: "Bisa ditonton langsung dari tempat tidur." },
+      wardrobe: { title: "Lemari Pakaian", body: "Ada cermin di pintunya, ditambah meja laci untuk barang Anda." },
+      bathroom: { title: "Kamar Mandi Dalam", body: "Ada di dalam kamar, lengkap dengan shower, toilet duduk, dan wastafel." },
+      hairDryer: { title: "Pengering Rambut", body: "Tersedia di kamar mandi, praktis setelah berenang di laut." },
+      garden: { title: "Taman Tepi Laut", body: "Taman hijau tepat di depan kamar, enak untuk jalan santai sambil melihat laut." },
+    },
+    galleryTitle: "Lihat Kamarnya Dulu",
+    galleryLede: "Foto asli kamar, kamar mandi, dan taman kami. Pilih foto untuk memperbesarnya.",
+    ctaTitle: "Mau Menginap Tanggal Berapa?",
+    ctaLede: "Kirim tanggal masuk, tanggal keluar, dan jumlah tamu lewat WhatsApp. Kami kabari kamar yang masih kosong beserta harganya.",
+    ctaPrimary: "Tanya Kamar & Harga",
+    ctaSecondary: "Lihat Paket Trip",
+    teaserTitle: "Menginap di Sini, Paginya Langsung ke Kapal",
+    teaserLede: "Kami juga menyediakan penginapan di basecamp kami. Anda bangun di tepi laut dan sudah berada di titik kumpul trip.",
+    teaserPoints: ["Di pinggir pantai, menghadap laut", "Tersedia 4 kamar ber-AC", "Teras dan kamar mandi dalam"],
+    teaserCta: "Lihat Kamar",
+    /* Penginapan di halaman pesan dan di daftar tambahan. Harganya dijawab lewat chat. */
+    addOnTitle: "Penginapan di Basecamp",
+    addOnBlurb: "Kamar ber-AC di pinggir pantai, langsung di titik kumpul trip.",
+    addOnPrice: "Tanya Harga",
+    addOnPriceVia: "lewat WhatsApp",
+    checkInQuestion: "Mau masuk kapan?",
+    /* H-1 dan hari H dihitung dari tanggal trip, jadi tamu tidak perlu memilih tanggal lagi. */
+    checkIn: {
+      before: { label: "H-1", hint: "Malam sebelum trip", message: "Masuk H-1" },
+      tripDay: { label: "Hari H", hint: "Di hari trip", message: "Masuk hari H" },
+    },
+    addOnPickupNote: "Masuk H-1 berarti paginya Anda sudah di titik kumpul. Kalau tidak perlu dijemput, pilih \"Datang Sendiri\" di langkah Daerah Penjemputan supaya biayanya tidak dihitung.",
+    addOnLine: "Penginapan",
+    addOnPending: "Menyusul",
+    addOnPendingDetail: "Harga dikonfirmasi lewat WhatsApp",
+    addOnSeeRooms: "Lihat kamar penginapan",
+    whatsappMessage:
+      "Halo Dolphin Lovina Dewata, apakah masih ada kamar kosong untuk tanggal ini?\n\nTanggal masuk: \nTanggal keluar: \nJumlah tamu: \n\nKalau masih ada, berapa harga per malamnya? Terima kasih.",
+  },
   about: {
     title: "Tentang Kami",
     lede: "Dolphin Lovina Dewata menghadirkan pengalaman menjelajahi perairan Lovina bersama kapten lokal yang mengenal laut Bali Utara. Dari melihat lumba-lumba saat matahari terbit hingga snorkeling, kami ingin setiap perjalanan terasa nyaman, personal, dan berkesan.",
@@ -517,6 +612,9 @@ export const id = {
     addOnsLine: "Tambahan",
     totalLine: "Perkiraan Total",
     closing: "Apakah pada tanggal tersebut masih tersedia?",
+    stayLine: "Penginapan",
+    stayRequest: "Apakah masih ada kamar kosong, dan berapa harga per malamnya?",
+    totalWithoutStay: "belum termasuk penginapan",
   },
   /*
     Plat penutup di bawah setiap halaman. Naskahnya dipisahkan dari `booking`

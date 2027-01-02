@@ -6,12 +6,13 @@ import { Section } from "@/components/atoms/Section";
 import { Stack } from "@/components/atoms/Stack";
 import { ExtraCard } from "@/components/molecules/ExtraCard";
 import { PriceNote } from "@/components/molecules/PriceNote";
+import { stayAddOnPhoto } from "@/content/stay";
 import type { AddOn, Locale } from "@/content/types";
 import { getCatalog } from "@/lib/catalog";
 import { pickText } from "@/lib/catalog/text";
 import type { Dictionary } from "@/lib/i18n";
 import { lowestRate } from "@/lib/pricing";
-import { bookingHref } from "@/lib/routes";
+import { bookingHref, href } from "@/lib/routes";
 import { whatsAppLink } from "@/lib/whatsapp";
 
 const addOnFrom = (addOn: AddOn): number =>
@@ -19,8 +20,9 @@ const addOnFrom = (addOn: AddOn): number =>
 
 /**
  * What a guest can add to any trip, as cards: the hotel pickup first, because
- * nearly everyone needs it, then each add-on. Photos come from the admin panel;
- * a card without one shows its icon.
+ * nearly everyone needs it, then each add-on, then a room for the night. Photos
+ * come from the admin panel; a card without one shows its icon. The room is the
+ * one card that is not in the catalog, and it leads to its own page.
  */
 export async function AddOnsSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { addOns, pickups } = await getCatalog();
@@ -75,6 +77,18 @@ export async function AddOnsSection({ locale, dict }: { locale: Locale; dict: Di
                 />
               );
             })}
+            <ExtraCard
+              title={dict.stay.addOnTitle}
+              blurb={dict.stay.addOnBlurb}
+              photoUrl={stayAddOnPhoto}
+              icon="BedDouble"
+              fromLabel={dict.packages.from}
+              amountIdr={null}
+              unit=""
+              freeLabel={`${dict.stay.addOnPrice} ${dict.stay.addOnPriceVia}`}
+              href={href(locale, "stay")}
+              actionLabel={dict.stay.addOnSeeRooms}
+            />
           </Grid>
           <PriceNote href={whatsAppLink()} actionLabel={dict.addOns.contact}>
             {dict.addOns.note}

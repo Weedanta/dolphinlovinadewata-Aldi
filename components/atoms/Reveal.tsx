@@ -13,10 +13,16 @@ type RevealProps = {
   className?: string;
 };
 
+/*
+  The right offset has to stay under the phone gutter, which is 20px. An element
+  parked further right than that hangs off the edge of the screen until it is
+  revealed, and the whole page can be dragged sideways. The left has no such
+  limit, because nothing off the left edge can be scrolled to.
+*/
 const offsets = {
   below: { y: 28, x: 0 },
   left: { y: 0, x: -28 },
-  right: { y: 0, x: 28 },
+  right: { y: 0, x: 16 },
 };
 
 /**

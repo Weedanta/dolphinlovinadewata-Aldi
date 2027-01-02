@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { CheckRow } from "@/components/molecules/CheckRow";
 import { Glyph } from "@/components/atoms/Glyph";
 import type { AddOn, Currency } from "@/content/types";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
@@ -110,54 +110,15 @@ export function AddOnRow({
   );
 
   return (
-    <li>
-      <div
-        role="checkbox"
-        aria-checked={on}
-        tabIndex={0}
-        onClick={(e) => {
-          if ((e.target as HTMLElement).closest("button")) return;
-          onToggle();
-        }}
-        onKeyDown={(e) => {
-          if ((e.target as HTMLElement).closest("button")) return;
-          if (e.key === " " || e.key === "Enter") {
-            e.preventDefault();
-            onToggle();
-          }
-        }}
-        className={cn(
-          "flex cursor-pointer items-center gap-3 rounded-[var(--radius-soft)] p-3 sm:gap-4 sm:p-3.5",
-          "transition-[background-color,color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
-          on
-            ? "bg-abyss text-foam shadow-lift"
-            : "bg-foam-warm text-ink hover:-translate-y-0.5 hover:bg-line",
-        )}
-      >
-        <span
-          aria-hidden
-          className={cn(
-            "flex size-6 shrink-0 items-center justify-center rounded-md border-2",
-            on ? "border-shallow bg-shallow text-abyss" : "border-line bg-white text-transparent",
-          )}
-        >
-          <Glyph name="Check" size={15} />
-        </span>
-
-        {/* The photo from the admin panel, or the add-on icon when there is none. */}
-        <span className="relative aspect-4/3 w-20 shrink-0 overflow-hidden rounded-xl bg-white sm:w-28">
-          {addOn.photoUrl ? (
-            <Image src={addOn.photoUrl} alt="" fill sizes="112px" className="object-cover" />
-          ) : (
-            <span aria-hidden className="absolute inset-0 flex items-center justify-center text-tide">
-              <Glyph name={addOn.icon} size={26} />
-            </span>
-          )}
-        </span>
-
-        <span className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="font-display text-[1.02rem] font-bold leading-snug">{name}</span>
-          <span className={cn("text-[13.5px] leading-relaxed", soft)}>{blurb}</span>
+    <CheckRow
+      on={on}
+      onToggle={onToggle}
+      title={name}
+      blurb={blurb}
+      photoUrl={addOn.photoUrl}
+      icon={addOn.icon}
+      price={priceBlock}
+    >
           {addOn.estimated ? (
             <span className={cn("text-xs", on ? "text-foam/55" : "text-ink-soft")}>
               {dict.addOns.estimated}
@@ -206,19 +167,6 @@ export function AddOnRow({
               </span>
             </div>
           ) : null}
-
-          <span className="mt-1 sm:hidden">{priceBlock}</span>
-        </span>
-
-        <span
-          className={cn(
-            "hidden w-32 shrink-0 self-stretch items-center justify-end border-l pl-4 sm:flex",
-            on ? "border-line-dark" : "border-line",
-          )}
-        >
-          {priceBlock}
-        </span>
-      </div>
-    </li>
+    </CheckRow>
   );
 }

@@ -2,11 +2,16 @@ import type { RouteKey } from "@/lib/routes";
 
 export type GalleryCategory = "watching" | "swimming" | "snorkeling";
 
+/** The filters on the rooms page, whose photographs live in content/stay.ts. */
+export type StayCategory = "room" | "bathroom" | "garden";
+
+export type PhotoCategory = GalleryCategory | StayCategory;
+
 export type Photo = {
   src: string;
   width: number;
   height: number;
-  category: GalleryCategory;
+  category: PhotoCategory;
   /** Alt text key, resolved per locale in the dictionary. */
   altKey: string;
 };
@@ -76,7 +81,8 @@ export type SharePhoto = {
  * Each page gets the photograph that argues what the page is for, rather than
  * one card for the whole site: the leap for the offer and the booking, the
  * boats waiting at a distance for how we approach a pod, the bow at dawn for
- * the price list, one of the client's own frames for the gallery. The card is
+ * the price list, the room with its doors open to the sea for the rooms, one of
+ * the client's own frames for the gallery. The card is
  * cut from the middle of each, so every subject here sits in its photograph's
  * middle band.
  */
@@ -84,6 +90,7 @@ export const sharePhotos: Record<RouteKey, SharePhoto> = {
   home: { src: "/photos/hero/slide-1-experience.jpg", altKey: "leap" },
   about: { src: "/photos/hero/slide-3-unique.jpg", altKey: "pod" },
   packages: { src: "/photos/hero/slide-2-journey.jpg", altKey: "morningBoat" },
+  stay: { src: "/photos/hero/slide-4-stay.jpg", altKey: "staySeaView" },
   documentation: { src: "/photos/dokumentasi/04-dolphin-watching-sunrise.webp", altKey: "watchingSunrise" },
   booking: { src: "/photos/hero/slide-1-experience.jpg", altKey: "leap" },
   links: { src: "/photos/background.jpg", altKey: "portrait" },
@@ -91,14 +98,24 @@ export const sharePhotos: Record<RouteKey, SharePhoto> = {
 
 export const galleryCategories: GalleryCategory[] = ["watching", "swimming", "snorkeling"];
 
-/** Where one of a hero chapter's two buttons goes. `hash` scrolls the home page. */
-export type HeroDestination = { route: RouteKey; hash?: string };
+/**
+ * Where one of a hero chapter's two buttons goes. `hash` scrolls the home page.
+ * A room is not something the site can price, so that chapter's second button
+ * opens WhatsApp with the question already written.
+ */
+export type HeroDestination =
+  | { route: RouteKey; hash?: string }
+  | { whatsapp: "stay" };
 
 export type HeroSlide = {
   src: string;
   width: number;
   height: number;
   altKey: string;
+  /** CSS object-position, for a picture whose subject is not in its middle. */
+  position?: string;
+  /** Which four facts sit under the copy: what the trip comes with, or the room. */
+  highlights: "trip" | "stay";
   /** Whether the starting rate is set under the paragraph on this chapter. */
   price: boolean;
   primary: HeroDestination;
@@ -106,12 +123,13 @@ export type HeroSlide = {
 };
 
 /**
- * The three chapters the home hero cycles through, one every ten seconds.
+ * The four chapters the home hero cycles through, one every ten seconds.
  *
- * The client asked for the hero to argue three separate things rather than
- * narrate one morning three times over: what the trip is (the experience), how
- * the morning runs (the journey), and what this operator does that the other
- * boats on the same beach do not (waiting instead of chasing). So a chapter is
+ * The client asked for the hero to argue separate things rather than narrate
+ * one morning several times over: what the trip is (the experience), how the
+ * morning runs (the journey), what this operator does that the other boats on
+ * the same beach do not (waiting instead of chasing), and, added later, that
+ * there are rooms to let where the boats leave from. So a chapter is
  * a photograph, two destinations, and the question of whether the price belongs
  * on it. The words for each are in the dictionary, in this order.
  *
@@ -124,7 +142,7 @@ export type HeroSlide = {
  * meeting point or about keeping our distance reads as a price tag stapled to
  * an argument.
  *
- * Only the first is fetched eagerly. The other two are ordinary lazy images
+ * Only the first is fetched eagerly. The others are ordinary lazy images
  * and have ten seconds to arrive before anyone sees them.
  *
  * The sources are the JPEG masters, not the WebP copies beside them. next/image
@@ -150,6 +168,7 @@ export const heroSlides = [
     width: 1920,
     height: 1080,
     altKey: "leap",
+    highlights: "trip",
     price: true,
     primary: { route: "booking" },
     secondary: { route: "packages" },
@@ -164,6 +183,7 @@ export const heroSlides = [
     width: 1920,
     height: 1080,
     altKey: "morningBoat",
+    highlights: "trip",
     price: false,
     primary: { route: "packages" },
     secondary: { route: "home", hash: "itinerary" },
@@ -178,8 +198,28 @@ export const heroSlides = [
     width: 1920,
     height: 1080,
     altKey: "pod",
+    highlights: "trip",
     price: false,
     primary: { route: "about" },
     secondary: { route: "booking" },
+  },
+  {
+    /*
+      Slide 4 - Penginapan: pintu kamar terbuka ke teras, taman dan laut.
+
+      Foto dari klien ini tegak dan hanya 960 piksel lebarnya, jadi di layar
+      desktop ia diperbesar dan terlihat lebih lembut daripada tiga slide lain.
+      Ganti berkasnya begitu klien mengirim foto aslinya, ubah width dan height
+      di bawah, dan tidak ada lagi yang perlu disentuh.
+    */
+    src: "/photos/hero/slide-4-stay.jpg",
+    width: 960,
+    height: 1280,
+    altKey: "staySeaView",
+    position: "center 26%",
+    highlights: "stay",
+    price: false,
+    primary: { route: "stay" },
+    secondary: { whatsapp: "stay" },
   },
 ] as const satisfies readonly HeroSlide[];

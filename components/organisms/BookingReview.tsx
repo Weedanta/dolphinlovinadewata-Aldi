@@ -13,9 +13,9 @@ import {
 } from "@/lib/catalog/select";
 import { pickText } from "@/lib/catalog/text";
 import { formatClock, formatUnits } from "@/lib/currency";
-import { formatDisplayDate } from "@/lib/date";
+import { formatDisplayDate, formatShortDate } from "@/lib/date";
 import type { Dictionary } from "@/lib/i18n";
-import type { Selection } from "@/lib/pricing";
+import { stayCheckInDate, type Selection } from "@/lib/pricing";
 import { lineLabel } from "@/lib/quoteLabels";
 import type { QuoteView } from "@/lib/quoteView";
 
@@ -63,6 +63,8 @@ export function BookingReview({
         ? `${b.reviewPickedUp} · ±${formatClock(pickupMinutes(area))} ${b.timeZone}`
       : undefined;
 
+  const stay = selection.stay ? dict.stay.checkIn[selection.stay] : null;
+  const stayDate = stayCheckInDate(selection);
   const addOnLines = view.lines.filter((line) => line.id.startsWith("addon:"));
   const chosenAddOns = selection.addOnIds
     .map((id) => addOnById(catalog, id))
@@ -108,32 +110,26 @@ export function BookingReview({
           edit={b.reviewEdit}
           onEdit={() => onEdit("addons")}
         >
-          {chosenAddOns.length === 0 ? (
+          {chosenAddOns.length === 0 && !stay ? (
             <span className="text-[14.5px] text-ink-soft">{b.reviewNoAddOns}</span>
           ) : (
             <ul className="flex flex-col gap-1.5">
               {chosenAddOns.map((addOn) => {
                 const units = addOnLines.find((line) => line.id === `addon:${addOn.id}`)?.units;
                 return (
-                  <li key={addOn.id} className="flex items-center gap-2 text-[14.5px] font-semibold">
-                    <span
-                      aria-hidden
-                      className="flex size-5 shrink-0 items-center justify-center rounded-full bg-tide text-white"
-                    >
-                      <Glyph name="Check" size={12} />
-                    </span>
-                    <span>
-                      {pickText(addOn.name, locale)}
-                      {units && units > 1 ? (
-                        <span className="font-normal text-ink-soft">
-                          {" "}
-                          ({units} {dict.common.people})
-                        </span>
-                      ) : null}
-                    </span>
-                  </li>
+                  <ChosenExtra
+                    key={addOn.id}
+                    name={pickText(addOn.name, locale)}
+                    detail={units && units > 1 ? `(${units} ${dict.common.people})` : undefined}
+                  />
                 );
               })}
+              {stay ? (
+                <ChosenExtra
+                  name={dict.stay.addOnTitle}
+                  detail={`(${stay.message}${stayDate ? `, ${formatShortDate(stayDate, locale)}` : ""})`}
+                />
+              ) : null}
             </ul>
           )}
         </ReviewRow>
@@ -158,6 +154,13 @@ export function BookingReview({
               label={`${b.runningPickup} (${freePickupRow.name})`}
               math={freePickupRow.onRequest ? dict.hero.onRequestShort : b.priceFree}
               total={formatUnits(0, currency)}
+            />
+          ) : null}
+          {stay ? (
+            <PriceRow
+              label={dict.stay.addOnLine}
+              math={dict.stay.addOnPendingDetail}
+              total={dict.stay.addOnPending}
             />
           ) : null}
         </ul>
@@ -237,6 +240,23 @@ function ReviewRow({
         <Glyph name="Pencil" size={14} />
         {edit}
       </button>
+    </li>
+  );
+}
+
+function ChosenExtra({ name, detail }: { name: string; detail?: string }) {
+  return (
+    <li className="flex items-center gap-2 text-[14.5px] font-semibold">
+      <span
+        aria-hidden
+        className="flex size-5 shrink-0 items-center justify-center rounded-full bg-tide text-white"
+      >
+        <Glyph name="Check" size={12} />
+      </span>
+      <span>
+        {name}
+        {detail ? <span className="font-normal text-ink-soft"> {detail}</span> : null}
+      </span>
     </li>
   );
 }

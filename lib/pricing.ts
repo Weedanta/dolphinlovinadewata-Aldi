@@ -1,5 +1,6 @@
 import type { Catalog, PriceTier } from "@/content/types";
 import { addOnById, packageById, pickupById } from "./catalog/select";
+import { addDays } from "./date";
 
 export type Selection = {
   /** Tour date in ISO format YYYY-MM-DD. */
@@ -11,6 +12,12 @@ export type Selection = {
   addOnIds: string[];
   /** Custom units per add-on (e.g. breakfast portions). Defaults to pax when omitted. */
   addOnUnits?: Record<string, number>;
+  /**
+   * When the guest wants to check in to one of the rooms, counted from the trip
+   * rather than asked as a date. Null or missing means no room. It carries no
+   * price, so it never reaches the quote: the rate is answered in the chat.
+   */
+  stay?: StayCheckIn | null;
   pickupId: string | null;
   /**
    * Whether we are collecting the guest, or they are making their own way to
@@ -21,6 +28,15 @@ export type Selection = {
 };
 
 export type PickupMode = "pickup" | "self";
+
+/** The night before the trip (H-1), or the day of the trip itself. */
+export type StayCheckIn = "before" | "tripDay";
+
+/** The check-in date a choice works out to, or null while no trip date is set. */
+export function stayCheckInDate(selection: Selection): string | null {
+  if (!selection.stay || !selection.date) return null;
+  return selection.stay === "before" ? addDays(selection.date, -1) : selection.date;
+}
 
 /** True once a tour date is selected. */
 export function hasDateAnswer(selection: Selection): boolean {

@@ -9,8 +9,12 @@ import { cn } from "@/lib/cn";
   single line that used to be there was hidden below `sm` and the brand simply
   vanished on the one screen size most visitors arrive on.
 
-  It is set in two lines instead. Split off the last word rather than hardcoding
-  the halves, so `site.name` stays the only place the name is written.
+  Between `lg` and `xl` the same thing happens for another reason: the full
+  navigation is on the rail from `lg`, and six labels leave the brand about
+  120px, so the one line name ran underneath the first link.
+
+  It is set in two lines at both sizes instead. Split off the last word rather
+  than hardcoding the halves, so `site.name` stays the only place the name is written.
 */
 const words = site.name.trim().split(/\s+/);
 const lead = words.slice(0, -1).join(" ");
@@ -47,9 +51,9 @@ export function Wordmark({
           onDark ? "text-foam" : "text-ink",
         )}
       >
-        <span className="text-[12px] tracking-[-0.03em] sm:hidden">{lead}</span>
-        <span className="text-[12px] tracking-[-0.03em] sm:hidden">{tail}</span>
-        <span className="hidden whitespace-nowrap text-[15px] tracking-[-0.02em] sm:inline">
+        <span className="whitespace-nowrap text-[12px] tracking-[-0.03em] sm:max-lg:hidden xl:hidden">{lead}</span>
+        <span className="text-[12px] tracking-[-0.03em] sm:max-lg:hidden xl:hidden">{tail}</span>
+        <span className="hidden whitespace-nowrap text-[15px] tracking-[-0.02em] sm:max-lg:inline xl:inline">
           {site.name}
         </span>
       </span>

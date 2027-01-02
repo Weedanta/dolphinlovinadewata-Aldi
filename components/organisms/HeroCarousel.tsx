@@ -7,7 +7,12 @@ import { ActionLink } from "@/components/atoms/ActionLink";
 import { Glyph } from "@/components/atoms/Glyph";
 import { Price } from "@/components/atoms/Price";
 import { heroHighlights } from "@/content/facilities";
-import { heroSlides, type HeroDestination } from "@/content/gallery";
+import {
+  heroSlides,
+  type HeroDestination,
+  type HeroSlide,
+} from "@/content/gallery";
+import { stayHighlights } from "@/content/stay";
 import { useCatalog } from "@/components/providers/CatalogProvider";
 import type { Locale } from "@/content/types";
 import { photoAlt } from "@/lib/altText";
@@ -15,9 +20,13 @@ import { cheapestRateIdr } from "@/lib/catalog/select";
 import { defaultCurrency, type Dictionary } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import { cn } from "@/lib/cn";
+import { whatsAppLink } from "@/lib/whatsapp";
 
 /** Ten seconds a slide, which is the figure the client asked for. */
 const HOLD_MS = 10_000;
+
+/* Widened from its literal type, so a slide's optional fields can be read. */
+const chapters: readonly HeroSlide[] = heroSlides;
 
 /*
   The headline arrives a word at a time out of a mask. Each word is a block
@@ -70,9 +79,9 @@ const fadePrice = fadeAt(0.32);
  * sitting in its lower left corner, and both of them changing together every
  * ten seconds.
  *
- * The three slides are three chapters, and each one argues a different thing:
- * what the trip is, how the morning runs, and why this boat waits where the
- * others chase. Photograph, words, price and both buttons turn over together,
+ * The four slides are four chapters, and each one argues a different thing:
+ * what the trip is, how the morning runs, why this boat waits where the others
+ * chase, and where to sleep the night before. Photograph, words, price and both buttons turn over together,
  * so a chapter never argues one thing and points at another. Swapping only the
  * image would leave a headline about a sunrise over a photograph of a reef.
  *
@@ -113,7 +122,7 @@ export function HeroCarousel({
   */
   const [turned, setTurned] = useState(false);
   /*
-    Slides two and three are mounted a beat after the first paint, not with it.
+    The later slides are mounted a beat after the first paint, not with it.
     Mounted at once they are in the viewport at opacity 0, so the browser
     fetches them straight away and they compete with the first photograph and
     the page's scripts for the connection. A timer rather than a frame, for the
@@ -122,7 +131,7 @@ export function HeroCarousel({
   const [warm, setWarm] = useState(false);
 
   const slides = dict.hero.slides;
-  const count = Math.min(slides.length, heroSlides.length);
+  const count = Math.min(slides.length, chapters.length);
 
   const show = (position: number) => {
     setTurned(true);
@@ -143,19 +152,23 @@ export function HeroCarousel({
   }, []);
 
   const slide = slides[index];
-  const chapter = heroSlides[index];
+  const chapter = chapters[index];
+  const highlights = chapter.highlights === "stay" ? stayHighlights : heroHighlights;
   const cheapest = cheapestRateIdr(useCatalog());
 
   /*
     Where a chapter's button goes. The itinerary is a section of this same page
     rather than a route of its own, so the second button on the journey chapter
     has to resolve to `/id#itinerary` and let the smooth scroll set on <html>
-    carry it there.
+    carry it there. The rooms chapter's second button leaves the site for
+    WhatsApp with the question about a room already written.
   */
-  const destination = (target: HeroDestination) =>
-    target.hash
+  const destination = (target: HeroDestination) => {
+    if ("whatsapp" in target) return whatsAppLink(dict.stay.whatsappMessage);
+    return target.hash
       ? `${href(locale, target.route)}#${target.hash}`
       : href(locale, target.route);
+  };
 
   return (
     <section
@@ -163,23 +176,23 @@ export function HeroCarousel({
         justify-end overflow-hidden bg-abyss text-foam"
     >
       {/*
-        All three photographs are mounted (the first at once, the other two a
-        beat later -- see `warm`) and cross-faded. The active
+        Every photograph is mounted (the first at once, the others a beat
+        later -- see `warm`) and cross-faded. The active
         one also drifts: the class is added when the slide becomes current and
         removed when it leaves, which is what restarts the animation on the
         next pass without remounting the image.
       */}
-      {heroSlides.slice(0, count).map((photo, position) => {
+      {chapters.slice(0, count).map((photo, position) => {
         const current = position === index;
         if (!current && !warm && position !== 0) return null;
         return (
           <span
             key={photo.src}
             /*
-              Only the slide on screen is exposed. All three are mounted so the
-              cross-fade never waits on a network request, but a reader on a
-              screen reader would otherwise be handed three descriptions of a
-              picture, two of which are at opacity 0.
+              Only the slide on screen is exposed. All of them are mounted so
+              the cross-fade never waits on a network request, but a reader on a
+              screen reader would otherwise be handed a description of every
+              picture, all but one of which are at opacity 0.
             */
             aria-hidden={current ? undefined : true}
             className={cn(
@@ -213,7 +226,8 @@ export function HeroCarousel({
                 quality={90}
                 sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
                 draggable={false}
-                className="object-cover object-center"
+                className="object-cover"
+                style={{ objectPosition: photo.position ?? "center" }}
               />
             </span>
           </span>
@@ -242,8 +256,10 @@ export function HeroCarousel({
         />
 
         {/*
-          The four facilities, and the reason they sit here rather than under
-          the buttons.
+          The four facts, and the reason they sit here rather than under the
+          buttons. Three chapters share the trip's own facilities; the rooms
+          chapter lists what the room has, because "coffee break" under a
+          photograph of a bed would be a promise about the wrong thing.
 
           This is what the operator is actually selling against the other boats
           on the same beach, so it is read before the reader is offered a way to
@@ -254,9 +270,9 @@ export function HeroCarousel({
           under the buttons at 13px they read as small print, which is precisely
           the complaint.
 
-          Outside the keyed copy block on purpose: they belong to no single
-          chapter of the morning, so they hold still while the headline and the
-          photograph turn over every ten seconds.
+          Outside the keyed copy block on purpose: the trip's four belong to no
+          single chapter of the morning, so they hold still while the headline
+          and the photograph turn over every ten seconds.
 
           No entrance on them, for the same reason the buttons have none. A
           hidden starting state this far down the stage buys little and costs
@@ -277,7 +293,7 @@ export function HeroCarousel({
             sm:mt-7 sm:flex sm:max-w-none sm:flex-wrap sm:gap-x-9 sm:gap-y-3
             [@media(max-height:740px)_and_(max-width:639px)]:mt-4 [@media(max-height:740px)_and_(max-width:639px)]:gap-y-2"
         >
-          {heroHighlights.map((item) => (
+          {highlights.map((item) => (
             <li
               key={item.id}
               className="flex items-start gap-2.5 text-[15px] font-medium leading-[1.35]
@@ -307,9 +323,9 @@ export function HeroCarousel({
           Each chapter ends on a different question, so it has to offer the
           answer to that question: the experience chapter ends on a price and
           offers to build one, the journey chapter ends on a 05.45 meeting point
-          and offers the itinerary, and the ethics chapter offers the page where
-          that is explained at length. A fixed pair of buttons under all three
-          left two of the chapters arguing something and then pointing somewhere
+          and offers the itinerary, the ethics chapter offers the page where
+          that is explained at length, and the rooms chapter offers the rooms. A
+          fixed pair of buttons under all of them left most chapters arguing something and then pointing somewhere
           else.
 
           Deliberately outside the keyed copy block even though the labels turn
@@ -335,13 +351,14 @@ export function HeroCarousel({
             href={destination(chapter.secondary)}
             variant="onDark"
             size="lg"
+            external={"whatsapp" in chapter.secondary}
           >
             {slide.secondaryCta}
           </ActionLink>
         </div>
 
         {/*
-          Which of the three is playing, and a way to pick one. It sits centred
+          Which of the four is playing, and a way to pick one. It sits centred
           against the foot of the whole stage rather than in the copy column, so
           it is read as belonging to the photograph behind it, and being taken
           out of the flow means it cannot push the copy around on a short window.

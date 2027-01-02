@@ -1,5 +1,6 @@
 import { photos, sharePhotos } from "@/content/gallery";
 import { site } from "@/content/site";
+import { stayFacilities, stayPhotos, stayRoomCount } from "@/content/stay";
 import type { Catalog, Locale, TourPackage } from "@/content/types";
 import { photoAlt } from "./altText";
 import { rateRangeIdr } from "./catalog/select";
@@ -86,6 +87,7 @@ const pageTypes: Record<RouteKey, string> = {
   home: "WebPage",
   about: "AboutPage",
   packages: "WebPage",
+  stay: "WebPage",
   documentation: "ImageGallery",
   booking: "WebPage",
   links: "WebPage",
@@ -166,6 +168,37 @@ function trip(locale: Locale, dict: Dictionary, pkg: TourPackage): Node {
   };
 }
 
+/*
+  The rooms. They carry no rate, because the client quotes it in the chat, so
+  there is no priceRange or offer here to go stale.
+*/
+function lodging(locale: Locale, dict: Dictionary): Node {
+  const url = pageUrl(locale, "stay");
+  return {
+    "@type": "LodgingBusiness",
+    "@id": `${url}#lodging`,
+    name: `${dict.nav.stay} ${site.name}`,
+    description: dict.stay.lede,
+    url,
+    image: stayPhotos.map((photo) => absolute(photo.src)),
+    telephone: `+${site.whatsappNumber}`,
+    numberOfRooms: stayRoomCount,
+    amenityFeature: stayFacilities.map((item) => ({
+      "@type": "LocationFeatureSpecification",
+      name: dict.stay.facilities[item.id as keyof typeof dict.stay.facilities].title,
+      value: true,
+    })),
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Lovina",
+      addressRegion: "Bali",
+      addressCountry: "ID",
+    },
+    hasMap: site.meetingPointMapsUrl,
+    parentOrganization: ref(businessId),
+  };
+}
+
 /**
  * One JSON-LD graph per page, built from the same content the page renders.
  *
@@ -182,6 +215,8 @@ export function pageStructuredData(locale: Locale, key: RouteKey, catalog: Catal
   if (key === "home" || key === "packages") {
     graph.push(...catalog.packages.map((pkg) => trip(locale, dict, pkg)));
   }
+
+  if (key === "stay") graph.push(lodging(locale, dict));
 
   return { "@context": "https://schema.org", "@graph": graph };
 }

@@ -39,7 +39,7 @@ export function NavLink({
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-4 text-[14px]",
+        "relative inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-2.5 text-[14px] xl:px-4",
         "transition-colors duration-300",
         active ? "font-semibold" : "font-normal",
         onDark

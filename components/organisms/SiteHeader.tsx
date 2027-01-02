@@ -59,8 +59,8 @@ export function SiteHeader({
               Two faults were measured here. Between 640 and 767 the rail was
               carrying the wordmark, the language toggle, this button and the
               hamburger all at once. Moving the button to md fixed that band
-              and exposed the second: laid out in full, with five Indonesian
-              nav labels, the rail needs 795px of content width, and a 768px
+              and exposed the second: laid out in full, with what
+              were then five Indonesian nav labels, the rail needed 795px of content width, and a 768px
               tablet only offers 753 once the scrollbar is taken out. It
               overflowed the viewport by 25px.
 

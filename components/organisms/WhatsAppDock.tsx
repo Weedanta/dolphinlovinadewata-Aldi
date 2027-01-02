@@ -23,14 +23,17 @@ import { whatsAppLink } from "@/lib/whatsapp";
  */
 export function WhatsAppDock({
   dict,
+  message,
   className,
 }: {
   dict: Dictionary;
+  /** Prefills the chat, on a page that is about one thing in particular. */
+  message?: string;
   className?: string;
 }) {
   return (
     <a
-      href={whatsAppLink()}
+      href={whatsAppLink(message)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={dict.footer.whatsapp}

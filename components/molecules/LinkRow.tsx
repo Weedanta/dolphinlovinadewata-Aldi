@@ -7,6 +7,7 @@ export type LinkRowTheme =
   | "whatsapp"
   | "booking"
   | "packages"
+  | "stay"
   | "gallery"
   | "maps"
   | "instagram"
@@ -18,6 +19,7 @@ const themeStyles: Record<LinkRowTheme, { badge: string; icon: string }> = {
   whatsapp: { badge: "bg-emerald-500 text-white", icon: "" },
   booking: { badge: "bg-amber-500/15", icon: "text-amber-600" },
   packages: { badge: "bg-sky-500/15", icon: "text-sky-600" },
+  stay: { badge: "bg-tide/10", icon: "text-tide" },
   gallery: { badge: "bg-violet-500/15", icon: "text-violet-600" },
   maps: { badge: "bg-ink/[0.06]", icon: "" },
   instagram: { badge: "bg-pink-500/15", icon: "" },

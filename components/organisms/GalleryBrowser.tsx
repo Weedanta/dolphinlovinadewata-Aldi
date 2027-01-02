@@ -7,15 +7,11 @@ import { Glyph } from "@/components/atoms/Glyph";
 import { Skeleton } from "@/components/atoms/Skeleton";
 import { Stack } from "@/components/atoms/Stack";
 import { PhotoPrint } from "@/components/molecules/PhotoPrint";
-import {
-  galleryCategories,
-  photos,
-  type GalleryCategory,
-} from "@/content/gallery";
+import type { Photo, PhotoCategory } from "@/content/gallery";
 import type { Dictionary } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
-type Filter = GalleryCategory | "all";
+type Filter = PhotoCategory | "all";
 
 /*
   The chip a control in the lightbox is drawn as. Solid deep water with a solid
@@ -27,7 +23,22 @@ const control =
   "ring-1 ring-line-dark transition-[background-color,transform] duration-500 " +
   "ease-[var(--ease-spring)] hover:bg-abyss-soft active:scale-95";
 
-export function GalleryBrowser({ dict }: { dict: Dictionary }) {
+/**
+ * A filterable wall of prints with a lightbox. The trip photos and the rooms
+ * both use it, so the photographs and their filters are handed in.
+ */
+export function GalleryBrowser({
+  dict,
+  photos,
+  categories,
+  label,
+}: {
+  dict: Dictionary;
+  photos: readonly Photo[];
+  categories: readonly PhotoCategory[];
+  /** Names the lightbox for a screen reader. */
+  label: string;
+}) {
   const [filter, setFilter] = useState<Filter>("all");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   /*
@@ -48,7 +59,7 @@ export function GalleryBrowser({ dict }: { dict: Dictionary }) {
       filter === "all"
         ? photos
         : photos.filter((photo) => photo.category === filter),
-    [filter],
+    [filter, photos],
   );
 
   const close = useCallback(() => {
@@ -83,7 +94,7 @@ export function GalleryBrowser({ dict }: { dict: Dictionary }) {
     };
   }, [openIndex, close, step]);
 
-  const filters: Filter[] = ["all", ...galleryCategories];
+  const filters: Filter[] = ["all", ...categories];
   const active = openIndex !== null ? visible[openIndex] : null;
 
   const enlargedReady = active !== null && loadedSrc === active.src;
@@ -157,7 +168,7 @@ export function GalleryBrowser({ dict }: { dict: Dictionary }) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={dict.gallery.title}
+          aria-label={label}
           className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-abyss p-4"
         >
           {/*

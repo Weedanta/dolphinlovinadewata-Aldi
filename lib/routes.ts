@@ -5,6 +5,7 @@ export const routes = {
   home: "",
   about: "about",
   packages: "package",
+  stay: "penginapan",
   documentation: "documentation",
   booking: "booking",
   links: "links",
@@ -29,14 +30,15 @@ export function bookingHref(locale: Locale, packageId?: string): string {
   return packageId ? `${base}?package=${encodeURIComponent(packageId)}` : base;
 }
 
-/** The five items in the main navigation, in order. */
-export const navKeys: RouteKey[] = ["home", "about", "packages", "documentation", "booking"];
+/** The six items in the main navigation, in order. */
+export const navKeys: RouteKey[] = ["home", "about", "packages", "stay", "documentation", "booking"];
 
 export function navLabel(dict: Dictionary, key: RouteKey): string {
   const labels: Record<RouteKey, string> = {
     home: dict.nav.home,
     about: dict.nav.about,
     packages: dict.nav.packages,
+    stay: dict.nav.stay,
     documentation: dict.nav.documentation,
     booking: dict.nav.booking,
     links: dict.links.title,

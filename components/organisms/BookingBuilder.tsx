@@ -15,6 +15,7 @@ import {
   StepTracker,
   type TrackerStep,
 } from "@/components/molecules/StepTracker";
+import { StayRow } from "@/components/molecules/StayRow";
 import { SegmentedToggle } from "@/components/atoms/SegmentedToggle";
 import { PaxStepper } from "@/components/molecules/PaxStepper";
 import { BookingReview } from "@/components/organisms/BookingReview";
@@ -96,6 +97,7 @@ export function BookingBuilder({
     setParty,
     toggleAddOn,
     setAddOnUnits,
+    setStay,
   } = useQuoteSelection();
 
   /*
@@ -304,9 +306,10 @@ export function BookingBuilder({
     ticked on the step itself and priced out by name in the receipt, so the
     rail only has to carry how many.
   */
+  const extrasCount = active.addOnIds.length + (active.stay ? 1 : 0);
   const addOnAnswer =
-    active.addOnIds.length > 0
-      ? `${active.addOnIds.length} ${dict.booking.chosenCount}`
+    extrasCount > 0
+      ? `${extrasCount} ${dict.booking.chosenCount}`
       : dict.booking.reviewNoAddOns;
 
   /*
@@ -510,30 +513,34 @@ export function BookingBuilder({
           ) : null}
 
           {stepId === "addons" ? (
-            availableAddOns.length === 0 ? (
-              <p className="text-sm text-ink-soft">{dict.addOns.unavailable}</p>
-            ) : (
-              <>
-                <ul className="flex flex-col gap-3">
-                  {availableAddOns.map((addOn) => (
-                    <AddOnRow
-                      key={addOn.id}
-                      addOn={addOn}
-                      dict={dict}
-                      currency={currency}
-                      selected={active.addOnIds.includes(addOn.id)}
-                      onToggle={() => toggleAddOn(addOn.id)}
-                      units={active.addOnUnits?.[addOn.id] ?? active.pax}
-                      onUnitsChange={(units) => setAddOnUnits(addOn.id, units)}
-                    />
-                  ))}
-                </ul>
-                <p className="mt-4 flex items-center gap-2.5 rounded-xl bg-mist px-4 py-3 text-[13px] text-ink">
-                  <Glyph name="Info" size={16} className="shrink-0 text-tide" />
-                  {dict.booking.addOnsSeasonNote}
-                </p>
-              </>
-            )
+            <>
+              <ul className="flex flex-col gap-3">
+                {availableAddOns.map((addOn) => (
+                  <AddOnRow
+                    key={addOn.id}
+                    addOn={addOn}
+                    dict={dict}
+                    currency={currency}
+                    selected={active.addOnIds.includes(addOn.id)}
+                    onToggle={() => toggleAddOn(addOn.id)}
+                    units={active.addOnUnits?.[addOn.id] ?? active.pax}
+                    onUnitsChange={(units) => setAddOnUnits(addOn.id, units)}
+                  />
+                ))}
+                <StayRow
+                  dict={dict}
+                  locale={locale}
+                  value={active.stay ?? null}
+                  onChange={setStay}
+                  tripDate={active.date ?? null}
+                  hasPickup={Boolean(pickupArea)}
+                />
+              </ul>
+              <p className="mt-4 flex items-center gap-2.5 rounded-xl bg-mist px-4 py-3 text-[13px] text-ink">
+                <Glyph name="Info" size={16} className="shrink-0 text-tide" />
+                {dict.booking.addOnsSeasonNote}
+              </p>
+            </>
           ) : null}
 
           {stepId === "review" ? (
@@ -577,6 +584,7 @@ export function BookingBuilder({
           locale={locale}
           currency={currency}
           date={active.date}
+          stay={Boolean(active.stay)}
         />
       ) : null}
 

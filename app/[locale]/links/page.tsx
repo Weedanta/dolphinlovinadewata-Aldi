@@ -84,6 +84,13 @@ export default async function LinksPage({ params }: PageProps<"/[locale]/links">
               theme="packages"
             />
             <LinkRow
+              href={href(locale, "stay")}
+              title={dict.links.stay}
+              subtitle={dict.links.staySub}
+              icon="BedDouble"
+              theme="stay"
+            />
+            <LinkRow
               href={site.meetingPointMapsUrl}
               title={dict.links.maps}
               subtitle={dict.links.mapsSub}

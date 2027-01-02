@@ -2,7 +2,7 @@ import Image from "next/image";
 import { cn } from "@/lib/cn";
 import { Glyph } from "./Glyph";
 
-type Ratio = "cinema" | "portrait" | "landscape" | "square" | "band";
+type Ratio = "cinema" | "portrait" | "landscape" | "square" | "band" | "tile" | "fill";
 
 const ratios: Record<Ratio, string> = {
   cinema: "aspect-4/5 sm:aspect-16/10 lg:aspect-16/9",
@@ -10,6 +10,9 @@ const ratios: Record<Ratio, string> = {
   landscape: "aspect-4/3",
   square: "aspect-4/5 sm:aspect-square",
   band: "aspect-3/2 sm:aspect-16/7 lg:aspect-[21/7]",
+  tile: "aspect-square",
+  // Takes its height from the grid row it is placed in.
+  fill: "h-full",
 };
 
 /**
@@ -33,6 +36,7 @@ export function PhotoFrame({
   scrim = true,
   overlay,
   caption,
+  position = "center",
   overlayWidth = "lg:w-[23rem]",
   sizes = "(min-width: 1280px) 1216px, 100vw",
   className,
@@ -51,6 +55,8 @@ export function PhotoFrame({
   overlay?: React.ReactNode;
   /** A place name pinned to the lower left corner of the picture. */
   caption?: string;
+  /** CSS object-position, for an upright picture cut to a wide frame. */
+  position?: string;
   overlayWidth?: string;
   sizes?: string;
   className?: string;
@@ -70,7 +76,8 @@ export function PhotoFrame({
           priority={priority}
           sizes={sizes}
           draggable={false}
-          className="absolute inset-0 object-cover object-center"
+          className="absolute inset-0 object-cover"
+          style={{ objectPosition: position }}
         />
         {scrim ? (
           <span aria-hidden className="absolute inset-0 bg-scrim-frame" />
