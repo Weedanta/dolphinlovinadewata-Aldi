@@ -69,6 +69,13 @@ export function StickyCta({
     one that knows the price, so this stands down there.
   */
   const onBooking = pathname?.endsWith(`/${routes.booking}`) ?? false;
+  /*
+    On the rooms page "build your price" would be read as the price of a room,
+    which is not what it builds. The bar asks about a room there instead, and
+    drops the round button, since both would open the same chat.
+  */
+  const onStay = pathname?.endsWith(`/${routes.stay}`) ?? false;
+  const stayMessage = onStay ? dict.stay.whatsappMessage : undefined;
 
   return (
     <>
@@ -93,31 +100,46 @@ export function StickyCta({
               : "invisible translate-y-full opacity-0",
           )}
         >
-          <div className="flex items-center gap-2.5">
+          {onStay ? (
             <ActionLink
-              href={href(locale, "booking")}
-              icon="ArrowRight"
-              className="flex-1"
+              href={whatsAppLink(stayMessage)}
+              external
+              mark={<WhatsAppGlyph size={18} />}
+              className="w-full"
             >
-              {dict.nav.cta}
+              {dict.stay.ctaPrimary}
             </ActionLink>
-            <a
-              href={whatsAppLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={dict.footer.whatsapp}
-              className="inline-flex size-12 shrink-0 items-center justify-center rounded-full
+          ) : (
+            <div className="flex items-center gap-2.5">
+              <ActionLink
+                href={href(locale, "booking")}
+                icon="ArrowRight"
+                className="flex-1"
+              >
+                {dict.nav.cta}
+              </ActionLink>
+              <a
+                href={whatsAppLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={dict.footer.whatsapp}
+                className="inline-flex size-12 shrink-0 items-center justify-center rounded-full
                 border-2 border-foam text-foam transition-[background-color,color,transform]
                 duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-foam hover:text-abyss
                 active:scale-95"
-            >
-              <WhatsAppGlyph size={22} />
-            </a>
-          </div>
+              >
+                <WhatsAppGlyph size={22} />
+              </a>
+            </div>
+          )}
         </div>
       )}
 
-      <WhatsAppDock dict={dict} className="max-lg:hidden" />
+      <WhatsAppDock
+        dict={dict}
+        message={stayMessage}
+        className="max-lg:hidden"
+      />
     </>
   );
 }

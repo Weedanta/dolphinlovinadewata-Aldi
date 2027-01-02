@@ -11,7 +11,7 @@ import { pickText } from "./catalog/text";
 import { formatClock, formatUnits } from "./currency";
 import { formatDisplayDate } from "./date";
 import type { Dictionary } from "./i18n";
-import type { Selection } from "./pricing";
+import { stayCheckInDate, type Selection } from "./pricing";
 import type { QuoteView } from "./quoteView";
 
 /**
@@ -83,8 +83,20 @@ export function buildWhatsAppMessage(
     lines.push(`${dict.whatsapp.addOnsLine}: ${chosenAddOns.join(", ")}`);
   }
 
+  // The owner reads both: which side of the trip, and the date it works out to.
+  if (selection.stay) {
+    const checkIn = stayCheckInDate(selection);
+    const when = dict.stay.checkIn[selection.stay].message;
+    lines.push(
+      "",
+      `${dict.whatsapp.stayLine}: ${when}${checkIn ? `, ${formatDisplayDate(checkIn, locale)}` : ""}`,
+      dict.whatsapp.stayRequest,
+    );
+  }
+
   if (view.displayTotal > 0) {
-    lines.push("", `${dict.whatsapp.totalLine}: ${formatUnits(view.displayTotal, currency)}`);
+    const total = `${dict.whatsapp.totalLine}: ${formatUnits(view.displayTotal, currency)}`;
+    lines.push("", selection.stay ? `${total} (${dict.whatsapp.totalWithoutStay})` : total);
   }
 
   lines.push("", dict.whatsapp.closing);

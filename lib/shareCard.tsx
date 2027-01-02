@@ -128,7 +128,7 @@ async function drawOverlay(locale: Locale, key: RouteKey, catalog: Catalog): Pro
               color: "rgba(245,242,234,0.84)",
             }}
           >
-            {fillPrice(dict.share.tagline, catalog)}
+            {key === "stay" ? dict.share.stayTagline : fillPrice(dict.share.tagline, catalog)}
           </div>
         </div>
       </div>

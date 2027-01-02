@@ -1,7 +1,10 @@
 import {
+  AirVent,
   Anchor,
+  Armchair,
   ArrowRight,
   ArrowUpRight,
+  BedDouble,
   Calendar,
   Camera,
   Car,
@@ -30,6 +33,7 @@ import {
   Ship,
   Hotel,
   ShieldCheck,
+  Shirt,
   ShowerHead,
   Star,
   TriangleAlert,
@@ -37,11 +41,13 @@ import {
   Toilet,
   Trash2,
   TreePalm,
+  Tv,
   UserRound,
   Users,
   UtensilsCrossed,
   Wallet,
   Waves,
+  Wind,
   X,
   createLucideIcon,
 } from "lucide-react";
@@ -66,9 +72,12 @@ const Family = createLucideIcon("family", [
 ]);
 
 const glyphs = {
+  AirVent,
   Anchor,
+  Armchair,
   ArrowRight,
   ArrowUpRight,
+  BedDouble,
   Calendar,
   Camera,
   Car,
@@ -98,6 +107,7 @@ const glyphs = {
   Ship,
   Hotel,
   ShieldCheck,
+  Shirt,
   ShowerHead,
   Star,
   TriangleAlert,
@@ -105,11 +115,13 @@ const glyphs = {
   Toilet,
   Trash2,
   TreePalm,
+  Tv,
   UserRound,
   Users,
   UtensilsCrossed,
   Wallet,
   Waves,
+  Wind,
   X,
 } as const;
 

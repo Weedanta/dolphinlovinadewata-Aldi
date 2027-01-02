@@ -23,6 +23,12 @@ export function parseISODate(dateStr: string): {
   return { year: y, month: m, day: d };
 }
 
+/** The ISO date a number of days away, in either direction. */
+export function shiftDate(dateStr: string, days: number): string {
+  const { year, month, day } = parseISODate(dateStr);
+  return toISODateString(new Date(year, month - 1, day + days));
+}
+
 export function getTodayString(): string {
   return toISODateString(new Date());
 }

@@ -1,6 +1,7 @@
 import type { Metadata, MetadataRoute } from "next";
 import { featuredPhotos, heroSlides, photos, sharePhotos, storyPhoto } from "@/content/gallery";
 import { site } from "@/content/site";
+import { stayPhotos } from "@/content/stay";
 import type { Catalog, Locale } from "@/content/types";
 import { photoAlt } from "@/lib/altText";
 import { formatMoney } from "@/lib/currency";
@@ -127,13 +128,14 @@ export function pageMetadata(locale: Locale, key: RouteKey, catalog: Catalog): M
 }
 
 /*
-  The photographs each page shows, for the image sitemap: the three hero
+  The photographs each page shows, for the image sitemap: the hero
   chapters and the teaser prints on the home page, the portrait beside the
-  story on About, and the whole gallery on the photos page.
+  story on About, the rooms, and the whole gallery on the photos page.
 */
 const pagePhotos: Partial<Record<RouteKey, readonly string[]>> = {
   home: [...heroSlides, ...featuredPhotos].map((photo) => photo.src),
   about: [storyPhoto.src],
+  stay: stayPhotos.map((photo) => photo.src),
   documentation: photos.map((photo) => photo.src),
 };
 
@@ -141,6 +143,7 @@ const priority: Partial<Record<RouteKey, number>> = {
   home: 1,
   booking: 0.9,
   packages: 0.9,
+  stay: 0.8,
   documentation: 0.6,
   about: 0.6,
 };

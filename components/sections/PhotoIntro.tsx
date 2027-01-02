@@ -7,6 +7,7 @@ import { PhotoIntroStage } from "@/components/organisms/PhotoIntroStage";
 const intros = {
   about: { src: "/photos/hero/slide-3-unique.webp", position: "center 18%" },
   packages: { src: "/photos/hero/slide-1-experience.webp", position: "center 55%" },
+  stay: { src: "/photos/penginapan/taman-tepi-laut.webp", position: "center 54%" },
   documentation: { src: "/photos/background.jpg", position: "center 32%" },
   booking: { src: "/photos/hero/slide-2-journey.webp", position: "center 40%" },
 } as const;

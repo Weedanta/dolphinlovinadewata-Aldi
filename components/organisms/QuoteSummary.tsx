@@ -23,12 +23,15 @@ export function QuoteSummary({
   locale,
   currency,
   date,
+  stay = false,
 }: {
   view: QuoteView;
   dict: Dictionary;
   locale: Locale;
   currency: Currency;
   date?: string | null;
+  /** A room was asked for: named here, priced in the chat. */
+  stay?: boolean;
 }) {
   const catalog = useCatalog();
 
@@ -66,6 +69,12 @@ export function QuoteSummary({
               </span>
             </li>
           ))}
+          {stay ? (
+            <li className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 text-sm">
+              <span className="text-foam/80">{dict.stay.addOnLine}</span>
+              <span className="text-right text-shallow">{dict.stay.addOnPending}</span>
+            </li>
+          ) : null}
         </ul>
       )}
 

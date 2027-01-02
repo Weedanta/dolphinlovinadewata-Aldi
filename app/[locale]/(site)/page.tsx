@@ -10,6 +10,7 @@ import { PackagesSection } from "@/components/sections/PackagesSection";
 import { PickupBand } from "@/components/sections/PickupBand";
 import { PolicyStrip } from "@/components/sections/PolicyStrip";
 import { ReviewsStrip } from "@/components/sections/ReviewsStrip";
+import { StayTeaser } from "@/components/sections/StayTeaser";
 import { TrustStrip } from "@/components/sections/TrustStrip";
 import { getCatalog } from "@/lib/catalog";
 import { defaultCurrency, getDictionary, isLocale } from "@/lib/i18n";
@@ -44,6 +45,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <TrustStrip dict={dict} />
       <PackagesSection locale={locale} dict={dict} currency={currency} />
       <ItinerarySection dict={dict} />
+      <StayTeaser locale={locale} dict={dict} />
       <FacilitiesSafety dict={dict} />
       <GalleryTeaser locale={locale} dict={dict} />
       <ReviewsStrip dict={dict} locale={locale} />

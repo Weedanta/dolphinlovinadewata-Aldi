@@ -11,7 +11,7 @@ import {
 import { useCatalog } from "@/components/providers/CatalogProvider";
 import { packageById } from "@/lib/catalog/select";
 import { getTomorrowString } from "@/lib/date";
-import type { PickupMode, Selection } from "@/lib/pricing";
+import type { PickupMode, Selection, StayCheckIn } from "@/lib/pricing";
 
 type QuoteValue = {
   selection: Selection;
@@ -25,6 +25,7 @@ type QuoteValue = {
   setParty: (adults: number, children: number) => void;
   toggleAddOn: (addOnId: string) => void;
   setAddOnUnits: (addOnId: string, units: number) => void;
+  setStay: (checkIn: StayCheckIn | null) => void;
   clearAddOns: () => void;
 };
 
@@ -36,6 +37,7 @@ const emptySelection: Selection = {
   freeChildren: 0,
   addOnIds: [],
   addOnUnits: {},
+  stay: null,
   pickupId: null,
   pickupMode: "pickup",
 };
@@ -180,8 +182,13 @@ export function QuoteProvider({
     }));
   }, []);
 
+  // Not tied to a boat, so unlike the add-ons it survives a change of package.
+  const setStay = useCallback((stay: StayCheckIn | null) => {
+    setSelection((prev) => ({ ...prev, stay }));
+  }, []);
+
   const clearAddOns = useCallback(() => {
-    setSelection((prev) => ({ ...prev, addOnIds: [], addOnUnits: {} }));
+    setSelection((prev) => ({ ...prev, addOnIds: [], addOnUnits: {}, stay: null }));
   }, []);
 
   const value = useMemo(
@@ -196,6 +203,7 @@ export function QuoteProvider({
       setParty,
       toggleAddOn,
       setAddOnUnits,
+      setStay,
       clearAddOns,
     }),
     [
@@ -209,6 +217,7 @@ export function QuoteProvider({
       setParty,
       toggleAddOn,
       setAddOnUnits,
+      setStay,
       clearAddOns,
     ],
   );

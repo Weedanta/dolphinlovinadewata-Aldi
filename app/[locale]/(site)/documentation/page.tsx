@@ -7,6 +7,7 @@ import { ClosingCta } from "@/components/sections/ClosingCta";
 import { PhotoIntro } from "@/components/sections/PhotoIntro";
 import { ReviewsStrip } from "@/components/sections/ReviewsStrip";
 import { GalleryBrowser } from "@/components/organisms/GalleryBrowser";
+import { galleryCategories, photos } from "@/content/gallery";
 import { getCatalog } from "@/lib/catalog";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -34,7 +35,12 @@ export default async function DocumentationPage({
       <PhotoIntro page="documentation" title={dict.gallery.title} lede={dict.gallery.lede} />
       <Section tone="foam">
         <Container width="wide">
-          <GalleryBrowser dict={dict} />
+          <GalleryBrowser
+            dict={dict}
+            photos={photos}
+            categories={galleryCategories}
+            label={dict.gallery.title}
+          />
         </Container>
       </Section>
       <ReviewsStrip dict={dict} locale={locale} limit={6} />
