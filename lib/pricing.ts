@@ -1,6 +1,6 @@
 import type { Catalog, PriceTier } from "@/content/types";
 import { addOnById, packageById, pickupById } from "./catalog/select";
-import { shiftDate } from "./date";
+import { addDays } from "./date";
 
 export type Selection = {
   /** Tour date in ISO format YYYY-MM-DD. */
@@ -35,7 +35,7 @@ export type StayCheckIn = "before" | "tripDay";
 /** The check-in date a choice works out to, or null while no trip date is set. */
 export function stayCheckInDate(selection: Selection): string | null {
   if (!selection.stay || !selection.date) return null;
-  return selection.stay === "before" ? shiftDate(selection.date, -1) : selection.date;
+  return selection.stay === "before" ? addDays(selection.date, -1) : selection.date;
 }
 
 /** True once a tour date is selected. */

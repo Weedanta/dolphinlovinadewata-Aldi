@@ -16,6 +16,7 @@ import { PolicyStrip } from "@/components/sections/PolicyStrip";
 import { site } from "@/content/site";
 import { getCatalog } from "@/lib/catalog";
 import { packageById } from "@/lib/catalog/select";
+import { getTodayString } from "@/lib/date";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { pageStructuredData } from "@/lib/structuredData";
@@ -59,7 +60,11 @@ export default async function BookingPage({
       */}
       <Section tone="foam">
         <Container width="narrow">
-          <BookingBuilder dict={dict} initialPackageId={initialPackageId} />
+          <BookingBuilder
+            dict={dict}
+            serverToday={getTodayString()}
+            initialPackageId={initialPackageId}
+          />
         </Container>
       </Section>
 

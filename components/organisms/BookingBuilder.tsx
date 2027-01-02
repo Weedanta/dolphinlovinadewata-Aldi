@@ -79,9 +79,12 @@ const stepIndex = (id: StepId) => STEP_IDS.indexOf(id);
 
 export function BookingBuilder({
   dict,
+  serverToday,
   initialPackageId,
 }: {
   dict: Dictionary;
+  /** Today in Lovina when the server rendered the page. */
+  serverToday: string;
   /** Set when the reader pressed a trip on the packages page to get here. */
   initialPackageId?: string;
 }) {
@@ -493,6 +496,7 @@ export function BookingBuilder({
               <DatePickerCalendar
                 dict={dict}
                 locale={locale}
+                serverToday={serverToday}
                 value={active.date ?? null}
                 onChange={setDate}
               />

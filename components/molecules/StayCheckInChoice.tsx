@@ -3,7 +3,7 @@
 import { useId } from "react";
 import type { Locale } from "@/content/types";
 import { cn } from "@/lib/cn";
-import { formatShortDate, shiftDate } from "@/lib/date";
+import { formatShortDate, addDays } from "@/lib/date";
 import type { Dictionary } from "@/lib/i18n";
 import type { StayCheckIn } from "@/lib/pricing";
 
@@ -63,7 +63,7 @@ export function StayCheckInChoice({
               <span className="text-[12.5px] leading-snug">{copy.hint}</span>
               {tripDate ? (
                 <span className="text-[12.5px] leading-snug">
-                  {formatShortDate(shiftDate(tripDate, offset), locale)}
+                  {formatShortDate(addDays(tripDate, offset), locale)}
                 </span>
               ) : null}
             </label>

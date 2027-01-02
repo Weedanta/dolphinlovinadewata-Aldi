@@ -11,55 +11,63 @@ import {
   formatMonthYear,
   getCalendarGrid,
   getQuickPresets,
-  getTodayString,
   getWeekdayLabels,
   isPastDate,
   parseISODate,
 } from "@/lib/date";
 import type { Dictionary } from "@/lib/i18n";
+import { useToday } from "@/lib/useToday";
 
 export function DatePickerCalendar({
   dict,
   locale,
+  serverToday,
   value,
   onChange,
 }: {
   dict: Dictionary;
   locale: Locale;
+  /** Today in Lovina when the server rendered the page. */
+  serverToday: string;
   /** ISO date string "YYYY-MM-DD" or null. */
   value: string | null;
   onChange: (dateString: string) => void;
 }) {
-  const todayStr = getTodayString();
+  const todayStr = useToday(serverToday);
   const initialDate = value ? parseISODate(value) : parseISODate(todayStr);
 
-  const [viewYear, setViewYear] = useState(initialDate.year);
-  const [viewMonth, setViewMonth] = useState(initialDate.month - 1); // 0-indexed
+  const [pickedYear, setViewYear] = useState(initialDate.year);
+  const [pickedMonth, setViewMonth] = useState(initialDate.month - 1); // 0-indexed
 
+  // A month that has ended since it was opened gives way to the current one.
   const todayParsed = parseISODate(todayStr);
   const isCurrentMonthView =
-    viewYear === todayParsed.year && viewMonth === todayParsed.month - 1;
+    pickedYear * 12 + pickedMonth <= todayParsed.year * 12 + todayParsed.month - 1;
+  const viewYear = isCurrentMonthView ? todayParsed.year : pickedYear;
+  const viewMonth = isCurrentMonthView ? todayParsed.month - 1 : pickedMonth;
 
   const handlePrevMonth = () => {
     if (isCurrentMonthView) return;
     if (viewMonth === 0) {
-      setViewYear((y) => y - 1);
+      setViewYear(viewYear - 1);
       setViewMonth(11);
     } else {
-      setViewMonth((m) => m - 1);
+      setViewYear(viewYear);
+      setViewMonth(viewMonth - 1);
     }
   };
 
   const handleNextMonth = () => {
     if (viewMonth === 11) {
-      setViewYear((y) => y + 1);
+      setViewYear(viewYear + 1);
       setViewMonth(0);
     } else {
-      setViewMonth((m) => m + 1);
+      setViewYear(viewYear);
+      setViewMonth(viewMonth + 1);
     }
   };
 
-  const presets = getQuickPresets(locale);
+  const presets = getQuickPresets(locale, todayStr);
   const weekdays = getWeekdayLabels(locale);
   const cells = getCalendarGrid(viewYear, viewMonth, todayStr);
 
