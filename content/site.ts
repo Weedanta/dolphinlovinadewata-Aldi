@@ -1,5 +1,5 @@
 /**
- * Contact details, taken from the live site at dolphinlovinadewata.vercel.app.
+ * Contact details, taken from the live site at dolphinlovinadewata.com.
  * The WhatsApp number is in international format with no plus sign, which is
  * the format wa.me expects.
  */
@@ -30,5 +30,5 @@ export const site = {
    */
   usdRate: Number(process.env.NEXT_PUBLIC_USD_RATE ?? 17_700),
   /** Canonical origin, used for metadataBase, hreflang and the sitemap. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dolphinlovinadewata.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dolphinlovinadewata.com",
 } as const;
